@@ -292,6 +292,7 @@ function render(animate=false){
   }else if(btn.dataset.tileType!==String(v)){
    btn.querySelector('.gem').innerHTML=vesselSvg(v,id);btn.dataset.tileType=String(v);
   }
+  if(animate)btn.style.transition='none';
   btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
   btn.dataset.r=String(r);btn.dataset.c=String(c);btn.dataset.tileId=id;
   btn.setAttribute('role','gridcell');
@@ -343,7 +344,10 @@ function render(animate=false){
      animations.push(animation.finished.catch(()=>{}));
     }
    }
-   Promise.all(animations).then(resolve);
+   Promise.all(animations).then(()=>{
+    boardEl.querySelectorAll('.cell').forEach(el=>{el.style.willChange='';el.style.transition='';});
+    resolve();
+   });
   });
  });
 }
