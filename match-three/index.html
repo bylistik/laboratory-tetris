@@ -366,7 +366,8 @@ const ACHIEVEMENTS=[
  {id:'chain',icon:'✨',name:'Цепная реакция',desc:'Запусти каскад из трёх волн или больше.'},
  {id:'ice',icon:'❄️',name:'Ледяное сердце',desc:'Разморозь все образцы криокамеры.'},
  {id:'foam',icon:'🫧',name:'Пенная вечеринка',desc:'Очисти цель пенного реактора.'},
- {id:'victory',icon:'🏆',name:'Полный Сычуль!',desc:'Заверши лабораторную миссию.'}
+ {id:'victory',icon:'🏆',name:'Полный Сычуль!',desc:'Заверши лабораторную миссию.'},
+ {id:'endless',icon:'∞',name:'Без границ',desc:'Набери 5 000 очков в бесконечном режиме.'}
 ];
 let unlockedAchievements=new Set(),collectedSpecials=new Set(),achievementToastTimer=null;
 try{unlockedAchievements=new Set(JSON.parse(localStorage.getItem('potionPopAchievements')||'[]'));}catch(e){}
@@ -505,6 +506,11 @@ function spreadFoam(){
    if(inside(r,c)&&!hazardsByTileId.has(tileIds[r][c]))candidates.add(r*W+c);
   }
  });
+ if(!candidates.size){
+  if(foamPositions.length)return;
+  // A cleared patch can regrow from a hidden spore until the foam objective is complete.
+  for(let n=0;n<W*H;n++)if(!hazardsByTileId.has(tileIds[Math.floor(n/W)][n%W]))candidates.add(n);
+ }
  if(!candidates.size)return;
  const choices=[...candidates],n=choices[Math.floor(Math.random()*choices.length)];
  hazardsByTileId.set(tileIds[Math.floor(n/W)][n%W],'foam');
@@ -855,6 +861,7 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
   if(combo===1){helperMood('cheer','Ура! Колбы смешались — отличная реакция!');awardAchievement('first-match');}
   if(extraSeeds.length&&round===0)helperMood('excited','Особый сосуд активирован! Смотри, какая реакция!',2400);
   score+=cells.length*60*combo+(plan?120:0);
+  if(mode==='endless'&&score>=5000)awardAchievement('endless');
   await sleep(360);
   cells.forEach(p=>{
    const id=tileIds[p.r][p.c];
@@ -937,6 +944,7 @@ function setLevel(index){
  closeLevelMap();updateModeUI();newGame();helperMood('proud','Добро пожаловать: '+currentLevel().location+'! Время для нового эксперимента.',2800);requestAnimationFrame(syncFxCanvas);
 }
 function handleModalAction(){
+ busy=false;
  const action=document.getElementById('modalBtn').dataset.action||'retry';
  document.getElementById('overlay').classList.remove('show');
  if(action==='next'&&levelIndex<LEVELS.length-1)setLevel(levelIndex+1);
@@ -951,7 +959,7 @@ function newGame(){
  board=makeInitial();tileIds=Array.from({length:H},()=>Array.from({length:W},()=>++tileSerial));
  selected=null;busy=false;score=0;moves=mode==='mission'?currentLevel().moves:START_MOVES;combo=1;specialByTileId.clear();hazardsByTileId.clear();hazardsCleared=0;seedHazards();clearHint();
  document.getElementById('combo').textContent='Собери три одинаковые колбы!';
- document.getElementById('overlay').classList.remove('show');
+ document.getElementById('overlay').classList.remove('show');document.getElementById('mapOverlay').classList.remove('show');document.getElementById('achievementOverlay').classList.remove('show');
  helperMood(null,mode==='endless'?'Бесконечный эксперимент! Посмотрим, какой рекорд ты установишь!':'Привет! Давай смешаем немного магии!');
  updateModeUI();render(false);
 }
