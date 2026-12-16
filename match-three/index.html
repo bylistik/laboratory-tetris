@@ -46,11 +46,29 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 }
 @media(max-width:390px){body{padding-top:6px}.topbar{margin-bottom:5px}.board-panel{padding:6px}.board-wrap{padding:4px}.board{gap:2.5px}.cell{border-radius:7px}.controls .btn{font-size:9px;padding:8px 5px}.side{gap:5px}.card{padding:7px}.stat b{font-size:14px}.mascot-wrap{height:78px}.helper-line{font-size:6.5px;min-height:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Partner mark + responsive mode picker */
+.topbar-right{display:flex;align-items:center;gap:9px}
+.partner-mark{width:43px;height:43px;flex:none;padding:2px;overflow:hidden;border:1px solid #fff9;border-radius:12px;background:#f4f6f7;box-shadow:0 4px 14px #12092755}
+.partner-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.mode-pick{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:-2px 0 9px;padding:4px;border:1px solid #ffffff20;border-radius:12px;background:#1a1532aa}
+.mode-btn{border:1px solid transparent;border-radius:9px;padding:8px 6px;background:transparent;color:#d9cbe8;font-size:8px;line-height:1.1;font-weight:1000;letter-spacing:.8px;cursor:pointer;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.mode-btn.active{background:linear-gradient(100deg,#ffe6a3,#ffa9cf);color:#55304f;border-color:#fff8;box-shadow:0 3px 12px #ff9fc433}
+.mode-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* FLIP-based cell travel; the game logic remains grid-based. */
+.cell{will-change:transform,opacity}
+.cell.new-tile{animation:tileDrop .46s cubic-bezier(.18,.82,.22,1) both;animation-delay:var(--drop-delay,0ms)}
+.cell.matched{animation:gemBurst .34s cubic-bezier(.18,.7,.25,1) forwards}
+.cell.matched .gem{filter:brightness(1.7) drop-shadow(0 0 10px #fff)}
+@keyframes tileDrop{0%{transform:translateY(calc(-1 * var(--drop-distance,80px))) scale(.78);opacity:0;filter:brightness(1.6)}72%{transform:translateY(4px) scale(1.03);opacity:1}100%{transform:translateY(0) scale(1);opacity:1;filter:brightness(1)}}
+@keyframes gemBurst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.18);opacity:1;filter:brightness(2)}100%{transform:scale(.18) rotate(25deg);opacity:0;filter:brightness(2.4)}}
+@media(max-width:760px){.topbar-right{gap:5px}.partner-mark{width:31px;height:31px;border-radius:9px}.mode-pick{gap:3px;margin:-1px 0 6px;padding:3px}.mode-btn{font-size:7px;padding:7px 3px;border-radius:7px}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="logo">⚗</div><div><h1>POTION POP!</h1><p>LABORATORY MATCH-3 PUZZLE</p></div></div><div class="top-tag">✦ 3 В РЯД</div></header>
+<header class="topbar"><div class="brand"><div class="logo">⚗</div><div><h1>POTION POP!</h1><p>LABORATORY MATCH-3 PUZZLE</p></div></div><div class="topbar-right"><div class="partner-mark" title="Мурманскводоканал"><img src="./assets/murmanskvodokanal-logo.webp" alt="Логотип Мурманскводоканала"></div><div class="top-tag">✦ 3 В РЯД</div></div></header>
 <div class="layout">
 <main class="glass board-panel">
  <div class="board-head"><strong>ЛАБОРАТОРИЯ ЭЛИКСИРОВ</strong><span class="level-pill">ЭТАП 01 · ЭКСПЕРИМЕНТ</span></div>
@@ -61,7 +79,8 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 <aside class="side">
  <section class="glass card">
   <h2>ПАРАМЕТРЫ ЭКСПЕРИМЕНТА</h2>
-  <div class="stats"><div class="stat"><small>ОЧКИ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div><div class="stat"><small>ХОДЫ</small><b id="moves">25</b></div><div class="stat"><small>КОМБО</small><b id="comboCount">×1</b></div></div>
+  <div class="mode-pick" role="group" aria-label="Режим игры"><button id="modeMission" class="mode-btn active" aria-pressed="true">МИССИЯ</button><button id="modeEndless" class="mode-btn" aria-pressed="false">∞ БЕСКОНЕЧНЫЙ</button></div>
+  <div class="stats"><div class="stat"><small>ОЧКИ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div><div class="stat"><small id="movesLabel">ХОДЫ</small><b id="moves">25</b></div><div class="stat"><small>КОМБО</small><b id="comboCount">×1</b></div></div>
   <div class="progress"><span id="progressBar"></span></div><div class="goal-row"><span>Цель этапа</span><strong id="goalText">0 / 2 400</strong></div>
  </section>
  <section class="glass helper" id="helper">
@@ -70,7 +89,7 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
   <div class="helper-name">Профессор Пузырёк</div><div class="helper-line" id="helperLine">Привет! Давай смешаем немного магии!</div>
  </section>
  <section class="glass card">
-  <h2>МИССИЯ</h2><div class="mission"><div class="badge-icon">🏆</div><div><b>Смешай эликсиры</b><small>Набери 2 400 очков за 25 ходов.</small></div></div>
+  <h2 id="missionHeading">МИССИЯ</h2><div class="mission"><div class="badge-icon" id="missionIcon">🏆</div><div><b id="missionName">Смешай эликсиры</b><small id="missionDescription">Набери 2 400 очков за 25 ходов.</small></div></div>
   <div class="side-actions" style="margin-top:8px"><button id="shuffleBtn" class="btn">⤨ Перемешать</button><button id="soundBtn" class="btn" aria-pressed="false">♫ Звук выкл.</button></div>
  </section>
  <section class="glass card"><h2>КАК ИГРАТЬ</h2><p class="tip">Выбери сосуд и поменяй его местами с соседним. Собирай линии из трёх и более одинаковых колб или пробирок. Цепочки реакций дают дополнительные очки!</p></section>
@@ -90,8 +109,8 @@ const TYPES=[
  {name:'Реторт-колба',color:'#63e8a7',kind:'retort'},
  {name:'Мерная пробирка',color:'#5bd9dc',kind:'measure'}
 ];
-let board=[],selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,best=Number(localStorage.getItem('potionPopBest')||0),heroTimer=null;
-document.getElementById('best').textContent=best;
+let board=[],tileIds=[],tileSerial=0,mode='mission',selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,bestByMode={mission:Number(localStorage.getItem('potionPopBest')||0),endless:Number(localStorage.getItem('potionPopEndlessBest')||0)},best=0,heroTimer=null;
+best=bestByMode[mode];document.getElementById('best').textContent=best;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rand=()=>Math.floor(Math.random()*TYPES.length);
 const inside=(r,c)=>r>=0&&r<H&&c>=0&&c<W;
@@ -113,7 +132,10 @@ function findMatches(b=board){
  for(let c=0;c<W;c++){let r=0;while(r<H){let end=r+1;while(end<H&&b[end][c]===b[r][c])end++;if(end-r>=3)for(let k=r;k<end;k++)found.add(k*W+c);r=end;}}
  return found;
 }
-function swapIn(b,a,d){const t=b[a.r][a.c];b[a.r][a.c]=b[d.r][d.c];b[d.r][d.c]=t;}
+function swapIn(b,a,d){
+ const t=b[a.r][a.c];b[a.r][a.c]=b[d.r][d.c];b[d.r][d.c]=t;
+ if(b===board&&tileIds.length){const id=tileIds[a.r][a.c];tileIds[a.r][a.c]=tileIds[d.r][d.c];tileIds[d.r][d.c]=id;}
+}
 function hasMove(b){
  for(let r=0;r<H;r++)for(let c=0;c<W;c++)for(const [dr,dc] of [[1,0],[0,1]]){
   const rr=r+dr,cc=c+dc;if(!inside(rr,cc))continue;
@@ -161,22 +183,49 @@ function vesselSvg(index,uid){
   '<path d="M18 20 Q20 18 23 20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>'+ticks+
   '<circle cx="46" cy="19" r="2.4" fill="#fff" opacity=".85"/><circle cx="46" cy="19" r="4" fill="none" stroke="#fff" opacity=".45"/></svg>';
 }
-function render(){
+function render(animate=true){
+ const previous=new Map();
+ if(animate){
+  boardEl.querySelectorAll('.cell[data-tile-id]').forEach(el=>{
+   const rect=el.getBoundingClientRect();previous.set(el.dataset.tileId,rect);
+  });
+ }
  boardEl.innerHTML='';
+ const cellSize=boardEl.clientWidth/W;
  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
   const v=board[r][c],btn=document.createElement('button');btn.type='button';
+  const id=String(tileIds[r][c]);
   btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
-  btn.dataset.r=r;btn.dataset.c=c;btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',TYPES[v].name+', ряд '+(r+1)+', колонка '+(c+1));
-  btn.innerHTML='<span class="gem">'+vesselSvg(v,r+'x'+c)+'</span>';
+  btn.dataset.r=r;btn.dataset.c=c;btn.dataset.tileId=id;btn.setAttribute('role','gridcell');
+  btn.setAttribute('aria-label',TYPES[v].name+', ряд '+(r+1)+', колонка '+(c+1));
+  btn.innerHTML='<span class="gem">'+vesselSvg(v,id)+'</span>';
   btn.addEventListener('click',()=>pick(r,c));boardEl.appendChild(btn);
+  if(animate){
+   const old=previous.get(id);
+   if(old){
+    const rect=btn.getBoundingClientRect(),dx=old.left-rect.left,dy=old.top-rect.top;
+    if(Math.abs(dx)+Math.abs(dy)>1){
+     if(btn.animate)btn.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:380,easing:'cubic-bezier(.2,.78,.2,1)'});
+    }
+   }else{
+    btn.classList.add('new-tile');
+    btn.style.setProperty('--drop-distance',Math.min(390,(r+1)*(cellSize+5))+'px');
+    btn.style.setProperty('--drop-delay',(r*14)+'ms');
+   }
+  }
  }
  updateHud();
 }
 function updateHud(){
  document.getElementById('score').textContent=score.toLocaleString('ru-RU');document.getElementById('best').textContent=best.toLocaleString('ru-RU');
- document.getElementById('moves').textContent=moves;document.getElementById('comboCount').textContent='×'+combo;
- document.getElementById('goalText').textContent=score.toLocaleString('ru-RU')+' / '+GOAL.toLocaleString('ru-RU');
- document.getElementById('progressBar').style.width=Math.min(100,score/GOAL*100)+'%';
+ document.getElementById('moves').textContent=mode==='endless'?'∞':moves;document.getElementById('movesLabel').textContent=mode==='endless'?'БЕЗ ЛИМИТА':'ХОДЫ';document.getElementById('comboCount').textContent='×'+combo;
+ if(mode==='endless'){
+  document.getElementById('goalText').textContent='БЕСКОНЕЧНЫЙ · РЕКОРД';
+  document.getElementById('progressBar').style.width=(score%GOAL)/GOAL*100+'%';
+ }else{
+  document.getElementById('goalText').textContent=score.toLocaleString('ru-RU')+' / '+GOAL.toLocaleString('ru-RU');
+  document.getElementById('progressBar').style.width=Math.min(100,score/GOAL*100)+'%';
+ }
 }
 function helperMood(mood,line){
  const card=document.getElementById('helper');card.classList.remove('cheer','surprise','worry');
@@ -194,7 +243,7 @@ function pick(r,c){
 async function trySwap(a,b){
  busy=true;swapIn(board,a,b);render();await sleep(130);const matches=findMatches();
  if(!matches.size){swapIn(board,a,b);render();for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.add('invalid');}await sleep(360);render();busy=false;return;}
- moves--;combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
+ if(mode==='mission')moves--;combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
 }
 function cellEl(p){return boardEl.querySelector('[data-r="'+p.r+'"][data-c="'+p.c+'"]');}
 async function resolve(matches){
@@ -204,18 +253,32 @@ async function resolve(matches){
   playTone(440+combo*95,.09);
   document.getElementById('combo').textContent=combo>1?'ЦЕПОЧКА ×'+combo+'!':'ЭЛИКСИРЫ СМЕШАНЫ!';
   if(combo===1)helperMood('cheer','Ура! Колбы смешались — отличная реакция!');
-  score+=matches.size*60*combo;await sleep(280);
-  cells.forEach(p=>board[p.r][p.c]=null);
-  for(let c=0;c<W;c++){let write=H-1;for(let r=H-1;r>=0;r--)if(board[r][c]!==null){board[write][c]=board[r][c];write--;}for(let r=write;r>=0;r--)board[r][c]=rand();}
-  render();boardEl.querySelectorAll('.cell').forEach(el=>el.classList.add('falling'));await sleep(230);
+  score+=matches.size*60*combo;await sleep(350);
+  cells.forEach(p=>{board[p.r][p.c]=null;tileIds[p.r][p.c]=null;});
+  // Compact each column while carrying stable tile IDs, so surviving flasks slide to their new cells.
+  for(let c=0;c<W;c++){
+   const kept=[];
+   for(let r=H-1;r>=0;r--)if(board[r][c]!==null)kept.push({type:board[r][c],id:tileIds[r][c]});
+   let i=0;
+   for(let r=H-1;r>=0;r--){
+    if(i<kept.length){board[r][c]=kept[i].type;tileIds[r][c]=kept[i].id;i++;}
+    else{board[r][c]=rand();tileIds[r][c]=++tileSerial;}
+   }
+  }
+  render(true);
+  await sleep(500);
   matches=findMatches();combo++;
  }
  if(combo>2){document.getElementById('combo').textContent='СУПЕР-РЕАКЦИЯ ×'+(combo-1)+'!';helperMood('cheer','Невероятно! Цепная реакция!');}
  else document.getElementById('combo').textContent='Отличный ход!';
- updateHud();if(score>best){best=score;localStorage.setItem('potionPopBest',best);}
+ updateHud();
+ if(score>best){best=score;bestByMode[mode]=best;localStorage.setItem(mode==='endless'?'potionPopEndlessBest':'potionPopBest',best);}
 }
 function checkEnd(){
- if(score>=GOAL){endGame(true);return;}if(moves<=0){endGame(false);return;}
+ if(mode==='mission'){
+  if(score>=GOAL){endGame(true);return;}
+  if(moves<=0){endGame(false);return;}
+ }
  if(!hasMove(board)){document.getElementById('combo').textContent='Перемешиваем образцы…';shuffleBoard(false);}
 }
 function endGame(won){
@@ -225,15 +288,37 @@ function endGame(won){
  document.getElementById('modalText').textContent=won?'Ты выполнил миссию и набрал '+score.toLocaleString('ru-RU')+' очков!':'Ходы закончились. Результат — '+score.toLocaleString('ru-RU')+' очков. Попробуем ещё раз?';
  document.getElementById('modalBtn').textContent='Новая игра';document.getElementById('overlay').classList.add('show');
 }
+function updateModeUI(){
+ const mission=mode==='mission';
+ const a=document.getElementById('modeMission'),b=document.getElementById('modeEndless');
+ a.classList.toggle('active',mission);b.classList.toggle('active',!mission);
+ a.setAttribute('aria-pressed',String(mission));b.setAttribute('aria-pressed',String(!mission));
+ document.getElementById('missionHeading').textContent=mission?'МИССИЯ':'БЕСКОНЕЧНЫЙ РЕЖИМ';
+ document.getElementById('missionIcon').textContent=mission?'🏆':'∞';
+ document.getElementById('missionName').textContent=mission?'Смешай эликсиры':'Игра без конца';
+ document.getElementById('missionDescription').textContent=mission?'Набери 2 400 очков за 25 ходов.':'Ходов нет. Играй на рекорд и собирай комбо!';
+}
+function setMode(next){
+ if(busy)return;
+ mode=next;best=bestByMode[mode];moves=START_MOVES;updateModeUI();newGame();
+}
 function newGame(){
- board=makeInitial();selected=null;busy=false;score=0;moves=START_MOVES;combo=1;clearHint();
- document.getElementById('combo').textContent='Собери три одинаковые колбы!';document.getElementById('overlay').classList.remove('show');
- helperMood(null,'Привет! Давай смешаем немного магии!');render();
+ board=makeInitial();tileIds=Array.from({length:H},()=>Array.from({length:W},()=>++tileSerial));
+ selected=null;busy=false;score=0;moves=START_MOVES;combo=1;clearHint();
+ document.getElementById('combo').textContent='Собери три одинаковые колбы!';
+ document.getElementById('overlay').classList.remove('show');
+ helperMood(null,mode==='endless'?'Бесконечный эксперимент! Посмотрим, какой рекорд ты установишь!':'Привет! Давай смешаем немного магии!');
+ updateModeUI();render(false);
 }
 function shuffleBoard(cost=true){
- if(busy)return;busy=true;if(cost)moves=Math.max(0,moves-1);
- const vals=board.flat();let candidate;do{candidate=vals.slice().sort(()=>Math.random()-.5);board=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W));}while(findMatches().size||!hasMove(board));
- selected=null;render();busy=false;if(cost)checkEnd();
+ if(busy)return;busy=true;if(mode==='endless')cost=false;if(cost&&mode==='mission')moves=Math.max(0,moves-1);
+ const items=board.flat().map((type,i)=>({type,id:tileIds[Math.floor(i/W)][i%W]}));let candidate;
+ do{
+  candidate=items.slice().sort(()=>Math.random()-.5);
+  board=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W).map(x=>x.type));
+  tileIds=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W).map(x=>x.id));
+ }while(findMatches().size||!hasMove(board));
+ selected=null;render(true);busy=false;if(cost&&mode==='mission')checkEnd();
 }
 function clearHint(){clearTimeout(hintTimer);boardEl.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));}
 function showHint(){
@@ -248,12 +333,14 @@ function playTone(freq,duration){
   const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02);
  }catch(e){}
 }
+document.getElementById('modeMission').addEventListener('click',()=>setMode('mission'));
+document.getElementById('modeEndless').addEventListener('click',()=>setMode('endless'));
 document.getElementById('newBtn').addEventListener('click',newGame);
 document.getElementById('hintBtn').addEventListener('click',showHint);
 document.getElementById('shuffleBtn').addEventListener('click',()=>shuffleBoard(true));
 document.getElementById('modalBtn').addEventListener('click',newGame);
 document.getElementById('soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ Звук вкл.':'♫ Звук выкл.';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)playTone(660,.12);});
-newGame();
+updateModeUI();newGame();
 })();
 </script>
 </body>
