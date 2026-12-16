@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#17103B"/><stop offset=".48" stop-color="#101A43"/><stop offset="1" stop-color="#101D39"/></linearGradient>
+ <radialGradient id="centerGlow" cx="0" cy="0" r="1" gradientTransform="matrix(0 620 -920 0 800 390)" gradientUnits="userSpaceOnUse"><stop stop-color="#5A45B4" stop-opacity=".42"/><stop offset=".55" stop-color="#192A69" stop-opacity=".16"/><stop offset="1" stop-color="#11142D" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientTransform="matrix(280 260 -220 237 90 340)" gradientUnits="userSpaceOnUse"><stop stop-color="#27D9F7" stop-opacity=".28"/><stop offset="1" stop-color="#27D9F7" stop-opacity="0"/></radialGradient>
+ <radialGradient id="pinkGlow" cx="0" cy="0" r="1" gradientTransform="matrix(-270 300 -230 -207 1510 400)" gradientUnits="userSpaceOnUse"><stop stop-color="#F34CC8" stop-opacity=".3"/><stop offset="1" stop-color="#F34CC8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#89A8DD"/><stop offset=".2" stop-color="#3D4D8A"/><stop offset=".52" stop-color="#171C4D"/><stop offset=".78" stop-color="#6C5AAE"/><stop offset="1" stop-color="#1A2755"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9FFFF" stop-opacity=".82"/><stop offset=".18" stop-color="#9DEEFF" stop-opacity=".2"/><stop offset=".55" stop-color="#68C8FF" stop-opacity=".12"/><stop offset="1" stop-color="#E9AFFF" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="liquidC" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#71F6FF" stop-opacity=".65"/><stop offset=".4" stop-color="#13C6F0" stop-opacity=".8"/><stop offset="1" stop-color="#2360D6" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="liquidP" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFB2F1" stop-opacity=".72"/><stop offset=".36" stop-color="#EF4BC7" stop-opacity=".82"/><stop offset="1" stop-color="#8B38D5" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="liquidG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D2FF9B" stop-opacity=".78"/><stop offset=".4" stop-color="#68E36E" stop-opacity=".86"/><stop offset="1" stop-color="#1A9C89" stop-opacity=".96"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF1B2"/><stop offset=".5" stop-color="#D98A54"/><stop offset="1" stop-color="#71446C"/></linearGradient>
+ <filter id="glowC" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowP" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="11" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+ <clipPath id="tankLeft"><rect x="12" y="142" width="205" height="463" rx="76"/></clipPath>
+ <clipPath id="tankRight"><rect x="1374" y="182" width="205" height="430" rx="76"/></clipPath>
+ <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D9E5FF" opacity=".22"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#wall)"/>
+<rect width="1600" height="1000" fill="url(#centerGlow)"/>
+<rect width="1600" height="1000" fill="url(#cyanGlow)"/>
+<rect width="1600" height="1000" fill="url(#pinkGlow)"/>
+<rect width="1600" height="790" fill="url(#dots)" opacity=".4"/>
+<!-- arched laboratory window -->
+<path d="M473 0H1127L1060 182H540L473 0Z" fill="#171644" stroke="#5C55A7" stroke-width="14"/>
+<path d="M516 0H1084L1035 143H565L516 0Z" fill="#172B70" stroke="#8D79E7" stroke-width="7"/>
+<path d="M800 0V142M560 72H1040" stroke="#687DE2" stroke-width="6" opacity=".7"/>
+<path d="M544 0L610 140M1056 0L990 140" stroke="#B6A3FF" stroke-width="3" opacity=".5"/>
+<circle cx="800" cy="54" r="17" fill="#C5EFFF" opacity=".8" filter="url(#glowC)"/>
+<circle cx="800" cy="54" r="5" fill="#fff"/>
+<g fill="#B5C9FF" opacity=".72"><circle cx="665" cy="45" r="2"/><circle cx="716" cy="91" r="1.8"/><circle cx="935" cy="37" r="2.2"/><circle cx="987" cy="82" r="1.5"/><circle cx="760" cy="21" r="1.3"/><circle cx="875" cy="108" r="1.6"/></g>
+<!-- rear shelves and wall braces -->
+<g stroke="url(#metal)" stroke-width="19" stroke-linecap="round">
+ <path d="M38 270H440M48 484H410M1166 272H1564M1194 485H1558"/>
+ <path d="M65 240V520M392 240V522M1208 238V519M1535 238V524"/>
+</g>
+<g stroke="#91DDFB" stroke-width="2.5" opacity=".62"><path d="M41 260H439M1170 262H1563M53 474H405M1196 475H1555"/></g>
+<!-- left glass tank -->
+<rect x="3" y="131" width="224" height="494" rx="84" fill="#0B123D" stroke="url(#metal)" stroke-width="17"/>
+<rect x="12" y="142" width="205" height="463" rx="76" fill="url(#glass)" stroke="#B2F4FF" stroke-width="5"/>
+<g clip-path="url(#tankLeft)">
+ <path d="M-5 376Q50 348 106 375T228 372V620H-5V376Z" fill="url(#liquidC)"/>
+ <path d="M-5 375Q50 347 106 375T228 372" stroke="#C9FFFF" stroke-width="5" opacity=".75" filter="url(#glowC)"/>
+ <g fill="#BFFBFF" opacity=".72"><circle cx="57" cy="482" r="14"/><circle cx="154" cy="426" r="8"/><circle cx="105" cy="539" r="6"/><circle cx="184" cy="562" r="11"/><circle cx="36" cy="575" r="7"/></g>
+ <g fill="#fff"><circle cx="53" cy="477" r="4"/><circle cx="151" cy="423" r="2.5"/><circle cx="102" cy="536" r="2"/></g>
+ <path d="M34 166Q24 265 38 339" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".3"/>
+</g>
+<rect x="6" y="122" width="219" height="35" rx="16" fill="url(#metal)" stroke="#A8EFFF" stroke-width="4"/>
+<path d="M31 131H196" stroke="#fff" stroke-width="3" opacity=".65"/>
+<rect x="20" y="595" width="191" height="28" rx="12" fill="url(#metal)" stroke="#73DDF9" stroke-width="3"/>
+<circle cx="111" cy="105" r="35" fill="#16224D" stroke="#6F91D7" stroke-width="9"/>
+<circle cx="111" cy="105" r="21" fill="#FFCF78" filter="url(#glowP)"/>
+<circle cx="111" cy="105" r="13" fill="#FFF2BB"/>
+<!-- right glass tank -->
+<rect x="1365" y="170" width="224" height="464" rx="83" fill="#100D39" stroke="url(#metal)" stroke-width="17"/>
+<rect x="1374" y="182" width="205" height="430" rx="76" fill="url(#glass)" stroke="#F3B1FF" stroke-width="5"/>
+<g clip-path="url(#tankRight)">
+ <path d="M1368 360Q1420 332 1477 360T1590 355V626H1368V360Z" fill="url(#liquidP)"/>
+ <path d="M1368 360Q1420 332 1477 360T1590 355" stroke="#FFD8FF" stroke-width="5" opacity=".78" filter="url(#glowP)"/>
+ <g fill="#FFE3FF" opacity=".72"><circle cx="1412" cy="471" r="13"/><circle cx="1509" cy="418" r="8"/><circle cx="1461" cy="545" r="6"/><circle cx="1550" cy="562" r="10"/></g>
+ <g fill="#fff"><circle cx="1408" cy="467" r="4"/><circle cx="1507" cy="415" r="2.5"/><circle cx="1547" cy="558" r="3"/></g>
+ <path d="M1402 205Q1392 278 1404 328" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".26"/>
+</g>
+<rect x="1368" y="160" width="219" height="35" rx="16" fill="url(#metal)" stroke="#F1B5FF" stroke-width="4"/>
+<rect x="1380" y="604" width="193" height="30" rx="12" fill="url(#metal)" stroke="#E9A8FF" stroke-width="3"/>
+<!-- copper pipes -->
+<g stroke="url(#gold)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 690H170Q201 690 201 659V630"/>
+ <path d="M1600 700H1450Q1419 700 1419 669V636"/>
+ <path d="M0 89H230Q256 89 256 115V142"/>
+ <path d="M1600 100H1380Q1350 100 1350 130V168"/>
+ <path d="M210 0V76Q210 102 236 102H278"/>
+ <path d="M1398 0V61Q1398 85 1374 85H1322"/>
+</g>
+<g stroke="#FFE7AC" stroke-width="3" opacity=".75"><path d="M0 681H170M1600 691H1450M0 80H230M1600 91H1380"/></g>
+<g fill="url(#metal)" stroke="#9ECFF6" stroke-width="3">
+ <circle cx="201" cy="658" r="17"/><circle cx="1419" cy="669" r="17"/><circle cx="256" cy="115" r="14"/><circle cx="1350" cy="130" r="14"/>
+</g>
+<!-- shelves and bottles left -->
+<g>
+ <rect x="20" y="280" width="395" height="17" rx="7" fill="url(#metal)" stroke="#8B90E7" stroke-width="3"/>
+ <rect x="44" y="494" width="356" height="17" rx="7" fill="url(#metal)" stroke="#8B90E7" stroke-width="3"/>
+ <g stroke="#D7E8FF" stroke-width="3" fill="url(#glass)">
+  <path d="M264 215h18v20l19 35q4 10-7 10h-42q-10 0-5-10l17-35z"/>
+  <path d="M334 202h16v16l20 38q3 10-7 10h-42q-10 0-6-10l19-38z"/>
+  <path d="M91 422h16v13l14 28q4 8-5 8H82q-9 0-5-8l14-28z"/>
+  <path d="M160 406h18v17l15 30q4 10-7 10h-36q-9 0-5-10l15-30z"/>
+  <path d="M248 405h18v17l15 30q4 10-7 10h-36q-9 0-5-10l15-30z"/>
+  <path d="M325 421h15v14l13 27q3 9-6 9h-29q-9 0-5-9l12-27z"/>
+ </g>
+ <g fill="url(#liquidG)" opacity=".95"><path d="M254 262h51l5 15h-61z"/><path d="M325 249h48l4 14h-56z"/></g>
+ <g fill="url(#liquidP)" opacity=".88"><path d="M84 449h42l4 20H80z"/><path d="M153 451h44l4 21h-52z"/></g>
+ <g fill="url(#liquidC)" opacity=".9"><path d="M241 448h44l5 19h-54z"/><path d="M321 454h40l4 17h-48z"/></g>
+ <g fill="#fff" opacity=".55"><path d="M269 239h3v29h-3z"/><path d="M339 226h3v28h-3z"/><path d="M96 443h3v19h-3z"/></g>
+</g>
+<!-- shelves and bottles right -->
+<g>
+ <rect x="1180" y="282" width="393" height="17" rx="7" fill="url(#metal)" stroke="#8B90E7" stroke-width="3"/>
+ <rect x="1200" y="497" width="355" height="17" rx="7" fill="url(#metal)" stroke="#8B90E7" stroke-width="3"/>
+ <g stroke="#D7E8FF" stroke-width="3" fill="url(#glass)">
+  <path d="M1242 219h18v19l18 34q4 10-7 10h-40q-10 0-5-10l16-34z"/>
+  <path d="M1311 210h16v16l19 36q3 10-7 10h-40q-10 0-6-10l18-36z"/>
+  <path d="M1461 421h16v14l15 29q4 9-6 9h-35q-9 0-5-9l15-29z"/>
+  <path d="M1530 405h18v17l15 30q4 10-7 10h-36q-9 0-5-10l15-30z"/>
+  <path d="M1245 421h15v14l14 27q4 9-6 9h-30q-9 0-5-9l12-27z"/>
+  <path d="M1320 420h17v16l15 29q4 10-6 10h-35q-10 0-6-10l15-29z"/>
+ </g>
+ <g fill="url(#liquidC)" opacity=".94"><path d="M1230 262h55l5 14h-64z"/><path d="M1300 254h53l5 16h-62z"/></g>
+ <g fill="url(#liquidG)" opacity=".9"><path d="M1454 448h45l5 17h-55z"/><path d="M1522 451h43l4 18h-52z"/></g>
+ <g fill="url(#liquidP)" opacity=".9"><path d="M1238 452h38l4 17h-48z"/><path d="M1312 453h45l4 17h-53z"/></g>
+</g>
+<!-- glowing reactor vessels in lower corners -->
+<g filter="url(#glowC)" opacity=".72"><circle cx="302" cy="756" r="31" fill="#31DFFF" fill-opacity=".12" stroke="#33DFFF" stroke-width="3"/><circle cx="1290" cy="757" r="34" fill="#67F2BC" fill-opacity=".13" stroke="#8AFFD5" stroke-width="3"/></g>
+<g stroke="#9AEFFF" stroke-width="4" fill="url(#glass)">
+ <path d="M279 704h30v28l31 52q6 15-12 15h-68q-17 0-10-15l29-52z"/>
+ <path d="M1268 697h30v31l31 53q6 15-12 15h-68q-17 0-10-15l29-53z"/>
+</g>
+<path d="M266 772h77q0 26-38 26t-39-26z" fill="url(#liquidC)" opacity=".92"/>
+<path d="M1255 769h79q0 26-39 26t-40-26z" fill="url(#liquidG)" opacity=".92"/>
+<!-- floor and reflected light -->
+<path d="M0 736H1600V1000H0V736Z" fill="#0B102D" fill-opacity=".54"/>
+<path d="M0 756H1600" stroke="#8398E8" stroke-opacity=".42" stroke-width="5"/>
+<g stroke-width="2" opacity=".23">
+ <path d="M0 820H1600M0 900H1600M0 972H1600" stroke="#8C9DEB"/>
+ <path d="M280 756L80 1000M520 756L410 1000M800 756V1000M1080 756L1190 1000M1320 756L1510 1000" stroke="#5A79D0"/>
+</g>
+<path d="M0 755H330L200 1000H0ZM1600 755H1270L1400 1000H1600Z" fill="#25104E" fill-opacity=".35"/>
+<ellipse cx="800" cy="825" rx="510" ry="80" fill="#7B75FF" fill-opacity=".12" filter="url(#soft)"/>
+<!-- floating bubbles -->
+<g stroke="#B8F4FF" stroke-width="2" fill="#91EEFF" fill-opacity=".1">
+ <circle cx="358" cy="180" r="11"/><circle cx="392" cy="143" r="5"/><circle cx="1196" cy="162" r="9"/><circle cx="1157" cy="210" r="4"/>
+ <circle cx="462" cy="576" r="7"/><circle cx="1112" cy="561" r="8"/><circle cx="1268" cy="664" r="5"/><circle cx="374" cy="660" r="4"/>
+</g>
+<g fill="#fff" opacity=".72"><circle cx="354" cy="176" r="3"/><circle cx="1193" cy="158" r="2.5"/><circle cx="459" cy="573" r="2"/><circle cx="1109" cy="558" r="2.3"/></g>
+<!-- wall status lights -->
+<g filter="url(#glowP)"><circle cx="452" cy="314" r="5" fill="#F9D783"/><circle cx="1148" cy="314" r="5" fill="#7AF0FF"/><circle cx="451" cy="464" r="4" fill="#D77BFF"/><circle cx="1148" cy="464" r="4" fill="#8BF8D8"/></g>
+</svg>
