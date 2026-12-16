@@ -604,6 +604,27 @@ body:after{
 }
 @media(prefers-reduced-motion:reduce){body:after{animation:none}}
 
+
+/* VISUAL STATUS EFFECTS: the condition is painted on the vessel itself. */
+.hazard-badge{display:none!important}
+.cell.has-hazard:after{opacity:.08}
+.hazard-overlay{
+ position:absolute;inset:0;z-index:2;display:grid;place-items:center;
+ width:100%;height:100%;pointer-events:none;overflow:visible;
+ filter:drop-shadow(0 1px 3px #071a42aa);
+}
+.hazard-overlay svg{display:block;width:100%;height:100%;overflow:visible}
+.hazard-overlay.ice{filter:drop-shadow(0 0 3px #c9f8ff) drop-shadow(0 2px 3px #1a5d9a88)}
+.hazard-overlay.ice svg{animation:frostGlint 2.8s ease-in-out infinite alternate}
+.hazard-overlay.foam{filter:drop-shadow(0 1px 3px #087f8377)}
+.hazard-overlay.foam svg{animation:foamWobble 2.2s ease-in-out infinite}
+@keyframes frostGlint{from{opacity:.88}to{opacity:1;filter:brightness(1.13) saturate(1.15)}}
+@keyframes foamWobble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.018)}}
+.cell.has-hazard .gem{filter:drop-shadow(0 3px 4px #160b3577) saturate(.82) brightness(1.04)}
+.cell.has-hazard.ice .gem{filter:drop-shadow(0 0 5px #bdefff) saturate(.52) brightness(1.13)}
+.cell.has-hazard.foam .gem{filter:drop-shadow(0 3px 4px #160b3577) saturate(.92)}
+@media(prefers-reduced-motion:reduce){.hazard-overlay svg{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1002,6 +1023,46 @@ function vesselSvg(index,uid){
   '<circle cx="46" cy="19" r="2.7" fill="#fff" opacity=".96"/><circle cx="46" cy="19" r="5" fill="none" stroke="#fff" stroke-width=".7" opacity=".55"/>'+ticks+
   '</svg>';
 }
+function hazardOverlaySvg(index,uid,type){
+ const id='h'+uid;
+ const paths=[
+  'M25 7 H39 V21 L53 48 Q57 57 47 57 H17 Q7 57 11 48 L25 21 Z',
+  'M23 7 H41 V42 A9 9 0 0 1 23 42 Z',
+  'M25 7 H39 V22 Q53 29 53 43 A21 21 0 0 1 11 43 Q11 29 25 22 Z',
+  'M14 13 H23 V7 H41 V13 H50 L47 54 Q47 58 42 58 H22 Q17 58 17 54 Z',
+  'M25 7 H39 V23 L47 32 Q57 44 49 53 Q42 60 24 57 Q8 53 15 37 L25 23 Z',
+  'M25 7 H39 V48 Q39 58 32 58 Q25 58 25 48 Z'
+ ];
+ const p=paths[index]||paths[0];
+ const defs='<defs><clipPath id="'+id+'clip"><path d="'+p+'"/></clipPath>'+
+  '<linearGradient id="'+id+'ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff" stop-opacity=".88"/><stop offset=".32" stop-color="#d8f8ff" stop-opacity=".54"/><stop offset=".68" stop-color="#8edfff" stop-opacity=".43"/><stop offset="1" stop-color="#efffff" stop-opacity=".78"/></linearGradient>'+
+  '<linearGradient id="'+id+'foam" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".36" stop-color="#d8fff7"/><stop offset="1" stop-color="#72e8d9" stop-opacity=".96"/></linearGradient>'+
+  '<filter id="'+id+'glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.15" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ let art='';
+ if(type==='ice'){
+  art='<g clip-path="url(#'+id+'clip)">'+
+   '<path d="'+p+'" fill="url(#'+id+'ice)" opacity=".72"/>'+
+   '<path d="M8 39 Q17 34 24 39 T40 38 T57 39 L60 65 H5Z" fill="#eaffff" opacity=".34"/>'+
+   '<path d="M10 25 Q17 28 21 24 L25 31 L29 26 L34 31 L40 24 L44 29 L53 23" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'+
+   '<path d="M13 44 L20 39 L24 44 L29 39 M38 46 L43 40 L48 44 L54 39 M22 55 L28 50 L33 55" fill="none" stroke="#f7ffff" stroke-width="1.4" stroke-linecap="round" opacity=".83"/>'+
+   '<path d="M32 13v13m-5-8 10 5m-10 0 10-5M18 33v8m-3-5 6 3m-6 0 6-3M47 31v9m-4-6 8 3m-8 0 8-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".95" filter="url(#'+id+'glow)"/>'+
+   '<g fill="#fff" opacity=".92"><circle cx="17" cy="29" r="1.4"/><circle cx="24" cy="35" r="1"/><circle cx="43" cy="33" r="1.6"/><circle cx="51" cy="47" r="1.2"/><circle cx="19" cy="50" r="1.1"/><circle cx="35" cy="43" r=".9"/></g>'+
+   '<path d="M13 15L17 19L13 23L9 19Z M48 11L52 15L48 19L44 15Z" fill="#fff" stroke="#dffaff" stroke-width=".8" opacity=".95"/>'+
+   '</g>'+
+   '<path d="M25 7 H39 M18 29 Q13 36 13 43 M46 30 Q52 38 51 44" fill="none" stroke="#f5ffff" stroke-width="2.4" stroke-linecap="round" opacity=".86"/>';
+ }else{
+  art='<g clip-path="url(#'+id+'clip)">'+
+   '<path d="'+p+'" fill="#b9fff4" opacity=".1"/>'+
+   '<path d="M8 42 Q9 34 16 36 Q18 28 26 33 Q31 25 38 32 Q47 26 49 36 Q57 36 57 45 Q55 52 47 51 H16 Q8 50 8 42Z" fill="url(#'+id+'foam)" stroke="#fff" stroke-width="1.25"/>'+
+   '<path d="M11 45 Q19 40 26 45 T42 44 T55 44 L56 65 H8Z" fill="#8af2df" opacity=".74"/>'+
+   '<path d="M16 48 Q14 53 18 57 M32 48 Q28 55 31 60 M47 47 Q43 53 47 58" fill="none" stroke="#ecfffb" stroke-width="3.1" stroke-linecap="round"/>'+
+   '<g fill="#fff" stroke="#a9f7e9" stroke-width=".9"><circle cx="17" cy="36" r="4.1"/><circle cx="26" cy="31" r="3.6"/><circle cx="37" cy="34" r="4.4"/><circle cx="48" cy="37" r="3.4"/><circle cx="23" cy="46" r="2.2"/><circle cx="41" cy="47" r="2.6"/></g>'+
+   '<g fill="#fff" opacity=".9"><circle cx="12" cy="22" r="2.4"/><circle cx="52" cy="25" r="1.8"/><circle cx="45" cy="16" r="1.3"/></g>'+
+   '<path d="M12 17 Q14 11 18 16 M47 23 Q51 18 54 22" fill="none" stroke="#eafffc" stroke-width="1.8" stroke-linecap="round"/>'+
+   '</g>';
+ }
+ return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+defs+art+'</svg>';
+}
 let lastRenderAnimations=Promise.resolve();
 function animateTile(element,fromTransform,toTransform,duration,easing,fromOpacity=1,toOpacity=1){
  if(typeof element.animate==='function'){
@@ -1064,12 +1125,16 @@ function render(animate=false){
   }else if(badge){badge.remove();delete btn.dataset.special;}
   btn.classList.toggle('has-special',!!power);
   const hazard=hazardsByTileId.get(Number(id));
-  let hazardBadge=btn.querySelector('.hazard-badge');
+  let hazardVisual=btn.querySelector('.hazard-overlay');
   if(hazard){
-   if(!hazardBadge){hazardBadge=document.createElement('span');btn.appendChild(hazardBadge);}
-   hazardBadge.className='hazard-badge '+hazard;hazardBadge.textContent=hazard==='ice'?'❄':'🫧';
+   if(!hazardVisual){hazardVisual=document.createElement('span');btn.appendChild(hazardVisual);}
+   if(hazardVisual.dataset.kind!==hazard||hazardVisual.dataset.type!==String(v)){
+    hazardVisual.className='hazard-overlay '+hazard;
+    hazardVisual.dataset.kind=hazard;hazardVisual.dataset.type=String(v);
+    hazardVisual.innerHTML=hazardOverlaySvg(v,id,hazard);
+   }
    btn.dataset.hazard=hazard;
-  }else if(hazardBadge){hazardBadge.remove();delete btn.dataset.hazard;}
+  }else if(hazardVisual){hazardVisual.remove();delete btn.dataset.hazard;}
   btn.classList.toggle('has-hazard',!!hazard);
   btn.setAttribute('aria-label',TYPES[v].name+(power?', '+SPECIAL_META[power].name:'')+(hazard?', '+(hazard==='ice'?'заморожен':'покрыт пеной'):'')+', ряд '+(r+1)+', колонка '+(c+1));
   boardEl.appendChild(btn);
