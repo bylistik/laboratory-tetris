@@ -179,7 +179,7 @@ body{height:100svh;min-height:100svh;overflow:hidden;padding:9px}
  </section>
  <section class="glass card">
   <h2 id="missionHeading">МИССИЯ</h2><div class="mission"><div class="badge-icon" id="missionIcon">🏆</div><div><b id="missionName">Смешай эликсиры</b><small id="missionDescription">Набери 2 400 очков за 25 ходов.</small></div></div>
-  <div class="side-actions" style="margin-top:8px"><button id="shuffleBtn" class="btn">⤨ Перемешать</button><button id="soundBtn" class="btn" aria-pressed="false">♫ Звук выкл.</button></div>
+  <div class="side-actions" style="margin-top:8px"><button id="shuffleBtn" class="btn">⤨ Перемешать</button><button id="soundBtn" class="btn" aria-pressed="false">♫ Музыка выкл.</button></div>
  </section>
  <section class="glass card"><h2>КАК ИГРАТЬ</h2><p class="tip">Выбери сосуд и поменяй его местами с соседним. Собирай линии из трёх и более одинаковых колб или пробирок. Цепочки реакций дают дополнительные очки!</p></section>
 </aside>
@@ -198,7 +198,7 @@ const TYPES=[
  {name:'Реторт-колба',color:'#63e8a7',kind:'retort'},
  {name:'Мерная пробирка',color:'#5bd9dc',kind:'measure'}
 ];
-let board=[],tileIds=[],tileSerial=0,mode='mission',selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,bestByMode={mission:Number(localStorage.getItem('potionPopBest')||0),endless:Number(localStorage.getItem('potionPopEndlessBest')||0)},best=0,heroTimer=null;
+let board=[],tileIds=[],tileSerial=0,mode='mission',selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,musicBus=null,musicTimer=null,musicStep=0,musicNextTime=0,bestByMode={mission:Number(localStorage.getItem('potionPopBest')||0),endless:Number(localStorage.getItem('potionPopEndlessBest')||0)},best=0,heroTimer=null;
 best=bestByMode[mode];document.getElementById('best').textContent=best;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rand=()=>Math.floor(Math.random()*TYPES.length);
@@ -392,7 +392,7 @@ function checkEnd(){
 function endGame(won){
  busy=true;helperMood(won?'cheer':'worry',won?'Эксперимент удался! Ты настоящий мастер эликсиров!':'Пробирки перепутались. Попробуем ещё раз?');
  document.getElementById('modalIcon').textContent=won?'🧪':'🫧';
- document.getElementById('modalTitle').textContent=won?'Эксперимент удался!':'Новый опыт?';
+ document.getElementById('modalTitle').textContent=won?'Полный Сычуль!':'Новый опыт?';
  document.getElementById('modalText').textContent=won?'Ты выполнил миссию и набрал '+score.toLocaleString('ru-RU')+' очков!':'Ходы закончились. Результат — '+score.toLocaleString('ru-RU')+' очков. Попробуем ещё раз?';
  document.getElementById('modalBtn').textContent='Новая игра';document.getElementById('overlay').classList.add('show');
 }
@@ -435,10 +435,102 @@ function showHint(){
  document.getElementById('combo').textContent='Поменяй эти колбы местами';helperMood('surprise','Подсказка! Эти два сосуда дадут реакцию.');
  hintTimer=setTimeout(()=>{clearHint();document.getElementById('combo').textContent='Собери три одинаковые колбы!';},2600);
 }
+function ensureAudio(){
+ if(!audio){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return false;
+  audio=new AudioContextClass();
+  musicBus=audio.createGain();musicBus.gain.value=0;musicBus.connect(audio.destination);
+ }
+ return true;
+}
+function musicVoice(freq,when,duration,volume=.025,type='triangle',bus=musicBus){
+ const osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(type==='sine'?2400:1850,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.linearRampToValueAtTime(volume,when+.018);
+ gain.gain.setValueAtTime(volume*.72,when+Math.max(.04,duration*.55));
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(bus);
+ osc.start(when);osc.stop(when+duration+.025);
+}
+const midiHz=n=>440*Math.pow(2,(n-69)/12);
+const melody=[
+ 72,null,76,79,76,null,79,84, 81,null,79,76,74,null,76,null,
+ 72,null,76,79,81,null,79,76, 74,null,76,79,84,null,81,null
+];
+const harmony=[
+ [48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]
+];
+const beat=.535,stepSeconds=beat/2,stepsPerLoop=32;
+function scheduleMusicStep(){
+ if(!soundOn||!audio||!musicBus)return;
+ const step=musicStep%stepsPerLoop,when=musicNextTime;
+ const note=melody[step];
+ if(note!==null){
+  musicVoice(midiHz(note),when,.22,.024,'triangle');
+  musicVoice(midiHz(note+12),when,.13,.006,'sine');
+ }
+ if(step%2===0){
+  const bar=Math.floor(step/8),chord=harmony[bar%harmony.length];
+  musicVoice(midiHz(chord[0]),when,.31,.025,'sine');
+  if(step%4===0){
+   musicVoice(midiHz(chord[1]),when,.25,.010,'triangle');
+   musicVoice(midiHz(chord[2]),when,.25,.009,'triangle');
+  }
+  // Light, woody beat to give the melody a playful bounce.
+  musicVoice(155,when,.045,.009,'sine');
+ }
+ if(step%8===0){
+  const chord=harmony[Math.floor(step/8)%harmony.length];
+  chord.slice(1).forEach(n=>musicVoice(midiHz(n+12),when,1.9,.0045,'sine'));
+ }
+ musicStep++;
+ musicNextTime+=stepSeconds;
+ const delay=Math.max(18,(musicNextTime-audio.currentTime-.12)*1000);
+ musicTimer=setTimeout(scheduleMusicStep,delay);
+}
+async function toggleMusic(){
+ try{
+  if(!ensureAudio()){
+   document.getElementById('combo').textContent='Этот браузер не поддерживает фоновую музыку';
+   return;
+  }
+  if(audio.state==='suspended')await audio.resume();
+  soundOn=!soundOn;
+  if(soundOn){
+   clearTimeout(musicTimer);musicStep=0;musicNextTime=audio.currentTime+.08;
+   musicBus.gain.cancelScheduledValues(audio.currentTime);
+   musicBus.gain.setTargetAtTime(.52,audio.currentTime,.35);
+   scheduleMusicStep();
+  }else{
+   clearTimeout(musicTimer);
+   musicBus.gain.cancelScheduledValues(audio.currentTime);
+   musicBus.gain.setTargetAtTime(0,audio.currentTime,.3);
+  }
+  const button=document.getElementById('soundBtn');
+  button.textContent=soundOn?'♫ Музыка вкл.':'♫ Музыка выкл.';
+  button.setAttribute('aria-pressed',String(soundOn));
+  if(soundOn)playTone(784,.12);
+ }catch(error){
+  soundOn=false;
+  const button=document.getElementById('soundBtn');
+  button.textContent='♫ Музыка выкл.';button.setAttribute('aria-pressed','false');
+  document.getElementById('combo').textContent='Не удалось запустить музыку. Попробуй нажать ещё раз.';
+ }
+}
 function playTone(freq,duration){
  if(!soundOn)return;
- try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
-  const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02);
+ try{
+  if(!ensureAudio())return;
+  if(audio.state==='suspended')audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.035,audio.currentTime+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02);
  }catch(e){}
 }
 document.getElementById('modeMission').addEventListener('click',()=>setMode('mission'));
@@ -447,7 +539,7 @@ document.getElementById('newBtn').addEventListener('click',newGame);
 document.getElementById('hintBtn').addEventListener('click',showHint);
 document.getElementById('shuffleBtn').addEventListener('click',()=>shuffleBoard(true));
 document.getElementById('modalBtn').addEventListener('click',newGame);
-document.getElementById('soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ Звук вкл.':'♫ Звук выкл.';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)playTone(660,.12);});
+document.getElementById('soundBtn').addEventListener('click',toggleMusic);
 updateModeUI();newGame();
 })();
 </script>
