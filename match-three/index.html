@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11142b">
+<title>GEM BLOOM — 3 в ряд</title>
+<style>
+:root{--ink:#f8f6ff;--muted:#a6a8c8;--panel:#1b2041;--panel2:#242951;--line:#ffffff20;--pink:#ff83b7;--mint:#78f1d0;--gold:#ffda8b;--shadow:0 18px 55px #06081788}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#101329}
+body{min-height:100svh;background:radial-gradient(ellipse at 18% 0%,#51417f 0,transparent 35%),radial-gradient(ellipse at 100% 80%,#1d6773 0,transparent 34%),linear-gradient(145deg,#101329,#191a38 54%,#102b3b);padding:18px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:35px 35px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+button{font:inherit}
+.app{position:relative;z-index:1;width:min(100%,1020px);margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#ffe4a9,#ff8fc1 52%,#9f91ff);box-shadow:0 7px 28px #ff8fc14a;color:#40294e}
+.brand h1{font-size:clamp(20px,4vw,30px);letter-spacing:1.6px;margin:0;line-height:1}
+.brand p{font-size:10px;letter-spacing:2px;color:#c3c4e3;margin:6px 0 0}
+.top-tag{padding:9px 13px;border:1px solid #ffffff25;background:#ffffff0b;border-radius:99px;color:#e4dfff;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.glass{border:1px solid #ffffff23;background:linear-gradient(150deg,#25294be8,#171d39ef);border-radius:24px;box-shadow:var(--shadow),inset 0 1px #ffffff18;backdrop-filter:blur(16px)}
+.board-panel{padding:16px}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.board-head strong{font-size:11px;letter-spacing:1.8px;color:#e9e4ff}
+.level-pill{font-size:10px;color:#252046;background:linear-gradient(90deg,#ffe49d,#ffb2ca);border-radius:99px;padding:6px 10px;font-weight:900;letter-spacing:.7px}
+.board-wrap{position:relative;padding:10px;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#6b4c91 0,#273259 46%,#171d3a 100%);border:1px solid #ffffff32;box-shadow:inset 0 2px 18px #090d2c99,0 12px 30px #080b2066}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;aspect-ratio:1/1;touch-action:manipulation;user-select:none}
+.cell{min-width:0;min-height:0;border:1px solid #ffffff26;border-radius:14px;padding:0;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(145deg,#ffffff22,#ffffff08);box-shadow:inset 0 1px 5px #ffffff19,0 3px 8px #080b2755;transition:transform .13s ease,filter .13s ease,border-color .13s ease}
+.cell:before{content:"";position:absolute;inset:2px 3px 48% 3px;border-radius:10px 10px 50% 50%;background:linear-gradient(#ffffff25,transparent);pointer-events:none}
+.cell .gem{position:relative;z-index:1;display:block;font-size:clamp(19px,4.2vw,35px);line-height:1;filter:drop-shadow(0 3px 2px #11142c77);transform:translateY(-1px);transition:transform .18s ease}
+.cell:hover{filter:brightness(1.13)}
+.cell.selected{border:2px solid #fff3a7;box-shadow:0 0 0 3px #ffd97855,0 0 20px #ffe58d99,inset 0 1px 8px #fff8;transform:scale(1.045);z-index:2}
+.cell.hint{animation:hintPulse .65s ease-in-out 3;border-color:#a9fff1;box-shadow:0 0 18px #71f6d5aa}
+.cell.invalid{animation:invalid .24s ease-in-out 2}
+.cell.matched{animation:gemBurst .28s ease-in forwards}
+.cell.falling{animation:dropIn .2s ease-out}
+.cell.g-0{background:linear-gradient(145deg,#ffb2ca55,#f34f9377)}
+.cell.g-1{background:linear-gradient(145deg,#b9a9ff55,#765de477)}
+.cell.g-2{background:linear-gradient(145deg,#9eefff55,#339ad677)}
+.cell.g-3{background:linear-gradient(145deg,#ffe99d66,#eca83c88)}
+.cell.g-4{background:linear-gradient(145deg,#b4f8d366,#4ab68f88)}
+.cell.g-5{background:linear-gradient(145deg,#ffc4a266,#ed744e88)}
+@keyframes hintPulse{50%{transform:scale(1.1);filter:brightness(1.45)}}
+@keyframes invalid{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes gemBurst{to{transform:scale(.3) rotate(25deg);opacity:0;filter:brightness(2)}}
+@keyframes dropIn{from{transform:translateY(-18px) scale(.8);opacity:.2}to{transform:translateY(0) scale(1);opacity:1}}
+.controls{display:flex;gap:8px;margin-top:12px}
+.btn{border:1px solid #ffffff2a;border-radius:13px;padding:11px 13px;color:#f8f6ff;font-size:12px;font-weight:800;letter-spacing:.2px;background:linear-gradient(145deg,#424773,#292e57);box-shadow:inset 0 1px #ffffff1b,0 5px 16px #080b2055;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.primary{border:0;color:#33264a;background:linear-gradient(105deg,#ffe49f,#ff9fc4 60%,#c6a5ff);box-shadow:0 5px 20px #ff9fc43b,inset 0 1px #fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.controls .btn{flex:1}
+.side{display:grid;gap:12px}
+.card{padding:15px}
+.card h2{margin:0 0 11px;font-size:10px;letter-spacing:1.7px;color:#c7c0ff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{border:1px solid #ffffff1e;border-radius:14px;padding:10px;background:linear-gradient(145deg,#30365f,#202748)}
+.stat small{display:block;color:#aeb3d6;font-size:9px;letter-spacing:1px}
+.stat b{display:block;font-size:23px;margin-top:2px;color:#fff;text-shadow:0 0 16px #a9a0ff55}
+.progress{height:9px;border-radius:99px;background:#0f1730;border:1px solid #ffffff1c;overflow:hidden;margin-top:10px}
+.progress>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#77f0d2,#7fc7ff,#c4a0ff);box-shadow:0 0 13px #86e9df88;transition:width .25s}
+.goal-row{display:flex;align-items:center;justify-content:space-between;color:#c9cbe7;font-size:10px;margin-top:7px}
+.goal-row strong{color:#ffe49e}
+.mission{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #ffdc9b3b;background:linear-gradient(110deg,#5b416744,#28355b);border-radius:16px}
+.mission .badge-icon{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#ffd99d23}
+.mission b{font-size:12px;display:block}.mission small{font-size:10px;color:#c1c4e0;line-height:1.35;display:block;margin-top:3px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-actions .btn{padding:10px 7px}
+.tip{font-size:10px;line-height:1.5;color:#aeb5d5;margin:0}
+.combo{min-height:26px;margin-top:9px;text-align:center;color:#ffe9ad;font-size:12px;font-weight:900;letter-spacing:1px}
+.overlay{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:#070a1bdc;backdrop-filter:blur(8px)}
+.overlay.show{display:grid}
+.modal{width:min(100%,370px);padding:24px;text-align:center;border:1px solid #ffffff36;border-radius:24px;background:linear-gradient(145deg,#34345e,#1a2342);box-shadow:0 24px 80px #0009}
+.modal .big{font-size:48px}.modal h2{font-size:24px;margin:8px 0;color:#ffe7a7}.modal p{font-size:13px;line-height:1.5;color:#c5c7e4;margin:0 0 17px}
+.footer{text-align:center;margin-top:12px;color:#858bad;font-size:9px;letter-spacing:1.5px}
+@media(max-width:760px){
+ body{padding:10px 9px max(8px,env(safe-area-inset-bottom))}
+ .app{width:min(100%,540px)}
+ .topbar{margin-bottom:8px;gap:6px}
+ .brand{gap:8px}.logo{width:37px;height:37px;border-radius:13px;font-size:21px}
+ .brand h1{font-size:clamp(17px,5vw,23px);letter-spacing:1px}
+ .brand p{font-size:8px;letter-spacing:1.2px;margin-top:4px}
+ .top-tag{font-size:8px;padding:7px 9px}
+ .layout{display:flex;flex-direction:column;gap:8px}
+ .board-panel{padding:9px;border-radius:18px}
+ .board-head{margin:0 1px 7px}.board-head strong{font-size:9px;letter-spacing:1.3px}.level-pill{font-size:8px;padding:5px 8px}
+ .board-wrap{padding:6px;border-radius:15px}
+ .board{gap:3px}
+ .cell{border-radius:9px}
+ .cell:before{inset:2px 2px 50%}
+ .cell .gem{font-size:clamp(21px,7vw,34px)}
+ .controls{margin-top:8px;gap:6px}
+ .btn{padding:10px 8px;font-size:11px;border-radius:11px}
+ .side{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:7px}
+ .card{padding:9px;border-radius:15px}
+ .card h2{font-size:8px;margin-bottom:7px;letter-spacing:1.2px}
+ .stats{gap:5px}
+ .stat{padding:6px 7px;border-radius:10px}
+ .stat small{font-size:7px;letter-spacing:.6px}
+ .stat b{font-size:17px}
+ .progress{height:7px;margin-top:7px}
+ .goal-row{font-size:8px;margin-top:5px}
+ .mission{padding:8px;gap:7px;border-radius:12px}
+ .mission .badge-icon{width:30px;height:30px;font-size:17px;border-radius:9px}
+ .mission b{font-size:9px}.mission small{font-size:8px}
+ .side-actions{gap:5px}
+ .side-actions .btn{font-size:9px;padding:8px 5px;border-radius:9px}
+ .tip{font-size:8px;line-height:1.35}
+ .combo{font-size:10px;min-height:17px;margin-top:5px}
+ .footer{display:none}
+}
+@media(max-width:390px){
+ body{padding-top:7px}
+ .board-wrap{padding:5px}.board{gap:2.5px}
+ .cell{border-radius:7px}
+ .cell .gem{font-size:clamp(20px,6.6vw,27px)}
+ .board-panel{padding:7px}
+ .card{padding:7px}
+ .side{gap:5px}
+ .controls .btn{font-size:10px;padding:9px 5px}
+}
+@media(min-width:761px){.board-panel{max-width:680px}.board{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">✧</div><div><h1>GEM BLOOM</h1><p>SWAP · MATCH · GLOW</p></div></div>
+ <div class="top-tag">✦ 3 В РЯД</div>
+</header>
+<div class="layout">
+ <main class="glass board-panel">
+  <div class="board-head"><strong>КРИСТАЛЬНЫЙ САД</strong><span class="level-pill">ЭТАП 01 · РАССВЕТ</span></div>
+  <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Игровое поле 8 на 8"></div></div>
+  <div class="combo" id="combo">Собери три одинаковых кристалла</div>
+  <div class="controls"><button id="newBtn" class="btn primary">↻ Новая игра</button><button id="hintBtn" class="btn">✧ Подсказка</button></div>
+ </main>
+ <aside class="side">
+  <section class="glass card">
+   <h2>ТВОЙ РЕЗУЛЬТАТ</h2>
+   <div class="stats">
+    <div class="stat"><small>ОЧКИ</small><b id="score">0</b></div>
+    <div class="stat"><small>РЕКОРД</small><b id="best">0</b></div>
+    <div class="stat"><small>ХОДЫ</small><b id="moves">25</b></div>
+    <div class="stat"><small>КОМБО</small><b id="comboCount">×1</b></div>
+   </div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <div class="goal-row"><span>Цель этапа</span><strong id="goalText">0 / 2 400</strong></div>
+  </section>
+  <section class="glass card">
+   <h2>МИССИЯ</h2>
+   <div class="mission"><div class="badge-icon">🏆</div><div><b>Зажги сад</b><small>Набери 2 400 очков за 25 ходов.</small></div></div>
+   <div class="side-actions" style="margin-top:9px"><button id="shuffleBtn" class="btn">⤨ Перемешать</button><button id="soundBtn" class="btn" aria-pressed="false">♫ Звук выкл.</button></div>
+  </section>
+  <section class="glass card">
+   <h2>КАК ИГРАТЬ</h2>
+   <p class="tip">Выбери кристалл и поменяй его местами с соседним. Собирай линии из трёх и более одинаковых фишек. Цепочки дают дополнительные очки!</p>
+  </section>
+ </aside>
+</div>
+<div class="footer">A LITTLE MATCH-THREE ADVENTURE · GEM BLOOM</div>
+</div>
+<div id="overlay" class="overlay"><div class="modal"><div class="big" id="modalIcon">🌸</div><h2 id="modalTitle">Сад расцвёл!</h2><p id="modalText">Отличная работа!</p><button id="modalBtn" class="btn primary">Играть ещё</button></div></div>
+<script>
+(()=>{
+const W=8,H=8,TYPES=[
+ {icon:'🍓',name:'Ягода'},{icon:'🫐',name:'Черника'},{icon:'🍋',name:'Лимон'},
+ {icon:'🍇',name:'Виноград'},{icon:'🌿',name:'Лист'},{icon:'💎',name:'Кристалл'}
+];
+const GOAL=2400,START_MOVES=25,boardEl=document.getElementById('board');
+let board=[],selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,best=Number(localStorage.getItem('gemBloomBest')||0);
+document.getElementById('best').textContent=best;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=()=>Math.floor(Math.random()*TYPES.length);
+const inside=(r,c)=>r>=0&&r<H&&c>=0&&c<W;
+const adjacent=(a,b)=>Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1;
+function makeInitial(){
+ let b;
+ do{
+  b=Array.from({length:H},()=>Array(W).fill(0));
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+   let opts=TYPES.map((_,i)=>i).filter(v=>!(c>=2&&b[r][c-1]===v&&b[r][c-2]===v)&&!(r>=2&&b[r-1][c]===v&&b[r-2][c]===v));
+   b[r][c]=opts[Math.floor(Math.random()*opts.length)];
+  }
+ }while(!findMatches(b).size||!hasMove(b));
+ return b;
+}
+function findMatches(b=board){
+ const found=new Set();
+ for(let r=0;r<H;r++){let c=0;while(c<W){let end=c+1;while(end<W&&b[r][end]===b[r][c])end++;if(end-c>=3)for(let k=c;k<end;k++)found.add(r*W+k);c=end;}}
+ for(let c=0;c<W;c++){let r=0;while(r<H){let end=r+1;while(end<H&&b[end][c]===b[r][c])end++;if(end-r>=3)for(let k=r;k<end;k++)found.add(k*W+c);r=end;}}
+ return found;
+}
+function swapIn(b,a,d){const t=b[a.r][a.c];b[a.r][a.c]=b[d.r][d.c];b[d.r][d.c]=t;}
+function hasMove(b){
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+  for(const [dr,dc] of [[1,0],[0,1]]){
+   const rr=r+dr,cc=c+dc;if(!inside(rr,cc))continue;
+   swapIn(b,{r,c},{r:rr,c:cc});const yes=findMatches(b).size>0;swapIn(b,{r,c},{r:rr,c:cc});if(yes)return true;
+  }
+ }
+ return false;
+}
+function findHint(){
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++)for(const [dr,dc] of [[1,0],[0,1]]){
+  const rr=r+dr,cc=c+dc;if(!inside(rr,cc))continue;
+  swapIn(board,{r,c},{r:rr,c:cc});const yes=findMatches().size>0;swapIn(board,{r,c},{r:rr,c:cc});
+  if(yes)return [{r,c},{r:rr,c:cc}];
+ }
+ return null;
+}
+function render(){
+ boardEl.innerHTML='';
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+  const v=board[r][c],btn=document.createElement('button');btn.type='button';btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
+  btn.dataset.r=r;btn.dataset.c=c;btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',TYPES[v].name+', ряд '+(r+1)+', колонка '+(c+1));
+  btn.innerHTML='<span class="gem" aria-hidden="true">'+TYPES[v].icon+'</span>';btn.addEventListener('click',()=>pick(r,c));boardEl.appendChild(btn);
+ }
+ updateHud();
+}
+function updateHud(){
+ document.getElementById('score').textContent=score.toLocaleString('ru-RU');
+ document.getElementById('best').textContent=best.toLocaleString('ru-RU');
+ document.getElementById('moves').textContent=moves;
+ document.getElementById('comboCount').textContent='×'+combo;
+ document.getElementById('goalText').textContent=score.toLocaleString('ru-RU')+' / '+GOAL.toLocaleString('ru-RU');
+ document.getElementById('progressBar').style.width=Math.min(100,score/GOAL*100)+'%';
+}
+function pick(r,c){
+ if(busy)return;
+ clearHint();
+ if(!selected){selected={r,c};render();return;}
+ if(selected.r===r&&selected.c===c){selected=null;render();return;}
+ const next={r,c};
+ if(adjacent(selected,next)){const from=selected;selected=null;trySwap(from,next);}
+ else{selected=next;render();}
+}
+async function trySwap(a,b){
+ busy=true;swapIn(board,a,b);render();
+ await sleep(130);
+ let matches=findMatches();
+ if(!matches.size){
+  swapIn(board,a,b);render();
+  for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.add('invalid');}
+  await sleep(360);render();busy=false;return;
+ }
+ moves--;combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
+}
+function cellEl(p){return boardEl.querySelector('[data-r="'+p.r+'"][data-c="'+p.c+'"]');}
+async function resolve(matches){
+ while(matches.size){
+  const cells=[...matches].map(n=>({r:Math.floor(n/W),c:n%W}));
+  cells.forEach(p=>{const el=cellEl(p);if(el)el.classList.add('matched');});
+  playTone(440+combo*95,.09);
+  document.getElementById('combo').textContent=combo>1?'ЦЕПОЧКА ×'+combo+'!':'КРИСТАЛЛЫ СОБРАНЫ!';
+  score+=matches.size*60*combo;
+  await sleep(260);
+  cells.forEach(p=>board[p.r][p.c]=null);
+  for(let c=0;c<W;c++){
+   let write=H-1;
+   for(let r=H-1;r>=0;r--)if(board[r][c]!==null){board[write][c]=board[r][c];write--;}
+   for(let r=write;r>=0;r--)board[r][c]=rand();
+  }
+  render();
+  boardEl.querySelectorAll('.cell').forEach(el=>el.classList.add('falling'));
+  await sleep(230);
+  matches=findMatches();combo++;
+ }
+ if(combo>2)document.getElementById('combo').textContent='СУПЕР-КОМБО!';
+ else document.getElementById('combo').textContent='Отличный ход!';
+ updateHud();
+ if(score>best){best=score;localStorage.setItem('gemBloomBest',best);}
+}
+function checkEnd(){
+ if(score>=GOAL){endGame(true);return;}
+ if(moves<=0){endGame(false);return;}
+ if(!hasMove(board)){document.getElementById('combo').textContent='Сад перемешивает кристаллы…';shuffleBoard(false);}
+}
+function endGame(won){
+ busy=true;document.getElementById('modalIcon').textContent=won?'🌸':'🌙';
+ document.getElementById('modalTitle').textContent=won?'Сад расцвёл!':'Попробуем ещё?';
+ document.getElementById('modalText').textContent=won?'Ты выполнил миссию и набрал '+score.toLocaleString('ru-RU')+' очков!':'Ходы закончились. Результат — '+score.toLocaleString('ru-RU')+' очков. Ещё одна попытка — и сад засияет!';
+ document.getElementById('modalBtn').textContent='Новая игра';
+ document.getElementById('overlay').classList.add('show');
+}
+function newGame(){
+ board=makeInitial();selected=null;busy=false;score=0;moves=START_MOVES;combo=1;clearHint();
+ document.getElementById('combo').textContent='Собери три одинаковых кристалла';
+ document.getElementById('overlay').classList.remove('show');render();
+}
+function shuffleBoard(cost=true){
+ if(busy)return;busy=true;if(cost){moves=Math.max(0,moves-1);}
+ const vals=board.flat();let candidate;
+ do{candidate=vals.slice().sort(()=>Math.random()-.5);board=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W));}while(findMatches().size||!hasMove(board));
+ selected=null;render();busy=false;if(cost)checkEnd();
+}
+function clearHint(){clearTimeout(hintTimer);boardEl.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));}
+function showHint(){
+ if(busy)return;clearHint();const pair=findHint();if(!pair){shuffleBoard(false);return;}
+ pair.forEach(p=>{const el=cellEl(p);if(el)el.classList.add('hint');});
+ document.getElementById('combo').textContent='Попробуй поменять эти кристаллы местами';
+ hintTimer=setTimeout(()=>{clearHint();document.getElementById('combo').textContent='Собери три одинаковых кристалла';},2600);
+}
+function playTone(freq,duration){
+ if(!soundOn)return;
+ try{
+  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration+.02);
+ }catch(e){}
+}
+document.getElementById('newBtn').addEventListener('click',newGame);
+document.getElementById('hintBtn').addEventListener('click',showHint);
+document.getElementById('shuffleBtn').addEventListener('click',()=>shuffleBoard(true));
+document.getElementById('modalBtn').addEventListener('click',newGame);
+document.getElementById('soundBtn').addEventListener('click',e=>{
+ soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ Звук вкл.':'♫ Звук выкл.';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)playTone(660,.12);
+});
+newGame();
+})();
+</script>
+</body>
+</html>
