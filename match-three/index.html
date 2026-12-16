@@ -250,6 +250,32 @@ body:before{opacity:.32;background-size:24px 24px}
 @keyframes hazardPop{0%{transform:scale(.3) rotate(-25deg);opacity:0}75%{transform:scale(1.16);opacity:1}100%{transform:scale(1)}}
 @media(max-width:760px){.hazard-progress{font-size:7px;padding:4px 5px;margin-top:4px}.hazard-badge{min-width:13px;height:13px;font-size:8px}}
 
+
+/* Collection and achievement compendium */
+.collection-head{display:flex;align-items:center;justify-content:space-between;margin:9px 0 6px;color:#ffe1f1;font-size:7px;letter-spacing:1px;font-weight:1000}
+.collection-head strong{color:#ffe49e;font-size:8px}
+.collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.collection-item{min-width:0;padding:5px 2px 4px;display:grid;justify-items:center;gap:3px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff0b;opacity:.5;filter:grayscale(1)}
+.collection-item.collected{opacity:1;filter:none;background:linear-gradient(145deg,#fff2,#fff1);border-color:#ffe4a755;box-shadow:inset 0 1px #fff3,0 0 10px #ffcd8b19}
+.collection-item span{font-size:17px;font-weight:1000;color:#ffe8b2;text-shadow:0 0 9px #ffe2aa88;line-height:1}
+.collection-item small{font-size:6px;line-height:1.1;text-align:center;color:#f2e3fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.achievement-open{width:100%;margin-top:7px;padding:8px;font-size:8px;display:flex;justify-content:center;gap:6px}
+.achievement-open span{color:#ffe7a4}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;max-height:58svh;overflow:auto;text-align:left}
+.achievement-item{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:3px 8px;align-items:center;padding:9px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff0a;opacity:.54;filter:grayscale(.7)}
+.achievement-item.unlocked{opacity:1;filter:none;border-color:#ffe0a055;background:linear-gradient(145deg,#ffe6a51c,#ff9dcc12);box-shadow:inset 0 1px #fff2}
+.achievement-icon{grid-row:1/3;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff1a;font-size:18px}
+.achievement-item strong{font-size:9px;color:#fff4fb}.achievement-item small{font-size:7px;line-height:1.25;color:#e3d3ee}
+.achievement-toast{position:fixed;z-index:20;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-18px);opacity:0;pointer-events:none;padding:10px 15px;border:1px solid #ffe6a5a8;border-radius:99px;background:linear-gradient(100deg,#6e3d7c,#382e69);color:#fff3dc;font-size:11px;font-weight:1000;box-shadow:0 10px 30px #160a355e;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+.achievement-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .collection-head{margin:5px 0 4px;font-size:6px}.collection-grid{gap:3px}
+ .collection-item{padding:4px 1px 3px;border-radius:7px}.collection-item span{font-size:13px}.collection-item small{font-size:5px}
+ .achievement-open{font-size:7px;padding:6px;margin-top:5px}
+ .achievement-grid{gap:5px}.achievement-item{grid-template-columns:28px 1fr;padding:6px;gap:2px 5px}
+ .achievement-icon{width:28px;height:28px;font-size:15px}.achievement-item strong{font-size:8px}.achievement-item small{font-size:6px}
+}
+
 </style>
 </head>
 <body>
@@ -277,6 +303,8 @@ body:before{opacity:.32;background-size:24px 24px}
  <section class="glass card">
   <h2 id="missionHeading">МИССИЯ</h2><div class="mission"><div class="badge-icon" id="missionIcon">🏆</div><div><b id="missionName">Смешай эликсиры</b><small id="missionDescription">Набери 2 400 очков за 25 ходов.</small></div></div>
   <div class="side-actions" style="margin-top:8px"><button id="shuffleBtn" class="btn">⤨ Перемешать</button><button id="soundBtn" class="btn" aria-pressed="false">♫ Музыка выкл.</button><button id="mapBtn" class="btn map-wide">🗺 Карта лаборатории</button></div>
+  <div class="collection-head"><span>КОМПЕНДИУМ РЕАКТИВОВ</span><strong id="collectionCount">0 / 4</strong></div><div id="collectionGrid" class="collection-grid"></div>
+  <button id="achievementsBtn" class="btn achievement-open">🏅 Достижения <span id="achievementCount">0 / 9</span></button>
  </section>
  <section class="glass card"><h2>КАК ИГРАТЬ</h2><p class="tip">Выбери сосуд и поменяй его местами с соседним. Собирай линии из трёх и более одинаковых колб или пробирок. Цепочки реакций дают дополнительные очки!</p></section>
 </aside>
@@ -285,6 +313,8 @@ body:before{opacity:.32;background-size:24px 24px}
 </div>
 <div id="overlay" class="overlay"><div class="modal"><div class="big" id="modalIcon">🧪</div><h2 id="modalTitle">Эксперимент удался!</h2><p id="modalText">Отличная работа!</p><button id="modalBtn" class="btn primary">Новая игра</button></div></div>
 <div id="mapOverlay" class="overlay map-overlay"><div class="modal map-modal"><div class="big">🧭</div><h2>Карта лаборатории</h2><p>Открывай новые отделы и проводи всё более сложные эксперименты.</p><div id="mapGrid" class="map-grid"></div><button id="closeMapBtn" class="btn">Вернуться к игре</button></div></div>
+<div id="achievementOverlay" class="overlay map-overlay"><div class="modal map-modal"><div class="big">🏅</div><h2>Достижения</h2><p>Твои научные открытия и лучшие реакции.</p><div id="achievementGrid" class="achievement-grid"></div><button id="closeAchievementsBtn" class="btn">Закрыть</button></div></div>
+<div id="achievementToast" class="achievement-toast" aria-live="polite"></div>
 <script>
 (()=>{
 const W=8,H=8,START_MOVES=25,boardEl=document.getElementById('board');
@@ -326,6 +356,62 @@ function findMatches(b=board){
  for(let r=0;r<H;r++){let c=0;while(c<W){let end=c+1;while(end<W&&b[r][end]===b[r][c])end++;if(end-c>=3)for(let k=c;k<end;k++)found.add(r*W+k);c=end;}}
  for(let c=0;c<W;c++){let r=0;while(r<H){let end=r+1;while(end<H&&b[end][c]===b[r][c])end++;if(end-r>=3)for(let k=r;k<end;k++)found.add(k*W+c);r=end;}}
  return found;
+}
+const ACHIEVEMENTS=[
+ {id:'first-match',icon:'🧪',name:'Первая реакция',desc:'Собери первую комбинацию.'},
+ {id:'row',icon:'↔',name:'Четыре в ряд',desc:'Создай горизонтальный реактор.'},
+ {id:'column',icon:'↕',name:'Вертикальный прорыв',desc:'Создай вертикальный реактор.'},
+ {id:'bomb',icon:'✹',name:'Взрывная смесь',desc:'Создай колбу-взрыв.'},
+ {id:'rainbow',icon:'🌈',name:'Радужный опыт',desc:'Создай радужный эликсир.'},
+ {id:'chain',icon:'✨',name:'Цепная реакция',desc:'Запусти каскад из трёх волн или больше.'},
+ {id:'ice',icon:'❄️',name:'Ледяное сердце',desc:'Разморозь все образцы криокамеры.'},
+ {id:'foam',icon:'🫧',name:'Пенная вечеринка',desc:'Очисти цель пенного реактора.'},
+ {id:'victory',icon:'🏆',name:'Полный Сычуль!',desc:'Заверши лабораторную миссию.'}
+];
+let unlockedAchievements=new Set(),collectedSpecials=new Set(),achievementToastTimer=null;
+try{unlockedAchievements=new Set(JSON.parse(localStorage.getItem('potionPopAchievements')||'[]'));}catch(e){}
+try{collectedSpecials=new Set(JSON.parse(localStorage.getItem('potionPopCollection')||'[]'));}catch(e){}
+function awardAchievement(id){
+ if(unlockedAchievements.has(id))return;
+ const item=ACHIEVEMENTS.find(a=>a.id===id);if(!item)return;
+ unlockedAchievements.add(id);
+ localStorage.setItem('potionPopAchievements',JSON.stringify([...unlockedAchievements]));
+ renderAchievements();
+ const toast=document.getElementById('achievementToast');
+ toast.textContent='🏅 Достижение: '+item.name;
+ toast.classList.add('show');
+ clearTimeout(achievementToastTimer);
+ achievementToastTimer=setTimeout(()=>toast.classList.remove('show'),2500);
+}
+function collectSpecial(type){
+ if(!collectedSpecials.has(type)){
+  collectedSpecials.add(type);
+  localStorage.setItem('potionPopCollection',JSON.stringify([...collectedSpecials]));
+  renderCollection();
+ }
+}
+function renderCollection(){
+ const grid=document.getElementById('collectionGrid');if(!grid)return;
+ grid.innerHTML='';
+ Object.entries(SPECIAL_META).forEach(([type,meta])=>{
+  const unlocked=collectedSpecials.has(type),item=document.createElement('div');
+  item.className='collection-item'+(unlocked?' collected':'');
+  item.title=unlocked?meta.name: 'Ещё не открыт: '+meta.name;
+  item.innerHTML='<span>'+(unlocked?meta.icon:'?')+'</span><small>'+meta.name.replace('Горизонтальный ','').replace('Вертикальный ','').replace('Колба-','')+'</small>';
+  grid.appendChild(item);
+ });
+ document.getElementById('collectionCount').textContent=collectedSpecials.size+' / 4';
+}
+function renderAchievements(){
+ const grid=document.getElementById('achievementGrid');if(!grid)return;
+ grid.innerHTML='';
+ ACHIEVEMENTS.forEach(item=>{
+  const unlocked=unlockedAchievements.has(item.id),card=document.createElement('div');
+  card.className='achievement-item'+(unlocked?' unlocked':'');
+  card.innerHTML='<span class="achievement-icon">'+(unlocked?item.icon:'🔒')+'</span><strong>'+item.name+'</strong><small>'+item.desc+'</small>';
+  grid.appendChild(card);
+ });
+ document.getElementById('achievementCount').textContent=unlockedAchievements.size+' / '+ACHIEVEMENTS.length;
 }
 const SPECIAL_META={
  row:{icon:'↔',name:'Горизонтальный реактор',hint:'Очищает всю горизонтальную линию.'},
@@ -740,6 +826,7 @@ async function trySwap(a,b){
  if(mode==='mission')moves--;
  combo=1;await resolve(matches,specialPlan,specialSeeds);
  if(mode==='mission'&&currentLevel().hazard==='foam')spreadFoam();
+ if(mode==='mission'&&currentLevel().hazard&&hazardsCleared>=currentLevel().hazardGoal)awardAchievement(currentLevel().hazard);
  busy=false;updateHud();checkEnd();
 }
 function cellEl(p){return boardEl.querySelector('[data-r="'+p.r+'"][data-c="'+p.c+'"]');}
@@ -756,6 +843,7 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
   cells.forEach(p=>{const el=cellEl(p);if(el)el.classList.add('matched');});
   if(cells.length)spawnMatchEffects(cells,combo);
   if(plan){
+   collectSpecial(plan.type);awardAchievement(plan.type);
    const pr=Math.floor(plan.index/W),pc=plan.index%W;
    const keepId=tileIds[pr][pc];specialByTileId.set(keepId,plan.type);
    const vessel=cellEl({r:pr,c:pc});
@@ -764,7 +852,7 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
   }
   playTone(440+combo*95,.09);
   document.getElementById('combo').textContent=combo>1?'ЦЕПОЧКА ×'+combo+'!':(plan?'ОСОБЫЙ СОСУД СОЗДАН!':'ЭЛИКСИРЫ СМЕШАНЫ!');
-  if(combo===1)helperMood('cheer','Ура! Колбы смешались — отличная реакция!');
+  if(combo===1){helperMood('cheer','Ура! Колбы смешались — отличная реакция!');awardAchievement('first-match');}
   if(extraSeeds.length&&round===0)helperMood('excited','Особый сосуд активирован! Смотри, какая реакция!',2400);
   score+=cells.length*60*combo+(plan?120:0);
   await sleep(360);
@@ -789,7 +877,7 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
   await sleep(35);
   matches=findMatches();combo++;round++;
  }
- if(combo>2){document.getElementById('combo').textContent='СУПЕР-РЕАКЦИЯ ×'+(combo-1)+'!';helperMood('excited','Невероятно! Цепная реакция! Я всё записала!',2800);}
+ if(combo>2){document.getElementById('combo').textContent='СУПЕР-РЕАКЦИЯ ×'+(combo-1)+'!';helperMood('excited','Невероятно! Цепная реакция! Я всё записала!',2800);awardAchievement('chain');}
  else document.getElementById('combo').textContent='Отличный ход!';
  updateHud();
  if(score>best){best=score;bestByMode[mode]=best;localStorage.setItem(mode==='endless'?'potionPopEndlessBest':'potionPopBest',best);}
@@ -804,6 +892,7 @@ function checkEnd(){
 function endGame(won){
  busy=true;
  if(won&&mode==='mission'){
+  awardAchievement('victory');
   unlockedLevel=Math.max(unlockedLevel,Math.min(LEVELS.length-1,levelIndex+1));
   localStorage.setItem('potionPopUnlocked',String(unlockedLevel));
  }
@@ -856,7 +945,7 @@ function handleModalAction(){
 }
 function setMode(next){
  if(busy)return;
- mode=next;best=bestByMode[mode];moves=START_MOVES;updateModeUI();newGame();requestAnimationFrame(syncFxCanvas);
+ mode=next;best=bestByMode[mode];moves=START_MOVES;updateModeUI();renderCollection();renderAchievements();newGame();requestAnimationFrame(syncFxCanvas);
 }
 function newGame(){
  board=makeInitial();tileIds=Array.from({length:H},()=>Array.from({length:W},()=>++tileSerial));
@@ -988,6 +1077,8 @@ document.getElementById('hintBtn').addEventListener('click',showHint);
 document.getElementById('shuffleBtn').addEventListener('click',()=>shuffleBoard(true));
 document.getElementById('modalBtn').addEventListener('click',handleModalAction);
 document.getElementById('mapBtn').addEventListener('click',openLevelMap);
+document.getElementById('achievementsBtn').addEventListener('click',()=>{renderAchievements();document.getElementById('achievementOverlay').classList.add('show');});
+document.getElementById('closeAchievementsBtn').addEventListener('click',()=>document.getElementById('achievementOverlay').classList.remove('show'));
 document.getElementById('closeMapBtn').addEventListener('click',closeLevelMap);
 document.getElementById('soundBtn').addEventListener('click',toggleMusic);
 updateModeUI();newGame();
