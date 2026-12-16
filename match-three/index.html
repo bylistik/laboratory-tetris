@@ -56,11 +56,10 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 .mode-btn.active{background:linear-gradient(100deg,#ffe6a3,#ffa9cf);color:#55304f;border-color:#fff8;box-shadow:0 3px 12px #ff9fc433}
 .mode-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* FLIP-based cell travel; the game logic remains grid-based. */
-.cell{will-change:transform,opacity}
-.cell.new-tile{animation:tileDrop .46s cubic-bezier(.18,.82,.22,1) both;animation-delay:var(--drop-delay,0ms)}
+.cell{backface-visibility:hidden; transform:translateZ(0)}
 .cell.matched{animation:gemBurst .34s cubic-bezier(.18,.7,.25,1) forwards}
 .cell.matched .gem{filter:brightness(1.7) drop-shadow(0 0 10px #fff)}
-@keyframes tileDrop{0%{transform:translateY(calc(-1 * var(--drop-distance,80px))) scale(.78);opacity:0;filter:brightness(1.6)}72%{transform:translateY(4px) scale(1.03);opacity:1}100%{transform:translateY(0) scale(1);opacity:1;filter:brightness(1)}}
+
 @keyframes gemBurst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.18);opacity:1;filter:brightness(2)}100%{transform:scale(.18) rotate(25deg);opacity:0;filter:brightness(2.4)}}
 @media(max-width:760px){.topbar-right{gap:5px}.partner-mark{width:31px;height:31px;border-radius:9px}.mode-pick{gap:3px;margin:-1px 0 6px;padding:3px}.mode-btn{font-size:7px;padding:7px 3px;border-radius:7px}}
 
@@ -272,38 +271,81 @@ function vesselSvg(index,uid){
   '<path d="M18 20 Q20 18 23 20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>'+ticks+
   '<circle cx="46" cy="19" r="2.4" fill="#fff" opacity=".85"/><circle cx="46" cy="19" r="4" fill="none" stroke="#fff" opacity=".45"/></svg>';
 }
+let lastRenderAnimations=Promise.resolve();
 function render(animate=false){
- const previous=new Map();
- if(animate){
-  boardEl.querySelectorAll('.cell[data-tile-id]').forEach(el=>{
-   const rect=el.getBoundingClientRect();previous.set(el.dataset.tileId,rect);
-  });
- }
- boardEl.innerHTML='';
+ const previous=new Map(),existing=new Map(),used=new Set();
+ // Keep the existing DOM nodes keyed by tile ID. SVG bubbles and highlights do not restart on every cascade.
+ boardEl.querySelectorAll('.cell[data-tile-id]').forEach(el=>{
+  const id=el.dataset.tileId;
+  existing.set(id,el);
+  if(animate)previous.set(id,el.getBoundingClientRect());
+ });
  const cellSize=boardEl.clientWidth/W;
  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
-  const v=board[r][c],btn=document.createElement('button');btn.type='button';
-  const id=String(tileIds[r][c]);
-  btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
-  btn.dataset.r=r;btn.dataset.c=c;btn.dataset.tileId=id;btn.setAttribute('role','gridcell');
-  btn.setAttribute('aria-label',TYPES[v].name+', ряд '+(r+1)+', колонка '+(c+1));
-  btn.innerHTML='<span class="gem">'+vesselSvg(v,id)+'</span>';
-  btn.addEventListener('click',()=>pick(r,c));boardEl.appendChild(btn);
-  if(animate){
-   const old=previous.get(id);
-   if(old){
-    const rect=btn.getBoundingClientRect(),dx=old.left-rect.left,dy=old.top-rect.top;
-    if(Math.abs(dx)+Math.abs(dy)>1){
-     if(btn.animate)btn.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:380,easing:'cubic-bezier(.2,.78,.2,1)'});
-    }
-   }else{
-    btn.classList.add('new-tile');
-    btn.style.setProperty('--drop-distance',Math.min(390,(r+1)*(cellSize+5))+'px');
-    btn.style.setProperty('--drop-delay',(r*14)+'ms');
-   }
+  const v=board[r][c],id=String(tileIds[r][c]);
+  let btn=existing.get(id);
+  if(!btn){
+   btn=document.createElement('button');btn.type='button';
+   btn.innerHTML='<span class="gem">'+vesselSvg(v,id)+'</span>';
+   btn.addEventListener('click',()=>pick(Number(btn.dataset.r),Number(btn.dataset.c)));
+   btn.dataset.tileType=String(v);
+  }else if(btn.dataset.tileType!==String(v)){
+   btn.querySelector('.gem').innerHTML=vesselSvg(v,id);btn.dataset.tileType=String(v);
   }
+  btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
+  btn.dataset.r=String(r);btn.dataset.c=String(c);btn.dataset.tileId=id;
+  btn.setAttribute('role','gridcell');
+  btn.setAttribute('aria-selected',selected&&selected.r===r&&selected.c===c?'true':'false');
+  btn.setAttribute('aria-label',TYPES[v].name+', ряд '+(r+1)+', колонка '+(c+1));
+  boardEl.appendChild(btn);
+  used.add(id);
  }
+ // Matched/replaced pieces are removed only after their own pop animation has finished.
+ existing.forEach((el,id)=>{if(!used.has(id))el.remove();});
  updateHud();
+ if(!animate){lastRenderAnimations=Promise.resolve();return;}
+ lastRenderAnimations=new Promise(resolve=>{
+  requestAnimationFrame(()=>{
+   const animations=[];
+   for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+    const id=String(tileIds[r][c]),btn=existing.get(id)||boardEl.querySelector('[data-tile-id="'+id+'"]');
+    if(!btn)continue;
+    const old=previous.get(id);
+    const rect=btn.getBoundingClientRect();
+    let animation=null;
+    if(old){
+     const dx=old.left-rect.left,dy=old.top-rect.top;
+     const distance=Math.hypot(dx,dy);
+     if(distance>1){
+      const duration=Math.min(520,260+distance*.72);
+      const delay=Math.min(65,Math.abs(dy)/Math.max(1,cellSize)*7);
+      btn.style.willChange='transform';
+      animation=btn.animate(
+       [{transform:'translate3d('+dx+'px,'+dy+'px,0)'},{transform:'translate3d(0,0,0)'}],
+       {duration,delay,easing:'cubic-bezier(.18,.78,.22,1)'}
+      );
+     }
+    }else{
+     const distance=Math.min(420,(r+1)*(cellSize+5));
+     const duration=390+Math.min(110,r*9);
+     const delay=Math.min(60,c*6);
+     btn.style.willChange='transform, opacity';
+     animation=btn.animate(
+      [{transform:'translate3d(0,'+(-distance)+'px,0) scale(.86)',opacity:.15},
+       {transform:'translate3d(0,5px,0) scale(1.025)',opacity:1,offset:.82},
+       {transform:'translate3d(0,0,0) scale(1)',opacity:1}],
+      {duration,delay,easing:'cubic-bezier(.16,.82,.22,1)'}
+     );
+    }
+    if(animation){
+     const clear=()=>{btn.style.willChange='';};
+     animation.finished.then(clear,clear);
+     animations.push(animation.finished.catch(()=>{}));
+    }
+   }
+   Promise.all(animations).then(resolve);
+  });
+ });
 }
 function updateHud(){
  document.getElementById('score').textContent=score.toLocaleString('ru-RU');document.getElementById('best').textContent=best.toLocaleString('ru-RU');
@@ -333,23 +375,24 @@ function pick(r,c){
  if(!selected){selected={r,c};updateSelection();return;}
  if(selected.r===r&&selected.c===c){selected=null;updateSelection();return;}
  const next={r,c};
- if(adjacent(selected,next)){const from=selected;selected=null;updateSelection();trySwap(from,next);}
+ if(adjacent(selected,next)){const from=selected;selected=null;trySwap(from,next);}
  else{selected=next;updateSelection();}
 }
 async function trySwap(a,b){
  busy=true;
- // Test the move in the data model first. An invalid move never rebuilds or shifts the board.
+ // Validate before moving anything on screen. Invalid swaps never redraw the board.
  swapIn(board,a,b);
  const matches=findMatches();
  if(!matches.size){
-  swapIn(board,a,b);
+  swapIn(board,a,b);updateSelection();
   for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.add('invalid');}
   await sleep(320);
   for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.remove('invalid');}
   busy=false;return;
  }
- // Only a move that creates a match is rendered; falling happens later in resolve().
- render(false);
+ // A legal swap gets a short slide; only then does the matched group pop.
+ render(true);
+ await lastRenderAnimations;
  if(mode==='mission')moves--;
  combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
 }
@@ -374,7 +417,8 @@ async function resolve(matches){
    }
   }
   render(true);
-  await sleep(500);
+  await lastRenderAnimations;
+  await sleep(35);
   matches=findMatches();combo++;
  }
  if(combo>2){document.getElementById('combo').textContent='СУПЕР-РЕАКЦИЯ ×'+(combo-1)+'!';helperMood('cheer','Невероятно! Цепная реакция!');}
