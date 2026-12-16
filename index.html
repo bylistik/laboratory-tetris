@@ -7,15 +7,29 @@
 <style>
 :root{--bg:#101b22;--panel:#192a32;--line:#31505a;--mint:#83f0d0;--cream:#fff4d8;--muted:#a8c0c2;--pink:#ff9acb}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#25424a 0,#14252d 42%,#0d171e 100%);color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:18px}
-.app{width:min(100%,1040px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#b7ffe8,#53b9b2);display:grid;place-items:center;color:#14333a;font-size:26px;box-shadow:0 5px 20px #62d8c744}.brand h1{font-size:clamp(18px,3vw,27px);letter-spacing:1.5px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}.pill{border:1px solid #47716e;background:#173239;padding:8px 12px;border-radius:99px;color:var(--mint);font-size:12px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.game-shell,.panel{background:linear-gradient(160deg,#1d3039ee,#14242cee);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px #0005}.game-shell{padding:14px}.game-top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}.game-top strong{letter-spacing:1px;font-size:13px}.game-top span{color:var(--muted);font-size:12px}canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0d1a21;border:1px solid #36515a;touch-action: manipulation}.side{display:grid;gap:12px}.panel{padding:14px}.panel h2{font-size:12px;letter-spacing:1.5px;color:var(--mint);margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#102128;border:1px solid #2b4650;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{font-size:22px;display:block;margin-top:3px}.next-wrap{display:flex;justify-content:center;background:#102128;border:1px solid #2b4650;border-radius:12px;padding:8px}.next-wrap canvas{width:144px;border:0;background:transparent}.hero{min-height:180px;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#203d43,#172a34);border:1px dashed #5a8d83;border-radius:14px;padding:10px}.hero-art{width:112px;height:154px;flex:none;object-fit:cover;object-position:center 12%;border-radius:13px;border:1px solid #6b9a91;box-shadow:0 6px 20px #0005}.hero-copy b{font-size:13px}.hero-copy p{font-size:11px;color:var(--muted);line-height:1.45;margin:6px 0 0}.hero-copy em{color:var(--pink);font-style:normal}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid #50716f;background:#25434a;color:var(--cream);padding:10px 13px;border-radius:11px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.2)}.btn.primary{background:linear-gradient(135deg,#8af0d2,#55b7b2);color:#13343a;border:0}.help{font-size:11px;color:var(--muted);line-height:1.55}.mobile-controls{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.mobile-controls button{padding:13px 4px;font-size:18px}.overlay{position:fixed;inset:0;background:#081218bb;display:none;place-items:center;padding:20px;z-index:4}.overlay.show{display:grid}.modal{width:min(100%,360px);padding:24px;text-align:center;background:#1a3038;border:1px solid #58877d;border-radius:20px;box-shadow:0 20px 70px #0009}.modal h2{margin:0 0 8px;color:var(--mint)}.modal p{color:var(--muted);font-size:13px}.footer{text-align:center;color:#779398;font-size:10px;margin:14px 0 4px;letter-spacing:1px}
-@media(max-width:720px){body{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.side .hero{grid-column:1/-1;min-height:130px}.game-shell{padding:9px}.mobile-controls{display:grid}.pill{display:none}}
-@media(max-width:390px){.side{grid-template-columns:1fr 1fr}.stat b{font-size:19px}}
+.app{width:min(100%,1120px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#b7ffe8,#53b9b2);display:grid;place-items:center;color:#14333a;font-size:26px;box-shadow:0 5px 20px #62d8c744}.brand h1{font-size:clamp(18px,3vw,27px);letter-spacing:1.5px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}.pill{border:1px solid #47716e;background:#173239;padding:8px 12px;border-radius:99px;color:var(--mint);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.game-shell,.panel{background:linear-gradient(160deg,#203741f2,#14252df5);border:1px solid #3a6268;border-radius:22px;box-shadow:0 18px 55px #0005, inset 0 1px 0 #ffffff0b}.game-shell{padding:14px}.game-top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}.game-top strong{letter-spacing:1px;font-size:13px}.game-top span{color:var(--muted);font-size:12px}canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0d1a21;border:1px solid #36515a;touch-action: manipulation}.side{display:grid;gap:12px}.panel{padding:14px}.panel h2{font-size:12px;letter-spacing:1.5px;color:var(--mint);margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#102128;border:1px solid #2b4650;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{font-size:22px;display:block;margin-top:3px}.next-wrap{display:flex;justify-content:center;background:#102128;border:1px solid #2b4650;border-radius:12px;padding:8px}.next-wrap canvas{width:144px;border:0;background:transparent}.hero{position:relative;display:grid;grid-template-columns:1fr;gap:12px;overflow:hidden;background:radial-gradient(circle at 50% 0%,#37656a66,transparent 55%),linear-gradient(150deg,#24454b,#172b36);border:1px solid #5b9287;border-radius:19px;padding:12px;box-shadow:0 10px 36px #0004}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:#a5ffe61b;filter:blur(1px);animation:bubbleDrift 7s ease-in-out infinite}
+.hero:before{width:24px;height:24px;right:18px;top:22px}.hero:after{width:12px;height:12px;left:20px;top:48%;animation-delay:-3s}
+.hero-art{display:block;width:100%;height:330px;object-fit:cover;object-position:center 12%;border-radius:15px;border:1px solid #78b9ad88;box-shadow:0 8px 26px #0006;transform-origin:50% 80%;animation:heroIdle 4.6s ease-in-out infinite;will-change:transform,filter}
+.hero-copy{position:relative;z-index:1;padding:2px 4px 5px}.hero-copy b{font-size:15px;letter-spacing:.3px}.hero-copy p{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}.hero-copy em{color:var(--pink);font-style:normal}
+.hero-mood{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-top:8px}
+.hero.is-happy .hero-art{animation:heroCheer .85s ease-in-out 2}.hero.is-worried .hero-art{animation:heroWorry .8s ease-in-out 2}.hero.is-ready .hero-art{animation:heroReady 1s ease-in-out 1}
+.music-row{display:flex;align-items:center;gap:10px}.music-row .btn{flex:none}.music-meta{flex:1;min-width:0}.music-meta strong{font-size:12px;display:block}.music-meta small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.volume{width:100%;margin:12px 0 0;accent-color:var(--mint);cursor:pointer}
+.sound-btn{padding:9px 11px;font-size:12px;white-space:nowrap}.sound-btn[aria-pressed="true"]{background:linear-gradient(135deg,#8af0d2,#55b7b2);color:#13343a;border:0}
+@keyframes heroIdle{0%,100%{transform:translateY(0) rotate(0deg);filter:drop-shadow(0 0 0 #83f0d000)}50%{transform:translateY(-5px) rotate(.35deg);filter:drop-shadow(0 8px 16px #83f0d022)}}
+@keyframes heroCheer{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-1.1deg)}70%{transform:translateY(2px) rotate(1deg)}}
+@keyframes heroWorry{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-.5deg)}75%{transform:translateX(3px) rotate(.5deg)}}
+@keyframes heroReady{0%{transform:scale(.97)}45%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes bubbleDrift{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-15px) scale(1.2);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero:before,.hero:after{animation:none!important}}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid #50716f;background:#25434a;color:var(--cream);padding:10px 13px;border-radius:11px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.2)}.btn.primary{background:linear-gradient(135deg,#8af0d2,#55b7b2);color:#13343a;border:0}.help{font-size:11px;color:var(--muted);line-height:1.55}.mobile-controls{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.mobile-controls button{padding:13px 4px;font-size:18px}.overlay{position:fixed;inset:0;background:#081218bb;display:none;place-items:center;padding:20px;z-index:4}.overlay.show{display:grid}.modal{width:min(100%,360px);padding:24px;text-align:center;background:#1a3038;border:1px solid #58877d;border-radius:20px;box-shadow:0 20px 70px #0009}.modal h2{margin:0 0 8px;color:var(--mint)}.modal p{color:var(--muted);font-size:13px}.footer{text-align:center;color:#779398;font-size:10px;margin:14px 0 4px;letter-spacing:1px}
+@media(max-width:720px){body{padding:10px}.app{width:min(100%,620px)}header{align-items:flex-start}.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.side .hero{grid-column:1/-1;min-height:0}.hero-art{height:min(78vw,360px);object-position:center 10%}.game-shell{padding:9px}.mobile-controls{display:grid}.pill{display:none}.side .hero{grid-row:auto}}
+@media(max-width:390px){.side{grid-template-columns:1fr 1fr}.stat b{font-size:19px}.hero-art{height:310px}.sound-btn{padding:8px 9px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">⚗</div><div><h1>LABORATORY TETRIS</h1><p>THE LITTLE SCIENCE OF BIG COMBOS</p></div></div><div class="pill">✦ SINGLE PLAYER · v0.2</div></header>
+<header><div class="brand"><div class="logo">⚗</div><div><h1>LABORATORY TETRIS</h1><p>THE LITTLE SCIENCE OF BIG COMBOS</p></div></div><div style="display:flex;align-items:center;gap:9px"><div class="pill">✦ SINGLE PLAYER · v0.3</div><button id="musicBtn" class="btn sound-btn" aria-pressed="false">♫ Музыка: выкл.</button></div></header>
 <div class="layout">
 <main class="game-shell">
  <div class="game-top"><strong>EXPERIMENT CHAMBER</strong><span id="status">ГОТОВ К ЭКСПЕРИМЕНТАМ</span></div>
@@ -31,10 +45,11 @@
   <div class="stat"><small>УРОВЕНЬ</small><b id="level">1</b></div><div class="stat"><small>ЛИНИИ</small><b id="lines">0</b></div>
  </div></section>
  <section class="panel"><h2>СЛЕДУЮЩИЙ ОБРАЗЕЦ</h2><div class="next-wrap"><canvas id="next" width="144" height="112"></canvas></div></section>
- <section class="panel hero">
+ <section class="panel hero" id="heroCard">
   <img class="hero-art" src="./hero.jpg" alt="Главная героиня LABORATORY TETRIS в белом лабораторном халате">
-  <div class="hero-copy"><b>Главная исследовательница</b><p>Главная исследовательница лаборатории. <em>Готова к новым экспериментам!</em> Её образ уже встроен в игру.</p></div>
+  <div class="hero-copy"><b>Главная исследовательница</b><p>Следит за экспериментом и радуется каждой удачной комбинации. <em>Вперёд, у нас получится!</em></p><div class="hero-mood" id="heroMood">✦ В ожидании эксперимента</div></div>
  </section>
+ <section class="panel"><h2>ЗВУКОВАЯ СРЕДА</h2><div class="music-row"><div class="music-meta"><strong>Lo-fi laboratory ambience</strong><small id="musicState">Тихая оригинальная мелодия · выключена</small></div><button id="musicPanelBtn" class="btn sound-btn" aria-pressed="false">Включить</button></div><input id="volumeSlider" class="volume" type="range" min="0" max="60" value="28" aria-label="Громкость музыки"></section>
  <section class="panel"><h2>УПРАВЛЕНИЕ</h2><div class="help">← → перемещение<br>↑ или X — повернуть<br>↓ — ускорить падение<br>Пробел — сбросить фигуру<br>P — пауза</div></section>
 </aside>
 </div><div class="footer">A TINY PUZZLE LAB · MADE FOR CURIOUS MINDS</div>
@@ -52,7 +67,7 @@ const shapes=[
  {m:[[0,1,0],[1,1,1]],c:'#ff91bd',kind:'flask'},
  {m:[[1,1,0],[0,1,1]],c:'#83b8ff',kind:'beaker'}
 ];
-let grid,active,nextPiece,score,lines,level,dropCounter=0,last=0,dropInterval=850,running=false,paused=false,over=false;
+let grid,active,nextPiece,score,lines,level,dropCounter=0,last=0,dropInterval=850,running=false,paused=false,over=false;\nlet heroMoodTimer=null;
 let best=Number(localStorage.getItem('labTetrisBest')||0);document.getElementById('best').textContent=best;
 const clone=o=>({m:o.m.map(r=>r.slice()),c:o.c,kind:o.kind});
 function randomPiece(){return clone(shapes[Math.floor(Math.random()*shapes.length)])}
@@ -63,12 +78,21 @@ function rotate(){let m=active.m[0].map((_,i)=>active.m.map(r=>r[i]).reverse());
 function move(dx){if(active&&!collide(active,dx,0)){active.x+=dx;draw();}}
 function stepDown(){if(!active)return;if(!collide(active,0,1)){active.y++;score+=1;}else lock();updateStats();draw();}
 function hardDrop(){if(!active)return;let d=0;while(!collide(active,0,1)){active.y++;d++;}score+=d*2;lock();updateStats();draw();}
-function lock(){for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]&&active.y+y>=0)grid[active.y+y][active.x+x]=active.c;let cleared=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));cleared++;y++;}if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropInterval=Math.max(110,850-(level-1)*65);setStatus(cleared===4?'ИДЕАЛЬНАЯ РЕАКЦИЯ!':'ЛИНИЯ СОБРАНА!');}else setStatus('ОБРАЗЕЦ ЗАФИКСИРОВАН');spawn();updateStats();}
-function gameOver(){running=false;over=true;setStatus('ЭКСПЕРИМЕНТ ЗАВЕРШЁН');if(score>best){best=score;localStorage.setItem('labTetrisBest',best)}updateStats();document.getElementById('modalTitle').textContent='Эксперимент завершён!';document.getElementById('modalText').textContent=`Результат: ${score} очков. Лаборатория ждёт нового опыта!`;showOverlay();}
+function lock(){for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]&&active.y+y>=0)grid[active.y+y][active.x+x]=active.c;let cleared=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));cleared++;y++;}if(cleared){setHeroMood('happy',cleared===4?'✦ ВАУ! Идеальная реакция!':'✦ Отличная комбинация!');lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropInterval=Math.max(110,850-(level-1)*65);setStatus(cleared===4?'ИДЕАЛЬНАЯ РЕАКЦИЯ!':'ЛИНИЯ СОБРАНА!');}else setStatus('ОБРАЗЕЦ ЗАФИКСИРОВАН');spawn();updateStats();}
+function gameOver(){running=false;over=true;setHeroMood('worried','! Ой, пробирки переполнились');setStatus('ЭКСПЕРИМЕНТ ЗАВЕРШЁН');if(score>best){best=score;localStorage.setItem('labTetrisBest',best)}updateStats();document.getElementById('modalTitle').textContent='Эксперимент завершён!';document.getElementById('modalText').textContent=`Результат: ${score} очков. Лаборатория ждёт нового опыта!`;showOverlay();}
 function updateStats(){document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;document.getElementById('level').textContent=level;document.getElementById('lines').textContent=lines;}
 function setStatus(s){document.getElementById('status').textContent=s}
+function setHeroMood(mood,label){
+ const card=document.getElementById('heroCard'),tag=document.getElementById('heroMood');
+ card.classList.remove('is-happy','is-worried','is-ready');
+ if(mood)card.classList.add('is-'+mood);
+ tag.textContent=label||'✦ В ожидании эксперимента';
+ clearTimeout(heroMoodTimer);
+ if(mood)heroMoodTimer=setTimeout(()=>{card.classList.remove('is-'+mood);tag.textContent='✦ Следит за реакцией'},1700);
+}
+
 function showOverlay(){document.getElementById('overlay').classList.add('show')}function hideOverlay(){document.getElementById('overlay').classList.remove('show')}
-function start(){if(running&&!paused)return;if(over)reset();if(!active)spawn();running=true;paused=false;setStatus('ОПЫТ ИДЁТ');hideOverlay();last=performance.now();requestAnimationFrame(loop);}
+function start(){if(running&&!paused)return;if(over)reset();if(!active)spawn();setHeroMood('ready','✦ Начинаем эксперимент');running=true;paused=false;setStatus('ОПЫТ ИДЁТ');hideOverlay();last=performance.now();requestAnimationFrame(loop);}
 function togglePause(){if(over||!active)return;paused=!paused;if(paused){running=false;setStatus('ПАУЗА');}else{running=true;setStatus('ОПЫТ ИДЁТ');last=performance.now();requestAnimationFrame(loop);}}
 function loop(t){if(!running||paused||over)return;let dt=t-last;last=t;dropCounter+=dt;if(dropCounter>dropInterval){stepDown();dropCounter=0;}draw();requestAnimationFrame(loop);}
 function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill();}
@@ -86,7 +110,69 @@ function draw(){if(!grid)return;let cell=board.width/COLS;ctx.clearRect(0,0,boar
  if(active){let ghostY=active.y;while(!collide(active,0,ghostY-active.y+1))ghostY++;for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]){drawVessel(ctx,(active.x+x)*cell,(ghostY+y)*cell,cell,active.c,active.kind,true);drawVessel(ctx,(active.x+x)*cell,(active.y+y)*cell,cell,active.c,active.kind);}}
 }
 function drawNext(){nctx.clearRect(0,0,144,112);if(!nextPiece)return;let m=nextPiece.m,s=25,ox=(144-m[0].length*s)/2,oy=(112-m.length*s)/2;for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x])drawVessel(nctx,ox+x*s,oy+y*s,s,nextPiece.c,nextPiece.kind);}
-document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P'){togglePause();return;}if(!running||paused||over)return;if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowDown')stepDown();else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X')rotate();else if(e.key===' ')hardDrop();});
+
+/* Original, locally synthesized lo-fi ambient soundtrack. Starts only after a user gesture. */
+let audioCtx=null,masterGain=null,musicPlaying=false,musicTimer=null,ambientVoices=[],bassVoice=null,noiseSource=null;
+const chordLoop=[
+ [130.81,164.81,196.00,246.94,261.63],
+ [110.00,130.81,164.81,196.00,220.00],
+ [87.31,110.00,130.81,174.61,196.00],
+ [98.00,123.47,146.83,196.00,220.00]
+];
+let chordStep=0;
+function buildMusic(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return false;
+ audioCtx=new AudioContextClass();
+ masterGain=audioCtx.createGain();masterGain.gain.value=0;masterGain.connect(audioCtx.destination);
+ const lowpass=audioCtx.createBiquadFilter();lowpass.type='lowpass';lowpass.frequency.value=1700;lowpass.Q.value=.55;lowpass.connect(masterGain);
+ const voices=[];
+ for(let i=0;i<5;i++){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=i===0?'sine':'triangle';osc.frequency.value=chordLoop[0][i];osc.detune.value=(i-2)*2.5;
+  gain.gain.value=i===0?.12:.075;osc.connect(gain);gain.connect(lowpass);osc.start();voices.push(osc);
+ }
+ ambientVoices=voices;
+ const bass=audioCtx.createOscillator(),bassGain=audioCtx.createGain();
+ bass.type='sine';bass.frequency.value=65.41;bassGain.gain.value=.12;bass.connect(bassGain);bassGain.connect(lowpass);bass.start();bassVoice=bass;
+ // Very soft, filtered vinyl-like air texture.
+ const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.14;
+ noiseSource=audioCtx.createBufferSource();noiseSource.buffer=buffer;noiseSource.loop=true;
+ const noiseFilter=audioCtx.createBiquadFilter();noiseFilter.type='lowpass';noiseFilter.frequency.value=850;
+ const noiseGain=audioCtx.createGain();noiseGain.gain.value=.018;
+ noiseSource.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(masterGain);noiseSource.start();
+ return true;
+}
+function scheduleHarmony(){
+ if(!audioCtx||!musicPlaying)return;
+ chordStep=(chordStep+1)%chordLoop.length;
+ const now=audioCtx.currentTime,chord=chordLoop[chordStep];
+ ambientVoices.forEach((v,i)=>v.frequency.setTargetAtTime(chord[i],now,1.7));
+ bassVoice.frequency.setTargetAtTime(chord[0]/2,now,1.9);
+ musicTimer=setTimeout(scheduleHarmony,6200);
+}
+function setMusicUI(on){
+ musicPlaying=on;
+ const label=on?'♫ Музыка: вкл.':'♫ Музыка: выкл.';
+ const state=on?'Тихая оригинальная мелодия · играет':'Тихая оригинальная мелодия · выключена';
+ for(const id of ['musicBtn','musicPanelBtn']){const b=document.getElementById(id);b.setAttribute('aria-pressed',String(on));b.textContent=id==='musicBtn'?label:(on?'Выключить':'Включить');}
+ document.getElementById('musicState').textContent=state;
+}
+async function toggleMusic(){
+ if(!audioCtx&&!buildMusic()){document.getElementById('musicState').textContent='К сожалению, браузер не поддерживает Web Audio';return;}
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ const target=Number(document.getElementById('volumeSlider').value)/100*.16;
+ if(!musicPlaying){musicPlaying=true;masterGain.gain.cancelScheduledValues(audioCtx.currentTime);masterGain.gain.setTargetAtTime(target,audioCtx.currentTime,.9);scheduleHarmony();}
+ else{musicPlaying=false;clearTimeout(musicTimer);masterGain.gain.cancelScheduledValues(audioCtx.currentTime);masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,.7);}
+ setMusicUI(musicPlaying);
+}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+document.getElementById('musicPanelBtn').addEventListener('click',toggleMusic);
+document.getElementById('volumeSlider').addEventListener('input',e=>{
+ if(masterGain&&musicPlaying){const v=Number(e.target.value)/100*.16;masterGain.gain.setTargetAtTime(v,audioCtx.currentTime,.18);}
+});
+\ndocument.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P'){togglePause();return;}if(!running||paused||over)return;if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowDown')stepDown();else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X')rotate();else if(e.key===' ')hardDrop();});
 document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{if(!running||paused)return;let a=b.dataset.act;if(a==='left')move(-1);if(a==='right')move(1);if(a==='rotate')rotate();if(a==='down')stepDown();}));
 document.getElementById('startBtn').onclick=start;document.getElementById('pauseBtn').onclick=togglePause;document.getElementById('restartBtn').onclick=()=>{reset();start()};document.getElementById('againBtn').onclick=()=>{reset();start()};
 reset();drawNext();
