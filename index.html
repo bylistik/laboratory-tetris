@@ -122,33 +122,72 @@ const shapes=[
  {m:[[1,1,0],[0,1,1]],c:'#83b8ff',kind:'beaker'}
 ];
 let grid,active,nextPiece,score,lines,level,dropCounter=0,last=0,dropInterval=850,running=false,paused=false,over=false;
-let heroMoodTimer=null;
+let heroMoodTimer=null,heroIdleTimer=null,currentHeroMood='idle';
 let best=Number(localStorage.getItem('labTetrisBest')||0);document.getElementById('best').textContent=best;
 const clone=o=>({m:o.m.map(r=>r.slice()),c:o.c,kind:o.kind});
 function randomPiece(){return clone(shapes[Math.floor(Math.random()*shapes.length)])}
-function reset(){grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));score=0;lines=0;level=1;dropInterval=850;active=null;nextPiece=randomPiece();running=false;paused=false;over=false;hideOverlay();updateStats();draw();setStatus('ГОТОВ К ЭКСПЕРИМЕНТАМ');}
+function reset(){grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));score=0;lines=0;level=1;dropInterval=850;active=null;nextPiece=randomPiece();running=false;paused=false;over=false;clearTimeout(heroIdleTimer);hideOverlay();updateStats();draw();setStatus('ГОТОВ К ЭКСПЕРИМЕНТАМ');setHeroMood('idle','✦ Готова к экспериментам','Привет! Давай проведём красивый эксперимент.',0);}
 function spawn(){active=nextPiece;nextPiece=randomPiece();active.x=Math.floor((COLS-active.m[0].length)/2);active.y=0;drawNext();if(collide(active,0,0)){gameOver();}}
 function collide(p,dx,dy,m=p.m){for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){let nx=p.x+x+dx,ny=p.y+y+dy;if(nx<0||nx>=COLS||ny>=ROWS||(ny>=0&&grid[ny][nx]))return true;}return false}
 function rotate(){let m=active.m[0].map((_,i)=>active.m.map(r=>r[i]).reverse());let old=active.m;active.m=m;if(collide(active,0,0)){active.m=old;}draw();}
 function move(dx){if(active&&!collide(active,dx,0)){active.x+=dx;draw();}}
 function stepDown(){if(!active)return;if(!collide(active,0,1)){active.y++;score+=1;}else lock();updateStats();draw();}
-function hardDrop(){if(!active)return;let d=0;while(!collide(active,0,1)){active.y++;d++;}score+=d*2;lock();updateStats();draw();}
-function lock(){for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]&&active.y+y>=0)grid[active.y+y][active.x+x]=active.c;let cleared=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));cleared++;y++;}if(cleared){setHeroMood('happy',cleared===4?'✦ ВАУ! Идеальная реакция!':'✦ Отличная комбинация!');lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropInterval=Math.max(110,850-(level-1)*65);setStatus(cleared===4?'ИДЕАЛЬНАЯ РЕАКЦИЯ!':'ЛИНИЯ СОБРАНА!');}else setStatus('ОБРАЗЕЦ ЗАФИКСИРОВАН');spawn();updateStats();}
-function gameOver(){running=false;over=true;setHeroMood('worried','! Ой, пробирки переполнились');setStatus('ЭКСПЕРИМЕНТ ЗАВЕРШЁН');if(score>best){best=score;localStorage.setItem('labTetrisBest',best)}updateStats();document.getElementById('modalTitle').textContent='Эксперимент завершён!';document.getElementById('modalText').textContent=`Результат: ${score} очков. Лаборатория ждёт нового опыта!`;showOverlay();}
+function hardDrop(){if(!active)return;let d=0;while(!collide(active,0,1)){active.y++;d++;}score+=d*2;if(d>5)setHeroMood('focused','✦ Точный сброс!','Образец доставлен! Посмотрим, что получится.',1100);lock();updateStats();draw();}
+function lock(){for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]&&active.y+y>=0)grid[active.y+y][active.x+x]=active.c;let cleared=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));cleared++;y++;}if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;const oldLevel=level;level=Math.floor(lines/10)+1;dropInterval=Math.max(110,850-(level-1)*65);if(level>oldLevel)setHeroMood('happy','✦ Новый уровень!','Уровень выше! Реакции становятся всё интереснее.');else if(cleared===4)setHeroMood('happy','✦ ВАУ! Четыре линии!','Это была идеальная реакция! Запишу её в журнал.');else if(cleared===3)setHeroMood('happy','✦ Тройная реакция!','Три линии за раз! Вот это точность!');else setHeroMood('happy','✦ Отличная комбинация!','Есть! Ещё одна чистая реакция.');setStatus(cleared===4?'ИДЕАЛЬНАЯ РЕАКЦИЯ!':'ЛИНИЯ СОБРАНА!');}else setStatus('ОБРАЗЕЦ ЗАФИКСИРОВАН');spawn();updateStats();}
+function gameOver(){running=false;over=true;clearTimeout(heroIdleTimer);setHeroMood('worried','! Пробирки переполнились','Не расстраивайся! Почистим стол и попробуем ещё раз.',0);setStatus('ЭКСПЕРИМЕНТ ЗАВЕРШЁН');if(score>best){best=score;localStorage.setItem('labTetrisBest',best)}updateStats();document.getElementById('modalTitle').textContent='Эксперимент завершён!';document.getElementById('modalText').textContent=`Результат: ${score} очков. Лаборатория ждёт нового опыта!`;showOverlay();}
 function updateStats(){document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;document.getElementById('level').textContent=level;document.getElementById('lines').textContent=lines;}
 function setStatus(s){document.getElementById('status').textContent=s}
-function setHeroMood(mood,label){
- const card=document.getElementById('heroCard'),tag=document.getElementById('heroMood');
- card.classList.remove('is-happy','is-worried','is-ready');
- if(mood)card.classList.add('is-'+mood);
- tag.textContent=label||'✦ В ожидании эксперимента';
+const idleThoughts=[
+ 'Каждая большая реакция начинается с маленькой пробирки.',
+ 'Не спеши — сначала найдём правильное место для образца.',
+ 'Отличная концентрация! Я держу колбы наготове.',
+ 'Интересно, какой цвет получится у следующей реакции?',
+ 'Ты справляешься. Один ход за раз!'
+];
+const assistantLines={
+ ready:['Фартук на месте, колбы готовы. Начинаем!','Я приготовила свежие образцы. Твой ход!'],
+ focused:['Хм… присмотримся к следующей форме.','Попробуй повернуть образец — иногда это решает всё.'],
+ happy:['Вот это реакция! Линия исчезла без следа!','Прекрасная работа! Лаборатория сияет!'],
+ worried:['Ой, стало тесновато! Освободим место в следующий раз.','Ничего страшного. Каждый исследователь учится на опытах.'],
+ paused:['Перерыв принят. Я проверю реактивы.','Пауза — тоже часть научного процесса.'],
+ idle:idleThoughts
+};
+function randomLine(kind){
+ const list=assistantLines[kind]||idleThoughts;
+ return list[Math.floor(Math.random()*list.length)];
+}
+function setHeroMood(mood,label,line,hold=2300){
+ const card=document.getElementById('heroCard'),tag=document.getElementById('heroMood'),talk=document.getElementById('heroDialogue');
+ card.classList.remove('is-happy','is-worried','is-ready','is-focused','is-paused');
+ currentHeroMood=mood||'idle';
+ if(mood&&mood!=='idle')card.classList.add('is-'+mood);
+ tag.textContent=label||'✦ Научный помощник';
+ talk.textContent=line||randomLine(currentHeroMood);
  clearTimeout(heroMoodTimer);
- if(mood)heroMoodTimer=setTimeout(()=>{card.classList.remove('is-'+mood);tag.textContent='✦ Следит за реакцией'},1700);
+ if(hold>0&&mood&&mood!=='paused'){
+  heroMoodTimer=setTimeout(()=>{
+   card.classList.remove('is-'+mood);
+   currentHeroMood=running&&!paused&&!over?'idle':'paused';
+   tag.textContent=running&&!paused&&!over?'✦ Следит за реакцией':(paused?'Ⅱ Перерыв':'✦ Готова к экспериментам');
+   talk.textContent=randomLine(currentHeroMood);
+  },hold);
+ }
+}
+function scheduleHeroThoughts(){
+ clearTimeout(heroIdleTimer);
+ if(!running||paused||over)return;
+ heroIdleTimer=setTimeout(()=>{
+  if(running&&!paused&&!over&&currentHeroMood==='idle'){
+   document.getElementById('heroMood').textContent='✦ Научная мысль';
+   document.getElementById('heroDialogue').textContent=randomLine('idle');
+  }
+  scheduleHeroThoughts();
+ },16000);
 }
 
 function showOverlay(){document.getElementById('overlay').classList.add('show')}function hideOverlay(){document.getElementById('overlay').classList.remove('show')}
-function start(){if(running&&!paused)return;if(over)reset();if(!active)spawn();setHeroMood('ready','✦ Начинаем эксперимент');running=true;paused=false;setStatus('ОПЫТ ИДЁТ');hideOverlay();last=performance.now();requestAnimationFrame(loop);}
-function togglePause(){if(over||!active)return;paused=!paused;if(paused){running=false;setStatus('ПАУЗА');}else{running=true;setStatus('ОПЫТ ИДЁТ');last=performance.now();requestAnimationFrame(loop);}}
+function start(){if(running&&!paused)return;if(over)reset();if(!active)spawn();setHeroMood('ready','✦ Начинаем эксперимент',randomLine('ready'));running=true;paused=false;setStatus('ОПЫТ ИДЁТ');hideOverlay();scheduleHeroThoughts();last=performance.now();requestAnimationFrame(loop);}
+function togglePause(){if(over||!active)return;paused=!paused;if(paused){running=false;clearTimeout(heroIdleTimer);setHeroMood('paused','Ⅱ Перерыв',randomLine('paused'),0);setStatus('ПАУЗА');}else{running=true;setHeroMood('ready','✦ Снова за работу!','Вернулись? Следующий образец уже ждёт.',1500);scheduleHeroThoughts();setStatus('ОПЫТ ИДЁТ');last=performance.now();requestAnimationFrame(loop);}}
 function loop(t){if(!running||paused||over)return;let dt=t-last;last=t;dropCounter+=dt;if(dropCounter>dropInterval){stepDown();dropCounter=0;}draw();requestAnimationFrame(loop);}
 function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill();}
 function drawVessel(c,x,y,size,color,kind,ghost=false){c.save();c.translate(x,y);let pad=size*.12,s=size-pad*2;c.globalAlpha=ghost?.22:1;
@@ -228,8 +267,8 @@ document.getElementById('volumeSlider').addEventListener('input',e=>{
  if(masterGain&&musicPlaying){const v=Number(e.target.value)/100*.16;masterGain.gain.setTargetAtTime(v,audioCtx.currentTime,.18);}
 });
 
-document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P'){togglePause();return;}if(!running||paused||over)return;if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowDown')stepDown();else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X')rotate();else if(e.key===' ')hardDrop();});
-document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{if(!running||paused)return;let a=b.dataset.act;if(a==='left')move(-1);if(a==='right')move(1);if(a==='rotate')rotate();if(a==='down')stepDown();}));
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P'){togglePause();return;}if(!running||paused||over)return;if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowDown')stepDown();else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X'){rotate();setHeroMood('focused','✦ Образец повёрнут','Хороший угол! Теперь найди ему подходящее место.',1100);}else if(e.key===' ')hardDrop();});
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{if(!running||paused)return;let a=b.dataset.act;if(a==='left')move(-1);if(a==='right')move(1);if(a==='rotate'){rotate();setHeroMood('focused','✦ Образец повёрнут','Так лучше! Подбираем положение.',1100);}if(a==='down')stepDown();}));
 document.getElementById('startBtn').onclick=start;document.getElementById('pauseBtn').onclick=togglePause;document.getElementById('restartBtn').onclick=()=>{reset();start()};document.getElementById('againBtn').onclick=()=>{reset();start()};
 reset();drawNext();
 })();
