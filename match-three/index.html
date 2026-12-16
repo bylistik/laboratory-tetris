@@ -239,6 +239,17 @@ body:before{opacity:.32;background-size:24px 24px}
 @keyframes mascotAura{0%,100%{opacity:.22;transform:translateY(3px) scale(.96)}50%{opacity:.82;transform:translateY(-5px) scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.helper .mascot,.helper .mascot-wrap:after{animation:none!important}}
 
+
+/* Campaign hazards: frost and spreading foam overlays. */
+.hazard-progress{margin-top:7px;padding:6px 8px;border:1px solid #ffffff2a;border-radius:9px;background:#fff1;color:#fff4fb;font-size:9px;font-weight:900;letter-spacing:.3px}
+.hazard-badge{position:absolute;z-index:4;left:2px;bottom:2px;min-width:16px;height:16px;padding:0 3px;display:grid;place-items:center;border:1px solid #fff9;border-radius:99px;font-size:10px;line-height:1;background:linear-gradient(145deg,#e9ffff,#8bd9f1);box-shadow:0 0 8px #c7f5ffb8}
+.hazard-badge.foam{background:linear-gradient(145deg,#fff,#a7f1e2);box-shadow:0 0 9px #8affeb}
+.cell.has-hazard:after{background:linear-gradient(115deg,#ffffff33,transparent 35%,transparent 65%,#ffffff22)}
+.cell.has-hazard .gem{filter:drop-shadow(0 3px 4px #160b3577) saturate(.86)}
+.hazard-badge{animation:hazardPop .34s cubic-bezier(.15,.8,.2,1)}
+@keyframes hazardPop{0%{transform:scale(.3) rotate(-25deg);opacity:0}75%{transform:scale(1.16);opacity:1}100%{transform:scale(1)}}
+@media(max-width:760px){.hazard-progress{font-size:7px;padding:4px 5px;margin-top:4px}.hazard-badge{min-width:13px;height:13px;font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -256,7 +267,7 @@ body:before{opacity:.32;background-size:24px 24px}
   <h2>ПАРАМЕТРЫ ЭКСПЕРИМЕНТА</h2>
   <div class="mode-pick" role="group" aria-label="Режим игры"><button id="modeMission" class="mode-btn active" aria-pressed="true">МИССИЯ</button><button id="modeEndless" class="mode-btn" aria-pressed="false">∞ БЕСКОНЕЧНЫЙ</button></div>
   <div class="stats"><div class="stat"><small>ОЧКИ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div><div class="stat"><small id="movesLabel">ХОДЫ</small><b id="moves">25</b></div><div class="stat"><small>КОМБО</small><b id="comboCount">×1</b></div></div>
-  <div class="progress"><span id="progressBar"></span></div><div class="goal-row"><span>Цель этапа</span><strong id="goalText">0 / 2 400</strong></div>
+  <div class="progress"><span id="progressBar"></span></div><div class="goal-row"><span>Цель этапа</span><strong id="goalText">0 / 2 400</strong></div><div class="hazard-progress" id="hazardInfo" hidden></div>
  </section>
  <section class="glass helper" id="helper">
   <div class="helper-top">ТВОЯ ПОМОЩНИЦА</div>
@@ -281,8 +292,8 @@ const LEVELS=[
  {name:'Первый опыт',location:'Главная лаборатория',goal:2400,moves:25,icon:'🧪',desc:'Освой базовые комбинации и собери первые эликсиры.'},
  {name:'Цветная реакция',location:'Зал реагентов',goal:2900,moves:25,icon:'🌈',desc:'Создавай особые сосуды и учись запускать цепные реакции.'},
  {name:'Лабораторный ритм',location:'Комната катализаторов',goal:3400,moves:24,icon:'⚗️',desc:'Используй реакторы и взрывные колбы с умом.'},
- {name:'Ледяной архив',location:'Криогенная камера',goal:3900,moves:24,icon:'❄️',desc:'Размораживай покрытые инеем образцы.'},
- {name:'Пенный реактор',location:'Отдел нестабильных смесей',goal:4600,moves:23,icon:'🫧',desc:'Останови лабораторную пену и удержи реакцию под контролем.'}
+ {name:'Ледяной архив',location:'Криогенная камера',goal:3900,moves:24,icon:'❄️',desc:'Размораживай покрытые инеем образцы.',hazard:'ice',hazardGoal:8},
+ {name:'Пенный реактор',location:'Отдел нестабильных смесей',goal:4600,moves:23,icon:'🫧',desc:'Останови лабораторную пену и удержи реакцию под контролем.',hazard:'foam',hazardGoal:8}
 ];
 const currentLevel=()=>LEVELS[Math.min(levelIndex,LEVELS.length-1)];
 const TYPES=[
@@ -293,7 +304,7 @@ const TYPES=[
  {name:'Реторт-колба',color:'#63e8a7',kind:'retort'},
  {name:'Мерная пробирка',color:'#5bd9dc',kind:'measure'}
 ];
-let board=[],tileIds=[],tileSerial=0,specialByTileId=new Map(),mode='mission',levelIndex=Math.max(0,Math.min(LEVELS.length-1,Number(localStorage.getItem('potionPopLevel')||0))),unlockedLevel=Math.max(0,Math.min(LEVELS.length-1,Number(localStorage.getItem('potionPopUnlocked')||0))),selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,musicBus=null,musicTimer=null,musicStep=0,musicNextTime=0,bestByMode={mission:Number(localStorage.getItem('potionPopBest')||0),endless:Number(localStorage.getItem('potionPopEndlessBest')||0)},best=0,heroTimer=null;
+let board=[],tileIds=[],tileSerial=0,specialByTileId=new Map(),hazardsByTileId=new Map(),hazardsCleared=0,mode='mission',levelIndex=Math.max(0,Math.min(LEVELS.length-1,Number(localStorage.getItem('potionPopLevel')||0))),unlockedLevel=Math.max(0,Math.min(LEVELS.length-1,Number(localStorage.getItem('potionPopUnlocked')||0))),selected=null,busy=false,score=0,moves=START_MOVES,combo=1,hintTimer=null,soundOn=false,audio=null,musicBus=null,musicTimer=null,musicStep=0,musicNextTime=0,bestByMode={mission:Number(localStorage.getItem('potionPopBest')||0),endless:Number(localStorage.getItem('potionPopEndlessBest')||0)},best=0,heroTimer=null;
 best=bestByMode[mode];document.getElementById('best').textContent=best;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rand=()=>Math.floor(Math.random()*TYPES.length);
@@ -384,6 +395,35 @@ function expandSpecials(baseMatches,extraSeeds=[]){
   }
  }
  return clear;
+}
+function seedHazards(){
+ hazardsByTileId.clear();hazardsCleared=0;
+ if(mode!=='mission'||!currentLevel().hazard)return;
+ const kind=currentLevel().hazard,count=kind==='ice'?8:4;
+ const candidates=Array.from({length:W*H},(_,i)=>i);
+ // Keep the first experience fair: spread blockers away from the top-left opening cluster.
+ for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+ candidates.slice(0,count).forEach(n=>{
+  const r=Math.floor(n/W),c=n%W;hazardsByTileId.set(tileIds[r][c],kind);
+ });
+}
+function spreadFoam(){
+ if(mode!=='mission'||currentLevel().hazard!=='foam')return;
+ const foamPositions=[];
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(hazardsByTileId.get(tileIds[r][c])==='foam')foamPositions.push({r,c});
+ if(foamPositions.length>=9)return;
+ const candidates=new Set();
+ foamPositions.forEach(p=>{
+  for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const r=p.r+dr,c=p.c+dc;
+   if(inside(r,c)&&!hazardsByTileId.has(tileIds[r][c]))candidates.add(r*W+c);
+  }
+ });
+ if(!candidates.size)return;
+ const choices=[...candidates],n=choices[Math.floor(Math.random()*choices.length)];
+ hazardsByTileId.set(tileIds[Math.floor(n/W)][n%W],'foam');
+ render(false);
+ helperMood('worry','Осторожно! Пена расползается по соседним сосудам.',1300);
 }
 function swapIn(b,a,d){
  const t=b[a.r][a.c];b[a.r][a.c]=b[d.r][d.c];b[d.r][d.c]=t;
@@ -571,11 +611,18 @@ function render(animate=false){
   let badge=btn.querySelector('.special-badge');
   if(power){
    if(!badge){badge=document.createElement('span');btn.appendChild(badge);}
-   badge.className='special-badge '+power;badge.textContent=SPECIAL_META[power].icon;
-   btn.dataset.special=power;
+   badge.className='special-badge '+power;badge.textContent=SPECIAL_META[power].icon;btn.dataset.special=power;
   }else if(badge){badge.remove();delete btn.dataset.special;}
   btn.classList.toggle('has-special',!!power);
-  btn.setAttribute('aria-label',TYPES[v].name+(power?', '+SPECIAL_META[power].name:'')+', ряд '+(r+1)+', колонка '+(c+1));
+  const hazard=hazardsByTileId.get(Number(id));
+  let hazardBadge=btn.querySelector('.hazard-badge');
+  if(hazard){
+   if(!hazardBadge){hazardBadge=document.createElement('span');btn.appendChild(hazardBadge);}
+   hazardBadge.className='hazard-badge '+hazard;hazardBadge.textContent=hazard==='ice'?'❄':'🫧';
+   btn.dataset.hazard=hazard;
+  }else if(hazardBadge){hazardBadge.remove();delete btn.dataset.hazard;}
+  btn.classList.toggle('has-hazard',!!hazard);
+  btn.setAttribute('aria-label',TYPES[v].name+(power?', '+SPECIAL_META[power].name:'')+(hazard?', '+(hazard==='ice'?'заморожен':'покрыт пеной'):'')+', ряд '+(r+1)+', колонка '+(c+1));
   boardEl.appendChild(btn);
   used.add(id);
  }
@@ -639,6 +686,12 @@ function updateHud(){
   document.getElementById('goalText').textContent=score.toLocaleString('ru-RU')+' / '+currentLevel().goal.toLocaleString('ru-RU');
   document.getElementById('progressBar').style.width=Math.min(100,score/currentLevel().goal*100)+'%';
  }
+ const hazard=currentLevel().hazardInfo||currentLevel().hazard;
+ const info=document.getElementById('hazardInfo');
+ if(mode==='mission'&&hazard){
+  info.hidden=false;
+  info.textContent=(hazard==='ice'?'❄ Разморожено: ':'🫧 Пены очищено: ')+hazardsCleared+' / '+currentLevel().hazardGoal;
+ }else{info.hidden=true;info.textContent='';}
 }
 function helperMood(mood,line,hold=2100){
  const card=document.getElementById('helper'),states=['cheer','surprise','worry','curious','focus','excited','proud','magic'];
@@ -685,7 +738,9 @@ async function trySwap(a,b){
  render(true);
  await lastRenderAnimations;
  if(mode==='mission')moves--;
- combo=1;await resolve(matches,specialPlan,specialSeeds);busy=false;updateHud();checkEnd();
+ combo=1;await resolve(matches,specialPlan,specialSeeds);
+ if(mode==='mission'&&currentLevel().hazard==='foam')spreadFoam();
+ busy=false;updateHud();checkEnd();
 }
 function cellEl(p){return boardEl.querySelector('[data-r="'+p.r+'"][data-c="'+p.c+'"]');}
 async function resolve(matches,firstPlan=null,extraSeeds=[]){
@@ -714,7 +769,9 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
   score+=cells.length*60*combo+(plan?120:0);
   await sleep(360);
   cells.forEach(p=>{
-   const id=tileIds[p.r][p.c];specialByTileId.delete(id);
+   const id=tileIds[p.r][p.c];
+   if(hazardsByTileId.has(id)){hazardsByTileId.delete(id);hazardsCleared++;}
+   specialByTileId.delete(id);
    board[p.r][p.c]=null;tileIds[p.r][p.c]=null;
   });
   // Compact each column while carrying stable tile IDs, so surviving flasks slide to their new cells.
@@ -739,7 +796,7 @@ async function resolve(matches,firstPlan=null,extraSeeds=[]){
 }
 function checkEnd(){
  if(mode==='mission'){
-  if(score>=currentLevel().goal){endGame(true);return;}
+  if(score>=currentLevel().goal&&hazardsCleared>=(currentLevel().hazardGoal||0)){endGame(true);return;}
   if(moves<=0){endGame(false);return;}
  }
  if(!hasMove(board)){document.getElementById('combo').textContent='Перемешиваем образцы…';shuffleBoard(false);}
@@ -803,7 +860,7 @@ function setMode(next){
 }
 function newGame(){
  board=makeInitial();tileIds=Array.from({length:H},()=>Array.from({length:W},()=>++tileSerial));
- selected=null;busy=false;score=0;moves=mode==='mission'?currentLevel().moves:START_MOVES;combo=1;specialByTileId.clear();clearHint();
+ selected=null;busy=false;score=0;moves=mode==='mission'?currentLevel().moves:START_MOVES;combo=1;specialByTileId.clear();hazardsByTileId.clear();hazardsCleared=0;seedHazards();clearHint();
  document.getElementById('combo').textContent='Собери три одинаковые колбы!';
  document.getElementById('overlay').classList.remove('show');
  helperMood(null,mode==='endless'?'Бесконечный эксперимент! Посмотрим, какой рекорд ты установишь!':'Привет! Давай смешаем немного магии!');
