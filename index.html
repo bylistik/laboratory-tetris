@@ -1,4 +1,95 @@
 <!doctype html>
+<html lang="ru">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>LABORATORY TETRIS</title>
-<p>Temporary deployment check</p>
+<style>
+:root{--bg:#101b22;--panel:#192a32;--line:#31505a;--mint:#83f0d0;--cream:#fff4d8;--muted:#a8c0c2;--pink:#ff9acb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#25424a 0,#14252d 42%,#0d171e 100%);color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:18px}
+.app{width:min(100%,1040px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#b7ffe8,#53b9b2);display:grid;place-items:center;color:#14333a;font-size:26px;box-shadow:0 5px 20px #62d8c744}.brand h1{font-size:clamp(18px,3vw,27px);letter-spacing:1.5px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}.pill{border:1px solid #47716e;background:#173239;padding:8px 12px;border-radius:99px;color:var(--mint);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.game-shell,.panel{background:linear-gradient(160deg,#1d3039ee,#14242cee);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px #0005}.game-shell{padding:14px}.game-top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}.game-top strong{letter-spacing:1px;font-size:13px}.game-top span{color:var(--muted);font-size:12px}canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0d1a21;border:1px solid #36515a;touch-action: manipulation}.side{display:grid;gap:12px}.panel{padding:14px}.panel h2{font-size:12px;letter-spacing:1.5px;color:var(--mint);margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#102128;border:1px solid #2b4650;border-radius:12px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat b{font-size:22px;display:block;margin-top:3px}.next-wrap{display:flex;justify-content:center;background:#102128;border:1px solid #2b4650;border-radius:12px;padding:8px}.next-wrap canvas{width:144px;border:0;background:transparent}.hero{min-height:180px;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#203d43,#172a34);border:1px dashed #5a8d83;border-radius:14px;padding:10px}.hero-art{width:112px;height:154px;flex:none;object-fit:cover;object-position:center 12%;border-radius:13px;border:1px solid #6b9a91;box-shadow:0 6px 20px #0005}.hero-copy b{font-size:13px}.hero-copy p{font-size:11px;color:var(--muted);line-height:1.45;margin:6px 0 0}.hero-copy em{color:var(--pink);font-style:normal}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid #50716f;background:#25434a;color:var(--cream);padding:10px 13px;border-radius:11px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.2)}.btn.primary{background:linear-gradient(135deg,#8af0d2,#55b7b2);color:#13343a;border:0}.help{font-size:11px;color:var(--muted);line-height:1.55}.mobile-controls{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.mobile-controls button{padding:13px 4px;font-size:18px}.overlay{position:fixed;inset:0;background:#081218bb;display:none;place-items:center;padding:20px;z-index:4}.overlay.show{display:grid}.modal{width:min(100%,360px);padding:24px;text-align:center;background:#1a3038;border:1px solid #58877d;border-radius:20px;box-shadow:0 20px 70px #0009}.modal h2{margin:0 0 8px;color:var(--mint)}.modal p{color:var(--muted);font-size:13px}.footer{text-align:center;color:#779398;font-size:10px;margin:14px 0 4px;letter-spacing:1px}
+@media(max-width:720px){body{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.side .hero{grid-column:1/-1;min-height:130px}.game-shell{padding:9px}.mobile-controls{display:grid}.pill{display:none}}
+@media(max-width:390px){.side{grid-template-columns:1fr 1fr}.stat b{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">⚗</div><div><h1>LABORATORY TETRIS</h1><p>THE LITTLE SCIENCE OF BIG COMBOS</p></div></div><div class="pill">✦ SINGLE PLAYER · v0.2</div></header>
+<div class="layout">
+<main class="game-shell">
+ <div class="game-top"><strong>EXPERIMENT CHAMBER</strong><span id="status">ГОТОВ К ЭКСПЕРИМЕНТАМ</span></div>
+ <canvas id="board" width="300" height="600" aria-label="Игровое поле"></canvas>
+ <div class="actions"><button class="btn primary" id="startBtn">▶ Начать</button><button class="btn" id="pauseBtn">Ⅱ Пауза</button><button class="btn" id="restartBtn">↻ Заново</button></div>
+ <div class="mobile-controls">
+  <button class="btn" data-act="left">←</button><button class="btn" data-act="rotate">↻</button><button class="btn" data-act="right">→</button><button class="btn" data-act="down">↓</button>
+ </div>
+</main>
+<aside class="side">
+ <section class="panel"><h2>ПАРАМЕТРЫ ОПЫТА</h2><div class="stats">
+  <div class="stat"><small>СЧЁТ</small><b id="score">0</b></div><div class="stat"><small>РЕКОРД</small><b id="best">0</b></div>
+  <div class="stat"><small>УРОВЕНЬ</small><b id="level">1</b></div><div class="stat"><small>ЛИНИИ</small><b id="lines">0</b></div>
+ </div></section>
+ <section class="panel"><h2>СЛЕДУЮЩИЙ ОБРАЗЕЦ</h2><div class="next-wrap"><canvas id="next" width="144" height="112"></canvas></div></section>
+ <section class="panel hero">
+  <img class="hero-art" src="./hero.jpg" alt="Главная героиня LABORATORY TETRIS в белом лабораторном халате">
+  <div class="hero-copy"><b>Главная исследовательница</b><p>Главная исследовательница лаборатории. <em>Готова к новым экспериментам!</em> Её образ уже встроен в игру.</p></div>
+ </section>
+ <section class="panel"><h2>УПРАВЛЕНИЕ</h2><div class="help">← → перемещение<br>↑ или X — повернуть<br>↓ — ускорить падение<br>Пробел — сбросить фигуру<br>P — пауза</div></section>
+</aside>
+</div><div class="footer">A TINY PUZZLE LAB · MADE FOR CURIOUS MINDS</div>
+</div>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Эксперимент завершён!</h2><p id="modalText">Неплохая работа, исследователь.</p><button class="btn primary" id="againBtn">Повторить эксперимент</button></div></div>
+<script>
+(()=>{
+const COLS=10,ROWS=20,board=document.getElementById('board'),ctx=board.getContext('2d'),nextCanvas=document.getElementById('next'),nctx=nextCanvas.getContext('2d');
+const shapes=[
+ {m:[[1,1,1,1]],c:'#63d9d2',kind:'tube'},
+ {m:[[1,0,0],[1,1,1]],c:'#b79cff',kind:'flask'},
+ {m:[[0,0,1],[1,1,1]],c:'#ffad78',kind:'beaker'},
+ {m:[[1,1],[1,1]],c:'#f4d36f',kind:'vial'},
+ {m:[[0,1,1],[1,1,0]],c:'#93df91',kind:'tube'},
+ {m:[[0,1,0],[1,1,1]],c:'#ff91bd',kind:'flask'},
+ {m:[[1,1,0],[0,1,1]],c:'#83b8ff',kind:'beaker'}
+];
+let grid,active,nextPiece,score,lines,level,dropCounter=0,last=0,dropInterval=850,running=false,paused=false,over=false;
+let best=Number(localStorage.getItem('labTetrisBest')||0);document.getElementById('best').textContent=best;
+const clone=o=>({m:o.m.map(r=>r.slice()),c:o.c,kind:o.kind});
+function randomPiece(){return clone(shapes[Math.floor(Math.random()*shapes.length)])}
+function reset(){grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));score=0;lines=0;level=1;dropInterval=850;active=null;nextPiece=randomPiece();running=false;paused=false;over=false;hideOverlay();updateStats();draw();setStatus('ГОТОВ К ЭКСПЕРИМЕНТАМ');}
+function spawn(){active=nextPiece;nextPiece=randomPiece();active.x=Math.floor((COLS-active.m[0].length)/2);active.y=0;drawNext();if(collide(active,0,0)){gameOver();}}
+function collide(p,dx,dy,m=p.m){for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){let nx=p.x+x+dx,ny=p.y+y+dy;if(nx<0||nx>=COLS||ny>=ROWS||(ny>=0&&grid[ny][nx]))return true;}return false}
+function rotate(){let m=active.m[0].map((_,i)=>active.m.map(r=>r[i]).reverse());let old=active.m;active.m=m;if(collide(active,0,0)){active.m=old;}draw();}
+function move(dx){if(active&&!collide(active,dx,0)){active.x+=dx;draw();}}
+function stepDown(){if(!active)return;if(!collide(active,0,1)){active.y++;score+=1;}else lock();updateStats();draw();}
+function hardDrop(){if(!active)return;let d=0;while(!collide(active,0,1)){active.y++;d++;}score+=d*2;lock();updateStats();draw();}
+function lock(){for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]&&active.y+y>=0)grid[active.y+y][active.x+x]=active.c;let cleared=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));cleared++;y++;}if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropInterval=Math.max(110,850-(level-1)*65);setStatus(cleared===4?'ИДЕАЛЬНАЯ РЕАКЦИЯ!':'ЛИНИЯ СОБРАНА!');}else setStatus('ОБРАЗЕЦ ЗАФИКСИРОВАН');spawn();updateStats();}
+function gameOver(){running=false;over=true;setStatus('ЭКСПЕРИМЕНТ ЗАВЕРШЁН');if(score>best){best=score;localStorage.setItem('labTetrisBest',best)}updateStats();document.getElementById('modalTitle').textContent='Эксперимент завершён!';document.getElementById('modalText').textContent=`Результат: ${score} очков. Лаборатория ждёт нового опыта!`;showOverlay();}
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;document.getElementById('level').textContent=level;document.getElementById('lines').textContent=lines;}
+function setStatus(s){document.getElementById('status').textContent=s}
+function showOverlay(){document.getElementById('overlay').classList.add('show')}function hideOverlay(){document.getElementById('overlay').classList.remove('show')}
+function start(){if(running&&!paused)return;if(over)reset();if(!active)spawn();running=true;paused=false;setStatus('ОПЫТ ИДЁТ');hideOverlay();last=performance.now();requestAnimationFrame(loop);}
+function togglePause(){if(over||!active)return;paused=!paused;if(paused){running=false;setStatus('ПАУЗА');}else{running=true;setStatus('ОПЫТ ИДЁТ');last=performance.now();requestAnimationFrame(loop);}}
+function loop(t){if(!running||paused||over)return;let dt=t-last;last=t;dropCounter+=dt;if(dropCounter>dropInterval){stepDown();dropCounter=0;}draw();requestAnimationFrame(loop);}
+function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill();}
+function drawVessel(c,x,y,size,color,kind,ghost=false){c.save();c.translate(x,y);let pad=size*.12,s=size-pad*2;c.globalAlpha=ghost?.22:1;
+ let grad=c.createLinearGradient(0,0,size,size);grad.addColorStop(0,'#ffffffaa');grad.addColorStop(.35,color);grad.addColorStop(1,color+'aa');
+ c.shadowColor=color;c.shadowBlur=ghost?0:8;c.fillStyle=grad;c.strokeStyle='#e7ffffaa';c.lineWidth=1.2;
+ if(kind==='tube'){roundedRect(c,pad+size*.22,pad,s*.56,s*.88,size*.22);c.fillStyle='#ffffffaa';c.fillRect(pad+size*.28,pad+size*.16,size*.12,size*.52);}
+ else if(kind==='flask'){c.beginPath();c.moveTo(size*.39,pad);c.lineTo(size*.61,pad);c.lineTo(size*.61,size*.39);c.lineTo(size*.83,size*.79);c.quadraticCurveTo(size*.86,size*.9,size*.72,size*.9);c.lineTo(size*.28,size*.9);c.quadraticCurveTo(size*.14,size*.9,size*.17,size*.79);c.lineTo(size*.39,size*.39);c.closePath();c.fill();c.stroke();c.fillStyle='#ffffff55';c.fillRect(size*.43,size*.12,size*.08,size*.25);}
+ else if(kind==='beaker'){c.beginPath();c.moveTo(pad+size*.12,pad);c.lineTo(size-pad-size*.12,pad);c.lineTo(size*.76,size*.87);c.quadraticCurveTo(size*.75,size*.93,size*.68,size*.93);c.lineTo(size*.32,size*.93);c.quadraticCurveTo(size*.25,size*.93,size*.24,size*.87);c.closePath();c.fill();c.stroke();c.fillStyle='#ffffff55';c.fillRect(size*.34,size*.2,size*.08,size*.5);}
+ else {c.beginPath();c.moveTo(size*.38,pad);c.lineTo(size*.62,pad);c.lineTo(size*.62,size*.3);c.quadraticCurveTo(size*.88,size*.55,size*.77,size*.82);c.quadraticCurveTo(size*.5,size*1.02,size*.23,size*.82);c.quadraticCurveTo(size*.12,size*.55,size*.38,size*.3);c.closePath();c.fill();c.stroke();}
+ if(!ghost){c.globalAlpha=.6;c.fillStyle='#fff';c.fillRect(size*.24,size*.22,size*.07,size*.28);}c.restore();}
+function draw(){if(!grid)return;let cell=board.width/COLS;ctx.clearRect(0,0,board.width,board.height);ctx.fillStyle='#0d1a21';ctx.fillRect(0,0,board.width,board.height);
+ ctx.strokeStyle='#1b3038';ctx.lineWidth=1;for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,board.height);ctx.stroke()}for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(board.width,y*cell);ctx.stroke()}
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(grid[y][x])drawVessel(ctx,x*cell,y*cell,cell,grid[y][x],'tube');
+ if(active){let ghostY=active.y;while(!collide(active,0,ghostY-active.y+1))ghostY++;for(let y=0;y<active.m.length;y++)for(let x=0;x<active.m[y].length;x++)if(active.m[y][x]){drawVessel(ctx,(active.x+x)*cell,(ghostY+y)*cell,cell,active.c,active.kind,true);drawVessel(ctx,(active.x+x)*cell,(active.y+y)*cell,cell,active.c,active.kind);}}
+}
+function drawNext(){nctx.clearRect(0,0,144,112);if(!nextPiece)return;let m=nextPiece.m,s=25,ox=(144-m[0].length*s)/2,oy=(112-m.length*s)/2;for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x])drawVessel(nctx,ox+x*s,oy+y*s,s,nextPiece.c,nextPiece.kind);}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P'){togglePause();return;}if(!running||paused||over)return;if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowDown')stepDown();else if(e.key==='ArrowUp'||e.key==='x'||e.key==='X')rotate();else if(e.key===' ')hardDrop();});
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{if(!running||paused)return;let a=b.dataset.act;if(a==='left')move(-1);if(a==='right')move(1);if(a==='rotate')rotate();if(a==='down')stepDown();}));
+document.getElementById('startBtn').onclick=start;document.getElementById('pauseBtn').onclick=togglePause;document.getElementById('restartBtn').onclick=()=>{reset();start()};document.getElementById('againBtn').onclick=()=>{reset();start()};
+reset();drawNext();
+})();
+</script>
+</body></html>
