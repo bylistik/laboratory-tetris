@@ -1136,6 +1136,8 @@ function render(animate=false){
    btn.dataset.hazard=hazard;
   }else if(hazardVisual){hazardVisual.remove();delete btn.dataset.hazard;}
   btn.classList.toggle('has-hazard',!!hazard);
+  btn.classList.toggle('ice',hazard==='ice');
+  btn.classList.toggle('foam',hazard==='foam');
   btn.setAttribute('aria-label',TYPES[v].name+(power?', '+SPECIAL_META[power].name:'')+(hazard?', '+(hazard==='ice'?'заморожен':'покрыт пеной'):'')+', ряд '+(r+1)+', колонка '+(c+1));
   boardEl.appendChild(btn);
   used.add(id);
