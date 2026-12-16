@@ -764,7 +764,7 @@ function render(animate=false){
      const distance=Math.hypot(dx,dy);
      if(distance>1){
       // A shared movement curve makes all surviving tiles travel smoothly.
-      const duration=Math.min(660,Math.max(280,260+distance*1.02));
+      const duration=Math.min(720,Math.max(180,distance*4.1));
       const easing='cubic-bezier(.22,.61,.36,1)';
       btn.style.willChange='transform';
       animation=animateTile(btn,'translate3d('+dx+'px,'+dy+'px,0)','translate3d(0,0,0)',duration,easing,1,1);
@@ -773,7 +773,7 @@ function render(animate=false){
      // New vessels start at separate, adjacent heights above their column.
      const spawnRows=Math.max(1,spawnRowsByCol[c]||1);
      const startY=-(spawnRows-r)*rowPitch;
-     const duration=Math.min(660,Math.max(300,260+Math.abs(startY)*.92));
+     const duration=Math.min(720,Math.max(180,Math.abs(startY)*4.1));
      const easing='cubic-bezier(.22,.61,.36,1)';
      btn.style.willChange='transform, opacity';
      animation=animateTile(btn,'translate3d(0,'+startY+'px,0) scale(.94)','translate3d(0,0,0) scale(1)',duration,easing,.22,1);
