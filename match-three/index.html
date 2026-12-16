@@ -64,6 +64,95 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 @keyframes gemBurst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.18);opacity:1;filter:brightness(2)}100%{transform:scale(.18) rotate(25deg);opacity:0;filter:brightness(2.4)}}
 @media(max-width:760px){.topbar-right{gap:5px}.partner-mark{width:31px;height:31px;border-radius:9px}.mode-pick{gap:3px;margin:-1px 0 6px;padding:3px}.mode-btn{font-size:7px;padding:7px 3px;border-radius:7px}}
 
+
+/* FULL-VIEWPORT GAME LAYOUT */
+html,body{width:100%;height:100%;min-height:100%}
+body{height:100svh;min-height:100svh;overflow:hidden;padding:9px}
+.app{width:100%;max-width:none;height:calc(100svh - 18px);min-height:0;margin:0 auto;display:flex;flex-direction:column}
+.topbar{flex:none;margin:0 0 8px;padding:8px 12px;border-radius:17px}
+.layout{flex:1;min-height:0;width:100%;grid-template-columns:minmax(0,1fr) clamp(290px,23vw,370px);gap:10px;align-items:stretch}
+.board-panel{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;padding:10px}
+.board-head{width:100%;flex:none;margin:0 2px 6px}
+.board-wrap{width:min(100%,calc(100svh - 145px));aspect-ratio:1/1;height:auto;flex:none;margin:auto;padding:8px}
+.board{width:100%;height:100%;aspect-ratio:1/1}
+.combo{flex:none;width:100%;margin:5px 0 2px;min-height:20px}
+.controls{flex:none;width:100%;margin-top:5px}
+.side{min-height:0;height:100%;grid-template-rows:auto auto 1fr auto;gap:8px;align-content:stretch;overflow:auto;scrollbar-width:thin}
+.side .card,.side .helper{min-width:0}
+.side .helper{min-height:0;display:flex;flex-direction:column}
+.mascot-wrap{flex:1;min-height:110px;height:auto}
+.helper-line{flex:none}
+.footer{display:none}
+@media(min-width:761px){
+ .board-wrap{width:min(100%,calc(100svh - 145px))}
+ .side{grid-template-rows:auto auto 1fr auto}
+}
+@media(max-width:760px){
+ html,body{height:100%;min-height:0}
+ body{height:100svh;min-height:100svh;overflow:hidden;padding:5px 6px max(5px,env(safe-area-inset-bottom))}
+ .app{height:100%;min-height:0;width:100%;gap:0}
+ .topbar{flex:none;margin-bottom:5px;padding:5px 8px;border-radius:13px}
+ .layout{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+ .board-panel{flex:none;min-height:0;padding:6px;border-radius:14px}
+ .board-head{margin:0 1px 4px}
+ .board-wrap{width:min(100%,calc(100svh * .51));max-width:100%;padding:4px;margin:0 auto;flex:none}
+ .board{gap:3px}
+ .combo{margin:3px 0 0;min-height:16px;font-size:8px}
+ .controls{margin-top:4px;gap:5px}
+ .controls .btn{padding:7px 6px;font-size:9px;border-radius:9px}
+ .side{flex:1;min-height:0;height:auto;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,.8fr);gap:5px}
+ .side>.card:first-child{grid-column:1;grid-row:1}
+ .side>.helper{grid-column:2;grid-row:1 / span 2}
+ .side>.card:nth-child(3){grid-column:1;grid-row:2}
+ .side>.card:last-child{display:none}
+ .card{padding:6px;border-radius:10px}
+ .card h2{font-size:7px;margin-bottom:4px;letter-spacing:.8px}
+ .stats{gap:3px}
+ .stat{padding:4px;border-radius:7px}
+ .stat small{font-size:6px}.stat b{font-size:14px}
+ .progress{height:5px;margin-top:5px}.goal-row{font-size:7px;margin-top:4px}
+ .helper{padding:6px;border-radius:10px}
+ .helper-top{font-size:7px}
+ .mascot-wrap{min-height:45px;height:auto;flex:1;margin:0}
+ .helper-name{font-size:8px}
+ .helper-line{font-size:7px;min-height:25px;padding:4px 5px;margin-top:3px}
+ .mission{padding:6px;gap:5px;border-radius:9px}
+ .mission .badge-icon{width:24px;height:24px;font-size:13px;border-radius:7px}
+ .mission b{font-size:8px}.mission small{font-size:7px}
+ .side-actions{gap:3px;margin-top:5px!important}
+ .side-actions .btn{font-size:7px;padding:6px 3px;border-radius:7px}
+ .top-tag{font-size:7px;padding:6px 7px}
+ .partner-mark{width:28px;height:28px}
+}
+@media(max-width:390px){
+ body{padding-left:4px;padding-right:4px}
+ .board-wrap{width:min(100%,calc(100svh * .48));padding:3px}
+ .board{gap:2.5px}
+ .side{gap:4px}
+ .card{padding:5px}
+ .helper{padding:5px}
+ .helper-line{font-size:6.5px}
+}
+@media(max-height:720px) and (max-width:760px){
+ .topbar{padding:4px 7px;margin-bottom:4px}
+ .brand h1{font-size:16px}.logo{width:30px;height:30px}
+ .board-wrap{width:min(100%,calc(100svh * .44))}
+ .board-head{margin-bottom:3px}
+ .controls .btn{padding:5px;font-size:8px}
+ .mascot-wrap{min-height:35px}
+ .helper-line{min-height:22px}
+ .mission small{font-size:6px}
+}
+@media(max-width:760px) and (orientation:landscape){
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);grid-template-rows:minmax(0,1fr);gap:6px}
+ .board-panel{justify-content:center}
+ .board-wrap{width:min(100%,calc(100svh - 100px))}
+ .side{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;overflow:hidden}
+ .side>.card:first-child{grid-column:1;grid-row:1}
+ .side>.helper{grid-column:2;grid-row:1 / span 2}
+ .side>.card:nth-child(3){grid-column:1;grid-row:2}
+}
+
 </style>
 </head>
 <body>
@@ -183,7 +272,7 @@ function vesselSvg(index,uid){
   '<path d="M18 20 Q20 18 23 20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>'+ticks+
   '<circle cx="46" cy="19" r="2.4" fill="#fff" opacity=".85"/><circle cx="46" cy="19" r="4" fill="none" stroke="#fff" opacity=".45"/></svg>';
 }
-function render(animate=true){
+function render(animate=false){
  const previous=new Map();
  if(animate){
   boardEl.querySelectorAll('.cell[data-tile-id]').forEach(el=>{
@@ -232,18 +321,37 @@ function helperMood(mood,line){
  if(mood)card.classList.add(mood);document.getElementById('helperLine').textContent=line;
  clearTimeout(heroTimer);if(mood)heroTimer=setTimeout(()=>card.classList.remove(mood),1800);
 }
+function updateSelection(){
+ boardEl.querySelectorAll('.cell').forEach(el=>{
+  const active=selected&&Number(el.dataset.r)===selected.r&&Number(el.dataset.c)===selected.c;
+  el.classList.toggle('selected',!!active);
+  el.setAttribute('aria-selected',active?'true':'false');
+ });
+}
 function pick(r,c){
  if(busy)return;clearHint();
- if(!selected){selected={r,c};render();return;}
- if(selected.r===r&&selected.c===c){selected=null;render();return;}
+ if(!selected){selected={r,c};updateSelection();return;}
+ if(selected.r===r&&selected.c===c){selected=null;updateSelection();return;}
  const next={r,c};
- if(adjacent(selected,next)){const from=selected;selected=null;trySwap(from,next);}
- else{selected=next;render();}
+ if(adjacent(selected,next)){const from=selected;selected=null;updateSelection();trySwap(from,next);}
+ else{selected=next;updateSelection();}
 }
 async function trySwap(a,b){
- busy=true;swapIn(board,a,b);render();await sleep(130);const matches=findMatches();
- if(!matches.size){swapIn(board,a,b);render();for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.add('invalid');}await sleep(360);render();busy=false;return;}
- if(mode==='mission')moves--;combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
+ busy=true;
+ // Test the move in the data model first. An invalid move never rebuilds or shifts the board.
+ swapIn(board,a,b);
+ const matches=findMatches();
+ if(!matches.size){
+  swapIn(board,a,b);
+  for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.add('invalid');}
+  await sleep(320);
+  for(const p of [a,b]){const el=cellEl(p);if(el)el.classList.remove('invalid');}
+  busy=false;return;
+ }
+ // Only a move that creates a match is rendered; falling happens later in resolve().
+ render(false);
+ if(mode==='mission')moves--;
+ combo=1;await resolve(matches);busy=false;updateHud();checkEnd();
 }
 function cellEl(p){return boardEl.querySelector('[data-r="'+p.r+'"][data-c="'+p.c+'"]');}
 async function resolve(matches){
@@ -318,7 +426,7 @@ function shuffleBoard(cost=true){
   board=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W).map(x=>x.type));
   tileIds=Array.from({length:H},(_,r)=>candidate.slice(r*W,(r+1)*W).map(x=>x.id));
  }while(findMatches().size||!hasMove(board));
- selected=null;render(true);busy=false;if(cost&&mode==='mission')checkEnd();
+ selected=null;render(false);busy=false;if(cost&&mode==='mission')checkEnd();
 }
 function clearHint(){clearTimeout(hintTimer);boardEl.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));}
 function showHint(){
