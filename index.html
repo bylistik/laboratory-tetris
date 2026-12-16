@@ -195,6 +195,51 @@ header{padding:12px 16px;margin:0 0 16px;border:1px solid #6b8eb52b;border-radiu
  .next-wrap canvas{height:42px}
 }
 
+
+/* Vector chibi animator: face, hair, arms and lab props move independently. */
+.hero-portrait{height:226px;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;border:0;border-radius:14px;background:radial-gradient(ellipse at 50% 88%,#55f2d520,transparent 58%);box-shadow:inset 0 -12px 24px #48d5ca0a}
+.chibi-svg{height:100%;width:auto;max-width:100%;overflow:visible;filter:drop-shadow(0 10px 18px #06101eaa)}
+.chibi-figure{transform-origin:120px 280px;animation:chibiBreath 3.2s ease-in-out infinite}
+.chibi-hair-back{transform-origin:120px 100px;animation:hairSway 5.2s ease-in-out infinite}
+.chibi-glasses{transform-origin:120px 53px;animation:glassesBob 4s ease-in-out infinite}
+.chibi-eyes{transform-box:fill-box;transform-origin:center;animation:eyeBlink 5.3s ease-in-out infinite}
+.chibi-flask{transform-origin:190px 240px;animation:flaskSwing 3s ease-in-out infinite}
+.chibi-sparkles{animation:sparkleTwinkle 2.4s ease-in-out infinite}
+.mouth-happy,.mouth-surprised,.mouth-worried{display:none}
+.hero.is-happy .mouth-smile,.hero.is-ready .mouth-smile{display:none}
+.hero.is-happy .mouth-happy,.hero.is-ready .mouth-happy{display:block}
+.hero.is-surprised .mouth-smile{display:none}.hero.is-surprised .mouth-surprised{display:block}
+.hero.is-worried .mouth-smile{display:none}.hero.is-worried .mouth-worried{display:block}
+.hero.is-paused .chibi-eyes{animation:none;transform:scaleY(.12)}
+.hero.is-happy .chibi-figure,.hero.is-ready .chibi-figure{animation:chibiCheer .75s ease-in-out 2}
+.hero.is-happy .chibi-arm-left,.hero.is-ready .chibi-arm-left{transform-origin:32px 231px;animation:armWave .38s ease-in-out 4}
+.hero.is-happy .chibi-arm-right,.hero.is-ready .chibi-arm-right{transform-origin:208px 231px;animation:armWave .38s ease-in-out 4 reverse}
+.hero.is-focused .chibi-figure{animation:chibiFocus 1.2s ease-in-out infinite}
+.hero.is-focused .chibi-flask{animation:flaskCheers .7s ease-in-out infinite}
+.hero.is-worried .chibi-figure{animation:chibiWorry .65s ease-in-out 2}
+.hero.is-worried .brow-left{transform:rotate(12deg);transform-origin:95px 103px}
+.hero.is-worried .brow-right{transform:rotate(-12deg);transform-origin:148px 103px}
+.hero.is-surprised .chibi-figure{animation:chibiPop .65s ease-in-out 2}
+.hero.is-surprised .chibi-eyes{animation:none;transform:scale(1.13)}
+.hero.is-paused .chibi-figure{animation:chibiSleep 3s ease-in-out infinite}
+@keyframes chibiBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes hairSway{0%,100%{transform:rotate(0)}50%{transform:rotate(.9deg)}}
+@keyframes glassesBob{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-1.5px)}}
+@keyframes eyeBlink{0%,91%,95%,100%{transform:scaleY(1)}92%,94%{transform:scaleY(.08)}}
+@keyframes flaskSwing{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-2px) rotate(17deg)}}
+@keyframes sparkleTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes chibiCheer{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-1.7deg)}70%{transform:translateY(1px) rotate(1deg)}}
+@keyframes armWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes chibiFocus{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes flaskCheers{0%,100%{transform:rotate(12deg)}50%{transform:rotate(24deg) translateY(-2px)}}
+@keyframes chibiWorry{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes chibiPop{0%,100%{transform:scale(1)}45%{transform:scale(1.055) translateY(-5px)}}
+@keyframes chibiSleep{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(max-width:720px){.hero-portrait{height:clamp(100px,16svh,128px)}}
+@media(max-width:390px){.hero-portrait{height:clamp(92px,15svh,116px)}}
+@media(max-height:700px) and (max-width:720px){.hero-portrait{height:88px}}
+@media(prefers-reduced-motion:reduce){.chibi-figure,.chibi-hair-back,.chibi-glasses,.chibi-eyes,.chibi-flask,.chibi-sparkles,.chibi-arm-left,.chibi-arm-right{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -216,8 +261,86 @@ header{padding:12px 16px;margin:0 0 16px;border:1px solid #6b8eb52b;border-radiu
  </div></section>
  <section class="panel"><h2>СЛЕДУЮЩИЙ ОБРАЗЕЦ</h2><div class="next-wrap"><canvas id="next" width="144" height="112"></canvas></div></section>
  <section class="panel hero" id="heroCard">
-  <div class="hero-portrait" aria-label="Чиби-помощница лаборатории">
-   <div id="heroSprite" class="hero-sprite" role="img" aria-label="Чиби-исследовательница в белом халате"></div>
+  <div class="hero-portrait" aria-label="Анимированная чиби-помощница лаборатории">
+   <svg id="heroSprite" class="chibi-svg" viewBox="0 0 240 300" role="img" aria-label="Чиби-исследовательница с длинными каштановыми волосами, очками и белым лабораторным халатом">
+    <defs>
+     <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88762"/><stop offset=".38" stop-color="#76503f"/><stop offset=".78" stop-color="#4c3440"/><stop offset="1" stop-color="#342b3c"/></linearGradient>
+     <linearGradient id="hairLight" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e1b58a"/><stop offset=".45" stop-color="#a97859"/><stop offset="1" stop-color="#684738"/></linearGradient>
+     <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#e7f2f2"/><stop offset="1" stop-color="#bcd5d8"/></linearGradient>
+     <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe2c8"/><stop offset="1" stop-color="#eebc9e"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfffff" stop-opacity=".85"/><stop offset=".45" stop-color="#7fe7e0" stop-opacity=".45"/><stop offset="1" stop-color="#b4a3ff" stop-opacity=".65"/></linearGradient>
+     <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="120" cy="286" rx="62" ry="8" fill="#030b18" opacity=".42"/>
+    <g class="chibi-figure">
+     <g class="chibi-hair-back" fill="url(#hair)" stroke="#4a3440" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M58 76Q39 87 43 139L30 230Q29 250 47 249L72 208L81 263Q88 279 102 265L119 224L139 267Q153 281 162 261L169 205L194 245Q210 253 213 233L196 135Q205 73 173 51Q111 20 69 55Z"/>
+      <path d="M65 70Q42 117 54 184L45 236Q60 214 69 187L82 103Z" fill="url(#hairLight)" stroke="none" opacity=".8"/>
+      <path d="M176 68Q198 113 184 177L201 233Q209 207 195 132Z" fill="#9a694e" stroke="none" opacity=".55"/>
+     </g>
+     <g class="chibi-coat">
+      <path d="M76 177Q52 178 38 199Q25 226 27 282L214 282Q215 230 201 201Q187 179 164 176L142 166L98 166Z" fill="url(#coat)" stroke="#aac4ca" stroke-width="2.5"/>
+      <path d="M93 177L120 205L147 176L135 167L104 167Z" fill="#1d2738"/>
+      <path d="M77 179L104 169L119 204L96 236L66 194Z" fill="#faffff" stroke="#bfd8dc" stroke-width="2"/>
+      <path d="M163 179L137 169L121 204L145 236L175 194Z" fill="#f3fbfb" stroke="#bfd8dc" stroke-width="2"/>
+      <path d="M94 186L120 213L145 186" fill="none" stroke="#c1d8dc" stroke-width="2"/>
+      <path d="M35 213Q49 205 68 220L60 266Q39 271 29 254Z" fill="#f7ffff" stroke="#b3cbd0" stroke-width="2"/>
+      <path d="M205 213Q190 205 173 220L181 266Q201 271 211 254Z" fill="#f7ffff" stroke="#b3cbd0" stroke-width="2"/>
+      <path d="M103 231L96 281M138 231L145 281" stroke="#b1c9ce" stroke-width="2"/>
+      <path d="M105 235L120 250L135 235" fill="none" stroke="#b6ced2" stroke-width="2"/>
+      <rect x="160" y="220" width="25" height="32" rx="5" fill="#d9f3f0" stroke="#83b9b6" stroke-width="1.5"/>
+      <path d="M166 227H179M166 233H177" stroke="#6aa7a5" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="120" cy="246" r="3" fill="#d0a86e"/><circle cx="120" cy="262" r="3" fill="#d0a86e"/>
+     </g>
+     <g class="chibi-arms">
+      <g class="chibi-arm-left">
+       <path d="M39 219Q18 232 18 257L23 274Q29 281 39 273L54 247Z" fill="url(#coat)" stroke="#b5cdd1" stroke-width="2"/>
+       <path d="M28 268Q25 279 33 283Q43 287 50 277L48 266Z" fill="url(#skin)" stroke="#d7a98f" stroke-width="1.5"/>
+      </g>
+      <g class="chibi-arm-right">
+       <path d="M201 218Q222 230 221 254L215 274Q207 282 198 273L186 247Z" fill="url(#coat)" stroke="#b5cdd1" stroke-width="2"/>
+       <path d="M212 268Q216 279 207 284Q197 287 190 277L193 266Z" fill="url(#skin)" stroke="#d7a98f" stroke-width="1.5"/>
+      </g>
+     </g>
+     <g class="chibi-neck"><path d="M103 153L103 179Q120 192 137 179L137 152Z" fill="url(#skin)"/></g>
+     <g class="chibi-head">
+      <path d="M56 93Q50 36 116 31Q185 27 186 96L180 148Q164 184 121 187Q76 181 59 145Z" fill="url(#skin)" stroke="#dba98f" stroke-width="2"/>
+      <path d="M55 102Q44 41 98 28Q145 5 182 47Q202 70 186 116L174 78Q157 65 141 56Q116 76 75 78L68 122Z" fill="url(#hair)" stroke="#503843" stroke-width="2.5"/>
+      <path d="M61 79Q69 47 100 38Q119 31 130 35Q102 51 84 78Z" fill="url(#hairLight)" opacity=".8"/>
+      <path d="M67 79Q92 91 113 74Q133 56 153 67Q167 73 176 91Q149 79 133 88Q103 105 68 98Z" fill="#624337"/>
+      <path d="M64 92Q61 112 72 128Q83 109 88 93" fill="url(#hair)" opacity=".9"/>
+      <path d="M176 91Q185 110 175 136Q165 113 160 91" fill="#5a3b39"/>
+      <g class="chibi-glasses" transform="rotate(-7 120 46)">
+       <path d="M70 52Q91 43 112 50L111 64Q90 70 74 64Z" fill="#17283c" stroke="#091526" stroke-width="4"/>
+       <path d="M128 50Q150 42 172 49L168 64Q148 71 130 64Z" fill="#17283c" stroke="#091526" stroke-width="4"/>
+       <path d="M111 55Q120 49 129 55" stroke="#0a1828" stroke-width="4" fill="none"/>
+       <path d="M81 52L100 49M139 50L159 48" stroke="#d8f6f7" stroke-width="2.5" opacity=".7"/>
+      </g>
+      <g class="chibi-brows" fill="none" stroke="#68463e" stroke-width="3" stroke-linecap="round">
+       <path class="brow-left" d="M80 105Q94 98 106 105"/><path class="brow-right" d="M135 105Q149 98 162 105"/>
+      </g>
+      <g class="chibi-eyes">
+       <g class="eye-left"><ellipse cx="95" cy="119" rx="11" ry="14" fill="#fffdf8"/><ellipse cx="97" cy="121" rx="7.5" ry="10.5" fill="#49352f"/><ellipse cx="99" cy="119" rx="3" ry="5" fill="#171c2c"/><circle cx="100" cy="115" r="3" fill="#fff"/></g>
+       <g class="eye-right"><ellipse cx="148" cy="119" rx="11" ry="14" fill="#fffdf8"/><ellipse cx="146" cy="121" rx="7.5" ry="10.5" fill="#49352f"/><ellipse cx="144" cy="119" rx="3" ry="5" fill="#171c2c"/><circle cx="143" cy="115" r="3" fill="#fff"/></g>
+      </g>
+      <g class="chibi-blush" fill="#ee9c9b" opacity=".42"><ellipse cx="78" cy="139" rx="12" ry="6"/><ellipse cx="166" cy="139" rx="12" ry="6"/></g>
+      <g class="chibi-mouth">
+       <path class="mouth-smile" d="M108 145Q120 155 133 145" fill="none" stroke="#a85f6a" stroke-width="3" stroke-linecap="round"/>
+       <path class="mouth-happy" d="M108 143Q120 164 134 143Q126 169 108 143Z" fill="#a84f63" stroke="#a84f63" stroke-width="1.4"/>
+       <ellipse class="mouth-surprised" cx="121" cy="149" rx="6" ry="9" fill="#9c5360"/>
+       <path class="mouth-worried" d="M109 153Q121 143 133 153" fill="none" stroke="#a85f6a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+     </g>
+     <g class="chibi-chain" fill="none" stroke="#c99d5d" stroke-width="2.4" opacity=".9"><path d="M94 178Q120 198 146 178"/><circle cx="120" cy="194" r="3" fill="#e1bd7c"/></g>
+     <g class="chibi-flask" filter="url(#softGlow)" transform="translate(178 219) rotate(12)">
+      <path d="M7 0H19V12L26 27Q28 33 22 34H4Q-2 33 1 27L7 12Z" fill="url(#glass)" stroke="#b9fff0" stroke-width="1.6"/>
+      <path d="M3 25Q13 22 24 25L26 31H1Z" fill="#62e6c6" opacity=".8"/>
+      <path d="M10 3V13M16 3V13" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+      <circle cx="12" cy="25" r="2" fill="#fff" opacity=".8"/>
+     </g>
+    </g>
+    <g class="chibi-sparkles" fill="#a5fff0" filter="url(#softGlow)"><path d="M27 89L30 98L39 101L30 104L27 113L24 104L15 101L24 98Z"/><path d="M205 86L208 93L215 96L208 99L205 106L202 99L195 96L202 93Z" opacity=".8"/><circle cx="43" cy="164" r="3"/><circle cx="194" cy="173" r="2.5"/></g>
+   </svg>
   </div>
   <div class="hero-copy"><b>Главная исследовательница</b><p>Твой маленький научный помощник.</p><div class="hero-mood" id="heroMood">✦ Готова к экспериментам</div><div class="hero-dialogue" id="heroDialogue" aria-live="polite">Привет! Давай проведём красивый эксперимент.</div></div>
  </section>
