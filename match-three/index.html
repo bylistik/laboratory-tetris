@@ -1061,7 +1061,7 @@ function raveNoise(when,duration,volume,filterType,frequency,q=0.8,pan=0){
  source.buffer=musicNoiseBuffer;filter.type=filterType;filter.frequency.setValueAtTime(frequency,t);filter.Q.value=q;
  gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(volume,t+.002);
  gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
- let tail=filter;
+ let tail=gain;
  source.connect(filter);filter.connect(gain);
  if(audio.createStereoPanner){const panner=audio.createStereoPanner();panner.pan.setValueAtTime(pan,t);gain.connect(panner);tail=panner;}
  tail.connect(musicBus);source.start(t);source.stop(t+duration+.025);
@@ -1084,7 +1084,7 @@ function raveSnare(when,accent=1){
  body.connect(gain);gain.connect(musicBus);body.start(t);body.stop(t+.15);
 }
 function raveHat(when,volume=.05,open=false,pan=0){
- const duration=open?.16:.042;
+ const duration=open ? .16 : .042;
  raveNoise(when,duration,volume, 'highpass',open?6200:7900,0.65,pan);
 }
 function raveBass(note,when,duration=.105,accent=1){
