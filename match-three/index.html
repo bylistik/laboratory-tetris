@@ -17,10 +17,10 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 .board-panel{padding:15px}.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 11px}.board-head strong{font-size:11px;letter-spacing:1.8px;color:#fff3ff}.level-pill{font-size:9px;color:#65385d;background:linear-gradient(90deg,#ffe7a4,#ffacd0);border-radius:99px;padding:6px 10px;font-weight:1000;letter-spacing:.7px;box-shadow:0 3px 10px #ffb1d455}
 .board-wrap{position:relative;padding:9px;border-radius:21px;background:linear-gradient(145deg,#ffb2da55,#a98fff4a 48%,#63e8df42),linear-gradient(150deg,#44255d,#201e49);border:1px solid #fff8;box-shadow:inset 0 2px 20px #160927bb,0 12px 32px #16092777}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;aspect-ratio:1/1;touch-action:manipulation;user-select:none}
-.cell{min-width:0;min-height:0;border:1px solid #ffffff36;border-radius:13px;padding:0;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(145deg,#fff2,#fff0 60%),#ffffff12;box-shadow:inset 0 2px 8px #fff2,0 3px 8px #170e3555;transition:transform .13s ease,filter .13s ease,border-color .13s ease}
+.cell{min-width:0;min-height:0;border:1px solid #ffffff36;border-radius:13px;padding:0;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(145deg,#fff2,#fff0 60%),#ffffff12;box-shadow:inset 0 2px 8px #fff2,0 3px 8px #170e3555;transition:filter .13s ease,border-color .13s ease}
 .cell:before{content:"";position:absolute;inset:2px 3px 55% 3px;border-radius:10px 10px 50% 50%;background:linear-gradient(#fff5,transparent);pointer-events:none}.cell .gem{position:relative;z-index:1;width:90%;height:90%;display:grid;place-items:center;filter:drop-shadow(0 3px 4px #160b3577);transform:translateY(-1px);transition:transform .18s ease}
-.cell .gem svg{width:100%;height:100%;overflow:visible}.cell:hover{filter:brightness(1.13)}.cell.selected{border:2px solid #fff2a1;box-shadow:0 0 0 3px #ffe58d66,0 0 20px #ffe58dcc,inset 0 1px 9px #fff;transform:scale(1.045);z-index:2}
-.cell.hint{animation:hintPulse .65s ease-in-out 3;border-color:#a9fff1;box-shadow:0 0 18px #71f6d5aa}.cell.invalid{animation:invalid .24s ease-in-out 2}.cell.matched{animation:gemBurst .3s ease-in forwards}.cell.falling{animation:dropIn .2s ease-out}
+.cell .gem svg{width:100%;height:100%;overflow:visible}.cell:hover{filter:brightness(1.13)}.cell.selected{border:2px solid #fff2a1;box-shadow:0 0 0 3px #ffe58d66,0 0 20px #ffe58dcc,inset 0 1px 9px #fff;z-index:2}
+.cell.hint{animation:hintPulse .65s ease-in-out 3;border-color:#a9fff1;box-shadow:0 0 18px #71f6d5aa}.cell.invalid{animation:invalid .24s ease-in-out 2}.cell.matched{animation:none}.cell.falling{animation:dropIn .2s ease-out}
 .cell.g-0{background:linear-gradient(145deg,#80d9ff44,#2684c777)}.cell.g-1{background:linear-gradient(145deg,#ffb4da55,#d94f9980)}.cell.g-2{background:linear-gradient(145deg,#c8afff55,#8055d588)}.cell.g-3{background:linear-gradient(145deg,#ffe69f66,#da983b88)}.cell.g-4{background:linear-gradient(145deg,#a9f5d166,#41a98688)}.cell.g-5{background:linear-gradient(145deg,#a6f0ee66,#3b9ba888)}
 @keyframes hintPulse{50%{transform:scale(1.1);filter:brightness(1.45)}}@keyframes invalid{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes gemBurst{to{transform:scale(.22) rotate(28deg);opacity:0;filter:brightness(2.2)}}@keyframes dropIn{from{transform:translateY(-18px) scale(.8);opacity:.2}to{transform:translateY(0) scale(1);opacity:1}}
 .controls{display:flex;gap:8px;margin-top:11px}.btn{border:1px solid #fff5;border-radius:14px;padding:11px 13px;color:#fffaff;font-size:11px;font-weight:900;letter-spacing:.2px;background:linear-gradient(145deg,#7654a1,#48316e);box-shadow:inset 0 1px #fff5,0 5px 16px #100a2655;cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.primary{border:0;color:#603451;background:linear-gradient(105deg,#ffe89c,#ff9ec6 62%,#d1aaff);box-shadow:0 5px 20px #ff9fc43b,inset 0 1px #fff}.btn:disabled{opacity:.45;cursor:default;transform:none}.controls .btn{flex:1}
@@ -56,9 +56,9 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 .mode-btn.active{background:linear-gradient(100deg,#ffe6a3,#ffa9cf);color:#55304f;border-color:#fff8;box-shadow:0 3px 12px #ff9fc433}
 .mode-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* FLIP-based cell travel; the game logic remains grid-based. */
-.cell{backface-visibility:hidden; transform:translateZ(0)}
-.cell.matched{animation:gemBurst .34s cubic-bezier(.18,.7,.25,1) forwards}
-.cell.matched .gem{filter:brightness(1.7) drop-shadow(0 0 10px #fff)}
+.cell{backface-visibility:hidden}
+.cell.matched{animation:none}
+.cell.matched .gem{animation:gemBurst .36s cubic-bezier(.18,.7,.25,1) forwards;filter:brightness(1.7) drop-shadow(0 0 10px #fff)}
 
 @keyframes gemBurst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.18);opacity:1;filter:brightness(2)}100%{transform:scale(.18) rotate(25deg);opacity:0;filter:brightness(2.4)}}
 @media(max-width:760px){.topbar-right{gap:5px}.partner-mark{width:31px;height:31px;border-radius:9px}.mode-pick{gap:3px;margin:-1px 0 6px;padding:3px}.mode-btn{font-size:7px;padding:7px 3px;border-radius:7px}}
@@ -674,6 +674,26 @@ function vesselSvg(index,uid){
   '</svg>';
 }
 let lastRenderAnimations=Promise.resolve();
+function animateTile(element,fromTransform,toTransform,duration,easing,fromOpacity=1,toOpacity=1){
+ if(typeof element.animate==='function'){
+  return element.animate(
+   [{transform:fromTransform,opacity:fromOpacity},{transform:toTransform,opacity:toOpacity}],
+   {duration,easing,fill:'both'}
+  );
+ }
+ // Fallback for older mobile WebViews without the Web Animations API.
+ element.style.transition='none';
+ element.style.transform=fromTransform;element.style.opacity=String(fromOpacity);
+ void element.offsetWidth;
+ const finished=new Promise(resolve=>{
+  requestAnimationFrame(()=>{
+   element.style.transition='transform '+duration+'ms '+easing+',opacity '+duration+'ms ease';
+   element.style.transform=toTransform;element.style.opacity=String(toOpacity);
+   setTimeout(()=>{element.style.transition='';element.style.transform='';element.style.opacity='';resolve();},duration+40);
+  });
+ });
+ return {finished,cancel(){element.style.transition='';element.style.transform='';element.style.opacity='';}};
+}
 function render(animate=false){
  const previous=new Map(),existing=new Map(),used=new Set();
  // Keep the existing DOM nodes keyed by tile ID. SVG bubbles and highlights do not restart on every cascade.
@@ -682,7 +702,6 @@ function render(animate=false){
   existing.set(id,el);
   if(animate)previous.set(id,el.getBoundingClientRect());
  });
- const cellSize=boardEl.clientWidth/W;
  const gridGap=parseFloat(getComputedStyle(boardEl).rowGap)||0;
  const rowPitch=boardEl.clientHeight/H+gridGap;
  // Fresh tiles occupy a contiguous block at the top of each column.
@@ -704,7 +723,6 @@ function render(animate=false){
   }else if(btn.dataset.tileType!==String(v)){
    btn.querySelector('.gem').innerHTML=vesselSvg(v,id);btn.dataset.tileType=String(v);
   }
-  if(animate)btn.style.transition='none';
   btn.className='cell g-'+v+(selected&&selected.r===r&&selected.c===c?' selected':'');
   btn.dataset.r=String(r);btn.dataset.c=String(c);btn.dataset.tileId=id;
   btn.setAttribute('role','gridcell');
@@ -745,32 +763,24 @@ function render(animate=false){
      const dx=old.left-rect.left,dy=old.top-rect.top;
      const distance=Math.hypot(dx,dy);
      if(distance>1){
-      // Start every moved tile together. Duration follows travel distance,
-      // so tiles in the same falling column keep a consistent falling rhythm.
-      const duration=Math.min(640,Math.max(220,distance*5.4));
+      // A shared movement curve makes all surviving tiles travel smoothly.
+      const duration=Math.min(660,Math.max(280,260+distance*1.02));
+      const easing='cubic-bezier(.22,.61,.36,1)';
       btn.style.willChange='transform';
-      animation=btn.animate(
-       [{transform:'translate3d('+dx+'px,'+dy+'px,0)'},{transform:'translate3d(0,0,0)'}],
-       {duration,easing:'cubic-bezier(.2,.72,.22,1)'}
-      );
+      animation=animateTile(btn,'translate3d('+dx+'px,'+dy+'px,0)','translate3d(0,0,0)',duration,easing,1,1);
      }
     }else{
-     // New tiles form a spaced stack just above the board and fall in sync.
+     // New vessels start at separate, adjacent heights above their column.
      const spawnRows=Math.max(1,spawnRowsByCol[c]||1);
-     const startY=-spawnRows*rowPitch;
-     const duration=320+Math.min(180,spawnRows*24);
+     const startY=-(spawnRows-r)*rowPitch;
+     const duration=Math.min(660,Math.max(300,260+Math.abs(startY)*.92));
+     const easing='cubic-bezier(.22,.61,.36,1)';
      btn.style.willChange='transform, opacity';
-     animation=btn.animate(
-      [{transform:'translate3d(0,'+startY+'px,0) scale(.92)',opacity:.12},
-       {transform:'translate3d(0,3px,0) scale(1.02)',opacity:1,offset:.86},
-       {transform:'translate3d(0,0,0) scale(1)',opacity:1}],
-      {duration,easing:'cubic-bezier(.2,.72,.22,1)'}
-     );
+     animation=animateTile(btn,'translate3d(0,'+startY+'px,0) scale(.94)','translate3d(0,0,0) scale(1)',duration,easing,.22,1);
     }
     if(animation){
      const clear=()=>{btn.style.willChange='';};
-     animation.finished.then(clear,clear);
-     animations.push(animation.finished.catch(()=>{}));
+     animations.push(animation.finished.then(()=>{animation.cancel();clear();},()=>{clear();}));
     }
    }
    Promise.all(animations).then(()=>{
@@ -993,15 +1003,48 @@ function showHint(){
  hintTimer=setTimeout(()=>{clearHint();document.getElementById('combo').textContent='Собери три одинаковые колбы!';},2600);
 }
 function ensureAudio(){
+ if(audio&&audio.state==='closed'){audio=null;musicBus=null;}
  if(!audio){
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass)return false;
-  audio=new AudioContextClass();
+  try{audio=new AudioContextClass({latencyHint:'interactive'});}
+  catch(e){audio=new AudioContextClass();}
   musicBus=audio.createGain();musicBus.gain.value=0;musicBus.connect(audio.destination);
+  audio.addEventListener('statechange',()=>{
+   if(soundOn&&document.visibilityState!=='hidden'&&audio&&audio.state!=='running')resumeMusicPlayback();
+  });
  }
  return true;
 }
+function primeAudioForMobileGesture(){
+ if(!ensureAudio())return false;
+ try{
+  // Start a silent source synchronously in the tap to unlock mobile Safari/WebViews.
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  gain.gain.value=.00001;osc.connect(gain);gain.connect(audio.destination);
+  const now=audio.currentTime;osc.start(now);osc.stop(now+.025);
+  const resume=audio.resume();
+  return resume&&typeof resume.then==='function'?resume:Promise.resolve();
+ }catch(error){return Promise.reject(error);}
+}
+function resumeMusicPlayback(forceRestart=false){
+ if(!soundOn||!audio||document.visibilityState==='hidden')return;
+ const restart=()=>{
+  if(!soundOn||!audio||document.visibilityState==='hidden')return;
+  clearTimeout(musicTimer);musicNextTime=audio.currentTime+.06;scheduleMusicStep();
+ };
+ if(audio.state==='running'){if(forceRestart)restart();return;}
+ audio.resume().then(restart).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'){clearTimeout(musicTimer);}
+ else resumeMusicPlayback(true);
+});
+document.addEventListener('pointerdown',()=>{
+ if(soundOn&&audio&&audio.state!=='running')resumeMusicPlayback();
+},{passive:true,capture:true});
 function musicVoice(freq,when,duration,volume=.025,type='triangle',bus=musicBus){
+ when=Math.max(when,audio.currentTime+.02);
  const osc=audio.createOscillator(),gain=audio.createGain(),filter=audio.createBiquadFilter();
  osc.type=type;osc.frequency.setValueAtTime(freq,when);
  filter.type='lowpass';filter.frequency.setValueAtTime(type==='sine'?2400:1850,when);
@@ -1049,32 +1092,32 @@ function scheduleMusicStep(){
  musicTimer=setTimeout(scheduleMusicStep,delay);
 }
 async function toggleMusic(){
+ const button=document.getElementById('soundBtn');
  try{
   if(!ensureAudio()){
    document.getElementById('combo').textContent='Этот браузер не поддерживает фоновую музыку';
    return;
   }
-  if(audio.state==='suspended')await audio.resume();
-  soundOn=!soundOn;
-  if(soundOn){
-   clearTimeout(musicTimer);musicStep=0;musicNextTime=audio.currentTime+.08;
+  const turningOn=!soundOn;
+  if(turningOn){
+   await primeAudioForMobileGesture();
+   soundOn=true;
+   clearTimeout(musicTimer);musicStep=0;musicNextTime=audio.currentTime+.06;
    musicBus.gain.cancelScheduledValues(audio.currentTime);
-   musicBus.gain.setTargetAtTime(.52,audio.currentTime,.35);
+   musicBus.gain.setTargetAtTime(.78,audio.currentTime,.22);
    scheduleMusicStep();
+   button.textContent='♫ Музыка вкл.';button.setAttribute('aria-pressed','true');
+   playTone(784,.12);
   }else{
-   clearTimeout(musicTimer);
+   soundOn=false;clearTimeout(musicTimer);
    musicBus.gain.cancelScheduledValues(audio.currentTime);
-   musicBus.gain.setTargetAtTime(0,audio.currentTime,.3);
+   musicBus.gain.setTargetAtTime(0,audio.currentTime,.22);
+   button.textContent='♫ Музыка выкл.';button.setAttribute('aria-pressed','false');
   }
-  const button=document.getElementById('soundBtn');
-  button.textContent=soundOn?'♫ Музыка вкл.':'♫ Музыка выкл.';
-  button.setAttribute('aria-pressed',String(soundOn));
-  if(soundOn)playTone(784,.12);
  }catch(error){
-  soundOn=false;
-  const button=document.getElementById('soundBtn');
+  soundOn=false;clearTimeout(musicTimer);
   button.textContent='♫ Музыка выкл.';button.setAttribute('aria-pressed','false');
-  document.getElementById('combo').textContent='Не удалось запустить музыку. Попробуй нажать ещё раз.';
+  document.getElementById('combo').textContent='Звук заблокирован браузером. Нажми кнопку музыки ещё раз.';
  }
 }
 function playTone(freq,duration){
