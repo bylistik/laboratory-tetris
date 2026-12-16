@@ -683,6 +683,16 @@ function render(animate=false){
   if(animate)previous.set(id,el.getBoundingClientRect());
  });
  const cellSize=boardEl.clientWidth/W;
+ const gridGap=parseFloat(getComputedStyle(boardEl).rowGap)||0;
+ const rowPitch=boardEl.clientHeight/H+gridGap;
+ // Fresh tiles occupy a contiguous block at the top of each column.
+ // Keep that block stacked above the board while it falls, instead of
+ // making every new tile start from the exact same screen position.
+ const spawnRowsByCol=Array.from({length:W},(_,c)=>{
+  let count=0;
+  while(count<H&&!existing.has(String(tileIds[count][c])))count++;
+  return count;
+ });
  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
   const v=board[r][c],id=String(tileIds[r][c]);
   let btn=existing.get(id);
@@ -735,24 +745,26 @@ function render(animate=false){
      const dx=old.left-rect.left,dy=old.top-rect.top;
      const distance=Math.hypot(dx,dy);
      if(distance>1){
-      const duration=Math.min(520,260+distance*.72);
-      const delay=Math.min(65,Math.abs(dy)/Math.max(1,cellSize)*7);
+      // Start every moved tile together. Duration follows travel distance,
+      // so tiles in the same falling column keep a consistent falling rhythm.
+      const duration=Math.min(640,Math.max(220,distance*5.4));
       btn.style.willChange='transform';
       animation=btn.animate(
        [{transform:'translate3d('+dx+'px,'+dy+'px,0)'},{transform:'translate3d(0,0,0)'}],
-       {duration,delay,easing:'cubic-bezier(.18,.78,.22,1)'}
+       {duration,easing:'cubic-bezier(.2,.72,.22,1)'}
       );
      }
     }else{
-     const distance=Math.min(420,(r+1)*(cellSize+5));
-     const duration=390+Math.min(110,r*9);
-     const delay=Math.min(60,c*6);
+     // New tiles form a spaced stack just above the board and fall in sync.
+     const spawnRows=Math.max(1,spawnRowsByCol[c]||1);
+     const startY=-spawnRows*rowPitch;
+     const duration=320+Math.min(180,spawnRows*24);
      btn.style.willChange='transform, opacity';
      animation=btn.animate(
-      [{transform:'translate3d(0,'+(-distance)+'px,0) scale(.86)',opacity:.15},
-       {transform:'translate3d(0,5px,0) scale(1.025)',opacity:1,offset:.82},
+      [{transform:'translate3d(0,'+startY+'px,0) scale(.92)',opacity:.12},
+       {transform:'translate3d(0,3px,0) scale(1.02)',opacity:1,offset:.86},
        {transform:'translate3d(0,0,0) scale(1)',opacity:1}],
-      {duration,delay,easing:'cubic-bezier(.16,.82,.22,1)'}
+      {duration,easing:'cubic-bezier(.2,.72,.22,1)'}
      );
     }
     if(animation){
