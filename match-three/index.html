@@ -300,8 +300,8 @@ function syncFxCanvas(){
  if(fxCanvas.width!==pixelW||fxCanvas.height!==pixelH){
   fxCanvas.width=pixelW;fxCanvas.height=pixelH;
   fxCtx.setTransform(fxDpr,0,0,fxDpr,0,0);
-  fxWidth=width;fxHeight=height;
  }
+ fxWidth=width;fxHeight=height;
 }
 function pushParticle(x,y,color,kind,angle,speed,size,life){
  fxParticles.push({x,y,color,kind,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,spin:(Math.random()-.5)*8,rotation:Math.random()*6.28,size,life,age:0,gravity:kind==='bubble'?-22:kind==='drop'?250:125});
