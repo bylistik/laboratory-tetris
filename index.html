@@ -78,11 +78,128 @@
  header .sound-btn{font-size:9px;padding:6px}
  .brand p{display:none}
 }
+
+/* ===== LABORATORY TETRIS · NEON ARCADE REDESIGN ===== */
+:root{--bg:#070d19;--panel:#111d31;--line:#35506d;--mint:#74f6d2;--cream:#f1f7ff;--muted:#9bb2cb;--pink:#ff8dcc;--violet:#9f93ff;--cyan:#50dff4}
+html{background:#070d19}
+body{position:relative;isolation:isolate;min-height:100vh;padding:24px;color:var(--cream);background:
+ radial-gradient(ellipse at 9% 12%,#12d7c51c 0,transparent 32%),
+ radial-gradient(ellipse at 87% 15%,#7f70ff25 0,transparent 33%),
+ radial-gradient(ellipse at 54% 92%,#e86acb12 0,transparent 42%),
+ linear-gradient(145deg,#070d19 0%,#0b1425 55%,#090f1d 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#8bd3f00a 1px,transparent 1px),linear-gradient(90deg,#8bd3f00a 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000 0%,transparent 86%)}
+.app{width:min(100%,1220px)}
+header{padding:12px 16px;margin:0 0 16px;border:1px solid #6b8eb52b;border-radius:20px;background:linear-gradient(115deg,#182b40bb,#121c31bb);backdrop-filter:blur(18px);box-shadow:0 12px 46px #0005,inset 0 1px #ffffff12}
+.brand{gap:13px}.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#c1fff0,#40c9cc 52%,#8d8bff);color:#082334;box-shadow:0 0 26px #45e6d43b,inset 0 1px #fff}
+.brand h1{font-size:clamp(19px,2.5vw,29px);letter-spacing:1.6px;text-shadow:0 0 22px #74f6d236}
+.brand p{color:#9cb7ce;font-size:10px;letter-spacing:2.1px}
+.pill{border:1px solid #75f6d244;background:#102e3a9c;color:#95ffe5;padding:8px 12px;box-shadow:inset 0 1px #fff1}
+.layout{grid-template-columns:minmax(0,1fr) 326px;gap:18px}
+.game-shell,.panel{border:1px solid #6aa2bf32;border-radius:23px;background:linear-gradient(155deg,#17263ce8,#101a2deF 78%);box-shadow:0 18px 58px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(14px)}
+.game-shell{padding:16px}
+.game-top{margin:0 3px 12px}
+.game-top strong{font-size:12px;letter-spacing:1.8px;color:#c3d6ec}
+.game-top span{font-size:10px;letter-spacing:.8px;color:#78e9d4;text-shadow:0 0 12px #61e9d266}
+#board{border:1px solid #66d9e755;border-radius:16px;background:radial-gradient(ellipse at 50% 4%,#193e50,#091423 72%);box-shadow:0 0 0 4px #69e9d009,0 0 32px #24cdd51b,inset 0 0 35px #0bd4d21c}
+.actions{gap:9px;margin-top:12px}
+.btn{border:1px solid #6d93b044;background:linear-gradient(145deg,#253b56,#172940);color:#eaf8ff;padding:11px 15px;border-radius:13px;font-size:12px;letter-spacing:.2px;box-shadow:inset 0 1px #ffffff12,0 5px 16px #0002;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.btn:hover{filter:brightness(1.16);transform:translateY(-1px);box-shadow:0 8px 22px #0004,0 0 18px #65e9db20}
+.btn.primary{background:linear-gradient(110deg,#83f7d6,#54d7df 52%,#9294ff);color:#071e2b;border:0;box-shadow:0 5px 22px #52e4d72e,inset 0 1px #ffffffa0}
+.panel{padding:14px}
+.panel h2{color:#8ef5dd;font-size:10px;letter-spacing:1.7px;margin:0 0 11px;text-shadow:0 0 16px #68eed52d}
+.stats{gap:8px}
+.stat{border:1px solid #6795b226;border-radius:13px;padding:10px;background:linear-gradient(145deg,#1b3148,#132237)}
+.stat:nth-child(1){box-shadow:inset 2px 0 #7af0d6}.stat:nth-child(2){box-shadow:inset 2px 0 #a69aff}.stat:nth-child(3){box-shadow:inset 2px 0 #5bdcf3}.stat:nth-child(4){box-shadow:inset 2px 0 #ff91ce}
+.stat small{font-size:9px;color:#92adc7;letter-spacing:1.2px}.stat b{font-size:23px;color:#f4fbff;text-shadow:0 0 15px #8cebd828}
+.next-wrap{background:radial-gradient(ellipse at 50% 0%,#234965,#101d30 76%);border:1px solid #6bdce13d;border-radius:14px;padding:8px}
+.next-wrap canvas{background:transparent;border:0;box-shadow:none}
+.hero{position:relative;display:grid;grid-template-columns:1fr;gap:8px;overflow:hidden;padding:12px;border:1px solid #70e7d34d;border-radius:20px;background:
+ radial-gradient(ellipse at 50% 6%,#4dcfc72d,transparent 58%),
+ radial-gradient(ellipse at 90% 85%,#a28bff1d,transparent 45%),
+ linear-gradient(155deg,#1a3549,#142238 80%);box-shadow:0 12px 34px #0005,inset 0 1px #ffffff16}
+.hero:before,.hero:after{background:#91f5e82a;filter:blur(1px)}
+.hero-portrait{height:216px;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;border:0;border-radius:13px;background:radial-gradient(ellipse at 50% 88%,#55f2d51a,transparent 57%);box-shadow:inset 0 -12px 24px #48d5ca0a}
+.hero-sprite{height:100%;width:auto;aspect-ratio:112/127;max-width:100%;background-image:url("./assets/hero-sprite.webp");background-repeat:no-repeat;background-size:300% 300%;background-position:0 0;transform-origin:50% 92%;filter:drop-shadow(0 10px 18px #06101eaa);animation:chibiIdleFloat 3.4s ease-in-out infinite;will-change:background-position,transform}
+.hero.is-idle .hero-sprite{animation:chibiIdleFloat 3.4s ease-in-out infinite,chibiBlink 5.4s steps(1,end) infinite}
+.hero.is-happy .hero-sprite{animation:chibiCheer .58s steps(1,end) infinite,chibiBounce .9s ease-in-out infinite}
+.hero.is-ready .hero-sprite{animation:chibiCheer .72s steps(1,end) 2,chibiBounce .8s ease-in-out 2}
+.hero.is-focused .hero-sprite{background-position:100% 50%;animation:chibiFocus 1.25s ease-in-out infinite}
+.hero.is-surprised .hero-sprite{background-position:50% 50%;animation:chibiPop .65s ease-in-out 2}
+.hero.is-worried .hero-sprite{animation:chibiWorry .8s steps(1,end) infinite}
+.hero.is-frustrated .hero-sprite{background-position:50% 100%;animation:chibiShake .18s linear 5}
+.hero.is-paused .hero-sprite{background-position:100% 100%;animation:chibiSleep 2.7s ease-in-out infinite}
+.hero-copy{padding:4px 5px 3px;text-align:left}
+.hero-copy b{font-size:13px;letter-spacing:.5px;color:#f2fbff}
+.hero-copy p{display:none}
+.hero-mood{font-size:9px;letter-spacing:1.1px;color:#78f3d9;margin-top:5px}
+.hero-dialogue{margin-top:7px;min-height:40px;padding:9px 10px;border:1px solid #7df2d13d;border-radius:13px;background:linear-gradient(135deg,#102b38,#152640);color:#dff9f3;font-size:11px;line-height:1.42;box-shadow:inset 0 1px #ffffff10,0 6px 16px #0002}
+.hero-dialogue:before{background:#122d3b;border-color:#7df2d13d}
+.music-row{gap:9px}
+.music-meta strong{font-size:11px;color:#e5f6ff}.music-meta small{font-size:9px;color:#92aec8}
+.volume{accent-color:#73f0d7}
+.sound-btn{border-color:#6ce4d43d}
+.help{color:#9cb3cc}
+@keyframes chibiIdleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes chibiBlink{0%,90%,100%{background-position:0 0}92%,94%{background-position:50% 0}}
+@keyframes chibiCheer{0%,49%{background-position:100% 0}50%,100%{background-position:0 50%}}
+@keyframes chibiBounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-2deg)}65%{transform:translateY(1px) rotate(1deg)}}
+@keyframes chibiFocus{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes chibiPop{0%,100%{transform:scale(1)}45%{transform:scale(1.09) translateY(-5px)}}
+@keyframes chibiWorry{0%,49%{background-position:0 100%}50%,100%{background-position:100% 100%}}
+@keyframes chibiShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes chibiSleep{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+#board.glass-pop{animation:glassPop .3s ease-out}
+@keyframes glassPop{0%{filter:brightness(1)}25%{filter:brightness(1.8) saturate(1.5)}100%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.hero-sprite,.hero:before,.hero:after{animation:none!important}}
+@media(max-width:720px){
+ body{background:
+ radial-gradient(ellipse at 10% 12%,#12d7c51c 0,transparent 32%),
+ radial-gradient(ellipse at 90% 90%,#7f70ff20 0,transparent 34%),
+ linear-gradient(145deg,#070d19,#0b1425 55%,#090f1d)}
+ header{padding:6px 8px;border-radius:13px;margin:0 0 4px}
+ .brand{gap:6px}.logo{width:31px;height:31px;border-radius:10px;font-size:17px}
+ .brand h1{font-size:clamp(12px,3.8vw,16px);letter-spacing:.45px}.brand p{font-size:7px;letter-spacing:.75px}
+ header>div:last-child{gap:4px!important}.pill{display:none}
+ header .sound-btn{font-size:9px;padding:6px 7px;border-radius:9px}
+ .layout{grid-template-columns:minmax(0,1.05fr) minmax(120px,.85fr);gap:6px}
+ .game-shell{padding:5px;border-radius:14px}
+ .game-top{margin:0 1px 5px}.game-top strong{font-size:8px;letter-spacing:.5px}.game-top span{font-size:7px}
+ #board{max-height:calc(100svh - 138px);border-radius:10px}
+ .actions{gap:4px;margin-top:5px}.actions .btn{font-size:9px;padding:7px 2px;border-radius:9px;letter-spacing:0}
+ .mobile-controls{gap:4px;margin-top:5px}.mobile-controls button{padding:7px 2px;font-size:14px;border-radius:9px}
+ .side{gap:5px}
+ .panel{padding:6px;border-radius:11px}.panel h2{font-size:7px;letter-spacing:.8px;margin:0 0 5px}
+ .stats{gap:4px}.stat{padding:5px;border-radius:8px}.stat small{font-size:6px;letter-spacing:.3px}.stat b{font-size:14px;margin-top:1px}
+ .next-wrap{padding:1px;border-radius:8px}.next-wrap canvas{height:48px;width:100%}
+ .hero{padding:5px;gap:3px;border-radius:11px}
+ .hero-portrait{height:clamp(100px,16svh,128px);border-radius:8px}
+ .hero-copy{padding:1px 2px}.hero-copy b{font-size:9px}.hero-mood{font-size:6px;letter-spacing:.35px;margin-top:2px}
+ .hero-dialogue{margin-top:4px;min-height:28px;padding:4px 5px;border-radius:8px;font-size:7px;line-height:1.2}
+ .hero-dialogue:before{left:10px;width:6px;height:6px;top:-4px}
+ .music-row{gap:4px}.music-meta strong{font-size:7px}.music-meta small{font-size:6px;line-height:1.15}
+ .sound-btn{font-size:7px;padding:5px 4px;border-radius:8px}.volume{height:11px;margin:3px 0 0}
+ .side>.panel:last-child{display:none}.footer{display:none}
+}
+@media(max-width:390px){
+ .layout{grid-template-columns:minmax(0,1.02fr) minmax(112px,.82fr);gap:5px}
+ .hero-portrait{height:clamp(92px,15svh,116px)}
+ .hero-dialogue{font-size:6.5px;min-height:25px;padding:4px}
+ .stat b{font-size:12px}
+ .game-top strong{font-size:7px}.game-top span{font-size:6px}
+ header .sound-btn{font-size:8px;padding:5px}
+}
+@media(max-height:700px) and (max-width:720px){
+ .hero-portrait{height:88px}.panel{padding:4px}.side{gap:4px}
+ #board{max-height:calc(100svh - 125px)}
+ .actions .btn{padding:5px 2px}.mobile-controls button{padding:5px 2px}
+ .next-wrap canvas{height:42px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">⚗</div><div><h1>LABORATORY TETRIS</h1><p>THE LITTLE SCIENCE OF BIG COMBOS</p></div></div><div style="display:flex;align-items:center;gap:9px"><div class="pill">✦ SINGLE PLAYER · v0.6</div><button id="musicBtn" class="btn sound-btn" aria-pressed="false">♫ Музыка: выкл.</button></div></header>
+<header><div class="brand"><div class="logo">⚗</div><div><h1>LABORATORY TETRIS</h1><p>THE LITTLE SCIENCE OF BIG COMBOS</p></div></div><div style="display:flex;align-items:center;gap:9px"><div class="pill">✦ SINGLE PLAYER · v0.7</div><button id="musicBtn" class="btn sound-btn" aria-pressed="false">♫ Музыка: выкл.</button></div></header>
 <div class="layout">
 <main class="game-shell">
  <div class="game-top"><strong>EXPERIMENT CHAMBER</strong><span id="status">ГОТОВ К ЭКСПЕРИМЕНТАМ</span></div>
@@ -99,10 +216,8 @@
  </div></section>
  <section class="panel"><h2>СЛЕДУЮЩИЙ ОБРАЗЕЦ</h2><div class="next-wrap"><canvas id="next" width="144" height="112"></canvas></div></section>
  <section class="panel hero" id="heroCard">
-  <div class="hero-portrait">
-   <img class="hero-art" src="./hero.jpg" alt="Главная героиня LABORATORY TETRIS в белом лабораторном халате">
-   <span class="face-eye eye-left" aria-hidden="true"></span><span class="face-eye eye-right" aria-hidden="true"></span>
-   <span class="face-mouth" aria-hidden="true"></span>
+  <div class="hero-portrait" aria-label="Чиби-помощница лаборатории">
+   <div id="heroSprite" class="hero-sprite" role="img" aria-label="Чиби-исследовательница в белом халате"></div>
   </div>
   <div class="hero-copy"><b>Главная исследовательница</b><p>Твой маленький научный помощник.</p><div class="hero-mood" id="heroMood">✦ Готова к экспериментам</div><div class="hero-dialogue" id="heroDialogue" aria-live="polite">Привет! Давай проведём красивый эксперимент.</div></div>
  </section>
@@ -205,9 +320,9 @@ function randomLine(kind){
 }
 function setHeroMood(mood,label,line,hold=2300){
  const card=document.getElementById('heroCard'),tag=document.getElementById('heroMood'),talk=document.getElementById('heroDialogue');
- card.classList.remove('is-happy','is-worried','is-ready','is-focused','is-paused');
+ card.classList.remove('is-idle','is-happy','is-worried','is-ready','is-focused','is-paused','is-surprised','is-frustrated');
  currentHeroMood=mood||'idle';
- if(mood&&mood!=='idle')card.classList.add('is-'+mood);
+ card.classList.add('is-'+currentHeroMood);
  tag.textContent=label||'✦ Научный помощник';
  talk.textContent=line||randomLine(currentHeroMood);
  clearTimeout(heroMoodTimer);
@@ -215,6 +330,7 @@ function setHeroMood(mood,label,line,hold=2300){
   heroMoodTimer=setTimeout(()=>{
    card.classList.remove('is-'+mood);
    currentHeroMood=running&&!paused&&!over?'idle':'paused';
+   card.classList.add('is-'+currentHeroMood);
    tag.textContent=running&&!paused&&!over?'✦ Следит за реакцией':(paused?'Ⅱ Перерыв':'✦ Готова к экспериментам');
    talk.textContent=randomLine(currentHeroMood);
   },hold);
