@@ -35,6 +35,24 @@ button{font:inherit}.app{position:relative;z-index:1;width:min(100%,1080px);marg
 .helper-name{font-weight:1000;font-size:12px;text-align:center;color:#fff4fc}.helper-line{margin-top:7px;min-height:38px;padding:8px 10px;border:1px solid #fff4;border-radius:12px;background:#271c4b8c;color:#fff2fb;font-size:10px;line-height:1.35;text-align:center}
 .tip{font-size:9px;line-height:1.45;color:#e5d7f0;margin:0}.combo{min-height:24px;margin-top:9px;text-align:center;color:#ffe7a7;font-size:11px;font-weight:1000;letter-spacing:1px}
 .overlay{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:#100a24d9;backdrop-filter:blur(8px)}.overlay.show{display:grid}.modal{width:min(100%,370px);padding:24px;text-align:center;border:1px solid #fff5;border-radius:24px;background:linear-gradient(145deg,#754e8c,#322448);box-shadow:0 24px 80px #0009}.modal .big{font-size:48px}.modal h2{font-size:24px;margin:8px 0;color:#ffe7a7}.modal p{font-size:13px;line-height:1.5;color:#f2e3fa;margin:0 0 17px}
+.modal.victory-modal{width:min(100%,430px);max-height:calc(100svh - 24px);padding:clamp(14px,3vw,21px);overflow-y:auto}
+.victory-meme{margin:12px 0 15px;padding:10px;border:1px solid #ffe4a777;border-radius:17px;background:linear-gradient(145deg,#fff1,#fff0 55%),linear-gradient(135deg,#21142fbb,#51316fdd);box-shadow:inset 0 1px #fff3,0 8px 22px #12072255}
+.victory-meme[hidden]{display:none}
+.victory-meme-kicker{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 8px;color:#ffe5a7;font-size:9px;font-weight:1000;letter-spacing:1.4px}
+.victory-meme-image{width:100%;aspect-ratio:5/4;border:2px solid #fff9;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff66,transparent 38%),linear-gradient(135deg,#ff9ec7,#8a6ee2 58%,#4bbfb3);box-shadow:0 5px 16px #0e071c77}
+.victory-meme-image:before,.victory-meme-image:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff55;pointer-events:none}
+.victory-meme-image:before{width:75%;aspect-ratio:1;box-shadow:0 0 0 13px #ffffff0b,0 0 0 29px #ffffff08}
+.victory-meme-image:after{width:115%;aspect-ratio:1;border-style:dashed;opacity:.5;animation:memeOrbit 24s linear infinite}
+.victory-meme-animal{position:relative;z-index:1;font-family:system-ui,sans-serif;font-size:clamp(86px,22vw,142px);line-height:1;filter:drop-shadow(0 10px 7px #24103c66);animation:memeBounce 1.6s ease-in-out infinite;white-space:nowrap;letter-spacing:-.2em}
+.victory-meme-prop{position:absolute;z-index:2;right:10%;top:10%;font-size:clamp(30px,8vw,48px);filter:drop-shadow(0 5px 5px #26113d77);transform:rotate(13deg);animation:memeProp .9s ease-in-out infinite alternate}
+.victory-meme-stamp{position:absolute;z-index:2;left:9%;bottom:9%;padding:6px 9px;border:1px solid #fff9;border-radius:99px;background:#24143caa;color:#fff4fb;font-size:9px;font-weight:1000;letter-spacing:1px;transform:rotate(-7deg);box-shadow:0 4px 10px #1a0b2a55}
+.victory-meme-caption{margin:9px 3px 7px;color:#fff4fb;font-size:clamp(12px,2.4vw,15px);line-height:1.25;font-weight:1000;text-align:center;text-wrap:balance}
+.victory-meme-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e8d8f6;font-size:8px}
+.victory-meme-foot .btn{padding:7px 10px;font-size:9px;border-radius:9px}
+@keyframes memeBounce{0%,100%{transform:translateY(2px) rotate(-3deg) scale(1)}50%{transform:translateY(-8px) rotate(3deg) scale(1.05)}}
+@keyframes memeProp{from{transform:rotate(9deg) translateY(2px)}to{transform:rotate(-9deg) translateY(-5px)}}
+@keyframes memeOrbit{to{transform:rotate(360deg)}}
+@media(max-height:720px){.modal.victory-modal{padding:12px}.victory-meme{margin:8px 0 10px;padding:7px}.victory-meme-image{max-height:190px}.modal.victory-modal .big{font-size:34px}.modal.victory-modal h2{font-size:20px;margin:5px 0}.modal.victory-modal p{font-size:11px;margin-bottom:8px}}
 .footer{text-align:center;margin-top:12px;color:#dfc8e9;font-size:8px;letter-spacing:1.5px}
 @media(max-width:760px){
  body{padding:8px 8px max(8px,env(safe-area-inset-bottom))}.app{width:min(100%,540px)}
@@ -311,7 +329,7 @@ body:before{opacity:.32;background-size:24px 24px}
 </div>
 <div class="footer">MATCH THE POTIONS · CREATE A LITTLE MAGIC</div>
 </div>
-<div id="overlay" class="overlay"><div class="modal"><div class="big" id="modalIcon">🧪</div><h2 id="modalTitle">Эксперимент удался!</h2><p id="modalText">Отличная работа!</p><button id="modalBtn" class="btn primary">Новая игра</button></div></div>
+<div id="overlay" class="overlay"><div class="modal" id="winModal"><div class="big" id="modalIcon">🧪</div><h2 id="modalTitle">Эксперимент удался!</h2><p id="modalText">Отличная работа!</p><div class="victory-meme" id="victoryMeme" hidden><div class="victory-meme-kicker">🐒 СЛУЖБА ЛАБОРАТОРНЫХ МЕМОВ 🐾</div><div class="victory-meme-image" id="victoryMemeImage" role="img" aria-label="Случайный мем с животным"><span class="victory-meme-animal" id="victoryMemeAnimal">🐒</span><span class="victory-meme-prop" id="victoryMemeProp">🧪</span><span class="victory-meme-stamp" id="victoryMemeStamp">НАУЧНО!</span></div><div class="victory-meme-caption" id="victoryMemeCaption"></div><div class="victory-meme-foot"><span id="victoryMemeTag">СЛУЧАЙНЫЙ МЕМ</span><button id="newMemeBtn" type="button" class="btn">Ещё мем ↻</button></div></div><button id="modalBtn" class="btn primary">Новая игра</button></div></div>
 <div id="mapOverlay" class="overlay map-overlay"><div class="modal map-modal"><div class="big">🧭</div><h2>Карта лаборатории</h2><p>Открывай новые отделы и проводи всё более сложные эксперименты.</p><div id="mapGrid" class="map-grid"></div><button id="closeMapBtn" class="btn">Вернуться к игре</button></div></div>
 <div id="achievementOverlay" class="overlay map-overlay"><div class="modal map-modal"><div class="big">🏅</div><h2>Достижения</h2><p>Твои научные открытия и лучшие реакции.</p><div id="achievementGrid" class="achievement-grid"></div><button id="closeAchievementsBtn" class="btn">Закрыть</button></div></div>
 <div id="achievementToast" class="achievement-toast" aria-live="polite"></div>
@@ -919,8 +937,41 @@ function checkEnd(){
  }
  if(!hasMove(board)){document.getElementById('combo').textContent='Перемешиваем образцы…';shuffleBoard(false);}
 }
+const VICTORY_MEMES=[
+ {animal:'🙈',prop:'🧪',stamp:'Я НЕ Я',caption:'«Я всё рассчитал». Расчёты:',tag:'ОБЕЗЬЯНЬЯ НАУКА',bg:'radial-gradient(circle at 50% 35%,#fff5b9,#ffb26d 45%,#dc5c8d)'},
+ {animal:'🐒',prop:'💥',stamp:'ОЙ',caption:'Когда эксперимент слегка вышел из-под контроля…',tag:'НЕПРЕДВИДЕННАЯ РЕАКЦИЯ',bg:'radial-gradient(circle at 50% 35%,#fff0ad,#ff8f91 48%,#7546a9)'},
+ {animal:'🐵🐵',prop:'🏆',stamp:'КОМБО ×12',caption:'КОГДА ВЫПАЛО КОМБО ×12 И ЛАБОРАТОРИЯ ЕЩЁ СТОИТ',tag:'СОВЕТ ОБЕЗЬЯНЬИХ АКАДЕМИКОВ',bg:'radial-gradient(circle at 50% 35%,#fff4c4,#86d8b8 48%,#4079a8)'},
+ {animal:'🦧',prop:'🍌',stamp:'ГЕНИАЛЬНО',caption:'Начальник сказал: «Сегодня без экспериментов». Я через пять минут:',tag:'ОТДЕЛ НЕСТАБИЛЬНЫХ ИДЕЙ',bg:'radial-gradient(circle at 50% 35%,#ffe6ad,#fb9965 48%,#a64f87)'},
+ {animal:'🦫',prop:'☕',stamp:'НЕ ТРОГАТЬ',caption:'Уровень пройден. Я в отпуске. Не беспокоить.',tag:'КАПИБАРА ОДОБРЯЕТ',bg:'radial-gradient(circle at 50% 35%,#edffd4,#8bcab2 48%,#477b8a)'},
+ {animal:'🙊',prop:'🍿',stamp:'Я ПРОСТО СМОТРЮ',caption:'Когда коллега говорит: «А давай смешаем вот эти две штуки…»',tag:'ПОСТОРОННИЙ НАБЛЮДАТЕЛЬ',bg:'radial-gradient(circle at 50% 35%,#fdf1ff,#ba9bff 48%,#5746a0)'}
+];
+function nextVictoryMeme(){
+ let bag=[];
+ try{bag=JSON.parse(localStorage.getItem('potionPopMemeBag')||'[]');}catch(error){bag=[];}
+ if(!Array.isArray(bag)||!bag.length||bag.some(n=>!Number.isInteger(n)||n<0||n>=VICTORY_MEMES.length)){
+  bag=VICTORY_MEMES.map((_,i)=>i);
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+ }
+ const index=bag.pop();
+ localStorage.setItem('potionPopMemeBag',JSON.stringify(bag));
+ return VICTORY_MEMES[index]||VICTORY_MEMES[0];
+}
+function showVictoryMeme(){
+ const meme=nextVictoryMeme(),panel=document.getElementById('victoryMeme'),image=document.getElementById('victoryMemeImage');
+ image.style.background=meme.bg;
+ document.getElementById('victoryMemeAnimal').textContent=meme.animal;
+ document.getElementById('victoryMemeProp').textContent=meme.prop;
+ document.getElementById('victoryMemeStamp').textContent=meme.stamp;
+ image.setAttribute('aria-label',meme.tag);
+ document.getElementById('victoryMemeCaption').textContent=meme.caption;
+ document.getElementById('victoryMemeTag').textContent=meme.tag;
+ panel.hidden=false;
+}
 function endGame(won){
  busy=true;
+ const winModal=document.getElementById('winModal');
+ winModal.classList.toggle('victory-modal',!!won);
+ if(won)showVictoryMeme();else document.getElementById('victoryMeme').hidden=true;
  if(won&&mode==='mission'){
   awardAchievement('victory');
   unlockedLevel=Math.max(unlockedLevel,Math.min(LEVELS.length-1,levelIndex+1));
@@ -982,7 +1033,7 @@ function newGame(){
  board=makeInitial();tileIds=Array.from({length:H},()=>Array.from({length:W},()=>++tileSerial));
  selected=null;busy=false;score=0;moves=mode==='mission'?currentLevel().moves:START_MOVES;combo=1;specialByTileId.clear();hazardsByTileId.clear();hazardsCleared=0;seedHazards();clearHint();
  document.getElementById('combo').textContent='Собери три одинаковые колбы!';
- document.getElementById('overlay').classList.remove('show');document.getElementById('mapOverlay').classList.remove('show');document.getElementById('achievementOverlay').classList.remove('show');
+ document.getElementById('overlay').classList.remove('show');document.getElementById('winModal').classList.remove('victory-modal');document.getElementById('victoryMeme').hidden=true;document.getElementById('mapOverlay').classList.remove('show');document.getElementById('achievementOverlay').classList.remove('show');
  helperMood(null,mode==='endless'?'Бесконечный эксперимент! Посмотрим, какой рекорд ты установишь!':'Привет! Давай смешаем немного магии!');
  updateModeUI();render(false);
 }
@@ -1209,6 +1260,7 @@ document.getElementById('achievementsBtn').addEventListener('click',()=>{renderA
 document.getElementById('closeAchievementsBtn').addEventListener('click',()=>document.getElementById('achievementOverlay').classList.remove('show'));
 document.getElementById('closeMapBtn').addEventListener('click',closeLevelMap);
 document.getElementById('soundBtn').addEventListener('click',toggleMusic);
+document.getElementById('newMemeBtn').addEventListener('click',showVictoryMeme);
 updateModeUI();newGame();
 })();
 </script>
